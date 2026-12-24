@@ -96,6 +96,7 @@ h2{font:700 19px/1.25 var(--disp);margin:28px 0 10px}
 button.fila:active,.fila.tocable:active{background:#F2F5FB}
 .f-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .f-t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-t.w{white-space:normal}
 .f-s{font-size:14px;color:var(--suave)}
 .f-der{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .monto{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -103,7 +104,7 @@ button.fila:active,.fila.tocable:active{background:#F2F5FB}
 .vacio{padding:22px 16px;text-align:center;color:var(--suave)}
 .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
 .av-g{width:64px;height:64px;font-size:22px}
-.edad{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:2px}
+.edad{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-top:2px}
 .edad.n{background:var(--tinta-clara);color:var(--tinta)}
 .edad.a{background:var(--ambar-claro);color:var(--ambar)}
 .edad.r{background:var(--rojo-claro);color:var(--rojo)}
@@ -129,7 +130,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tinta-2)
 .chip.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .chip small{font-weight:400;opacity:.75;margin-left:4px}
 .segm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#E7ECF6;border-radius:14px;padding:4px;gap:4px}
-.segm button{border:0;background:none;border-radius:10px;min-height:46px;font-weight:600;font-size:15px;color:var(--suave);padding:0 6px}
+.segm button{border:0;background:none;border-radius:10px;min-height:46px;font-weight:600;font-size:15px;color:var(--suave);padding:0 4px;white-space:nowrap}
 .segm button.on{background:var(--hoja);color:var(--tinta);font-weight:700;box-shadow:0 1px 3px rgba(23,32,58,.12)}
 .stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:6px}
 .stepper button{border:1.5px solid var(--borde);background:var(--hoja);border-radius:12px;font-size:26px;font-weight:700;color:var(--tinta);display:grid;place-items:center}
@@ -166,6 +167,33 @@ details.mas-op[open] summary::before{content:"− "}
 .btns .btn{margin-top:0}
 .rapidos-monto{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
+/* ---------- Pasos y líneas ---------- */
+.paso{margin-top:24px}
+.paso-t{display:flex;align-items:center;gap:10px;font:700 19px/1.25 var(--disp);margin:0 0 10px}
+.paso-t .n{width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;font:700 15px var(--cuerpo);flex:none}
+.lineas{display:grid;gap:10px}
+.linea{background:var(--hoja);border:1.5px solid var(--borde);border-radius:16px;padding:10px 12px 12px}
+.l-cab{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.l-tit{font-weight:700;flex:1}
+.l-sub{font-weight:700;color:var(--tinta);font-variant-numeric:tabular-nums}
+.l-cab .borrar{width:36px;height:36px}
+.kg{position:relative}
+.kg span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--suave);font-weight:700;pointer-events:none}
+.kg input{padding-right:44px}
+input.peso{font-size:22px;font-weight:700}
+.agregar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.agregar .mini-btn{display:inline-flex;align-items:center;gap:6px;min-height:46px;border-style:dashed;color:var(--tinta)}
+.vacio-l{border:1.5px dashed var(--borde);border-radius:16px;padding:18px;text-align:center;color:var(--suave)}
+.total-l{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;background:var(--tinta-clara);border-radius:14px;color:var(--tinta)}
+.total-l span{font-size:15px}
+.total-l b{font:800 26px/1.1 var(--disp);white-space:nowrap}
+.opciones{display:grid;gap:8px}
+.opcion{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--borde);background:var(--hoja);border-radius:14px;min-height:58px;padding:10px 14px}
+.opcion .radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--borde);flex:none;display:grid;place-items:center}
+.opcion.on{border-color:var(--tinta);background:var(--tinta-clara)}
+.opcion.on .radio{border-color:var(--tinta)}
+.opcion.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinta)}
+
 /* ---------- Navegación de fechas ---------- */
 .nav-fecha{display:flex;align-items:center;gap:6px;background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:4px;margin:12px 0}
 .nav-fecha .txt{flex:1;text-align:center;font-weight:700}
@@ -181,21 +209,21 @@ details.mas-op[open] summary::before{content:"− "}
 /* ---------- Stock ---------- */
 .stock-hero{background:var(--hoja);border:1px solid var(--linea);border-radius:22px;padding:18px;margin-top:12px;display:flex;gap:16px;align-items:center}
 .bandeja{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:108px;flex:none;padding:8px;background:#EFE6D6;border-radius:12px}
-.bandeja i{display:block;aspect-ratio:4/5;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:#D9CDB8}
-.bandeja i.lleno{background:#F6EBDD;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.bandeja i{display:block;aspect-ratio:4/5;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:#D6C9B2;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.bandeja i.lleno{background:#F1D3A6;box-shadow:inset 0 -2px 0 rgba(120,70,0,.18)}
 .stock-hero .big{font:800 34px/1.05 var(--disp);color:var(--tinta)}
 
 /* ---------- Gráfico ---------- */
 .graf{position:relative;background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:12px 8px 6px}
 .graf svg{display:block;width:100%;height:auto}
 .graf .tip{position:absolute;pointer-events:none;background:var(--texto);color:#fff;border-radius:10px;padding:6px 10px;font-size:14px;white-space:nowrap;transform:translate(-50%,-110%)}
-.graf text{font-family:var(--cuerpo);font-size:12px;fill:var(--suave)}
-.barra-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--linea)}
+.graf text{font-family:var(--cuerpo);font-size:11px;fill:var(--suave)}
+.barra-h{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--linea)}
 .barra-h:last-child{border-bottom:0}
-.barra-h .nom{width:110px;flex:none;font-weight:600}
-.barra-h .pista{flex:1;height:10px;background:var(--linea);border-radius:4px;overflow:hidden}
+.barra-h .nom{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barra-h .pista{grid-column:1/-1;grid-row:2;height:10px;background:var(--linea);border-radius:4px;overflow:hidden}
 .barra-h .pista span{display:block;height:100%;background:var(--tinta-2);border-radius:0 4px 4px 0}
-.barra-h .v{width:96px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.barra-h .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 .tabla th,.tabla td{padding:8px 12px;border-bottom:1px solid var(--linea);text-align:right}
 .tabla th:first-child,.tabla td:first-child{text-align:left}
@@ -286,15 +314,15 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 <script>
 /* =================== CONFIGURACIÓN =================== */
 // Pega aquí la URL de tu Apps Script (termina en /exec). Vacía = modo demo con datos de ejemplo.
-const API_URL = "https://script.google.com/macros/s/AKfycbyN_8JfVpolH8PHMiHIOqkdPk79CyHedBjKYD-0NEbXyYxZW4uhz8eSS4orC9rIhDY5/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzwMezm8lm8TLyN_PAIzlizZHPwN6zfzQzkf8W2ChR9yvAMothLuz8c4KTpOdkuc8x6/exec";
 /* ===================================================== */
 
 const NEGOCIO_DEFECTO = "Venta de Huevos";
 const PRODUCTOS_BASE = [
-  { nombre: "Jaba", kg: 15, precio: "" },
-  { nombre: "Plancha", kg: 1.9, precio: "" },
-  { nombre: "Kilo", kg: 1, precio: "" },
-  { nombre: "Unidad", kg: 0.063, precio: "" }
+  { nombre: "Jaba", modo: "jaba", kg: 15, precio: "" },
+  { nombre: "Kilo", modo: "kilo", kg: 1, precio: "" },
+  { nombre: "Plancha", modo: "unidad", kg: 1.9, precio: "" },
+  { nombre: "Unidad", modo: "unidad", kg: 0.063, precio: "" }
 ];
 const METODOS = ["Efectivo", "Yape", "Plin", "Transferencia"];
 const CAT_GASTO = ["Transporte", "Combustible", "Empaque", "Alquiler", "Otro"];
@@ -302,7 +330,7 @@ const MOTIVOS = ["Rotos", "Vencidos", "Consumo propio", "Otro"];
 const DIAS = [["lu", 1, "L", "lunes"], ["ma", 2, "M", "martes"], ["mi", 3, "X", "miércoles"], ["ju", 4, "J", "jueves"], ["vi", 5, "V", "viernes"], ["sa", 6, "S", "sábado"], ["do", 0, "D", "domingo"]];
 const HOJAS = { Clientes: "clientes", Ventas: "ventas", Pagos: "pagos", Compras: "compras", Mermas: "mermas", Gastos: "gastos", Pedidos: "pedidos" };
 const PRINCIPALES = ["inicio", "clientes", "vender", "cobrar", "mas"];
-const TITULOS = { reparto: "Reparto", stock: "Stock y compras", gastos: "Gastos", caja: "Caja del día", reportes: "Reportes", ajustes: "Ajustes" };
+const TITULOS = { reparto: "Reparto", stock: "Stock y compras", gastos: "Gastos", caja: "Caja del día", reportes: "Reportes", ajustes: "Ajustes", comprar: "Registrar compra" };
 
 /* ---------- Utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -382,7 +410,7 @@ let modalRender = null, pickerCb = null;
 let _memo = null;
 
 const M = {
-  venta: null, cobro: null, F: {},
+  venta: null, cobro: null, compra: null, F: {},
   busqueda: "", filtroClientes: "todos", pickerQ: "", pickerOpc: {},
   repartoFecha: hoy(), gastosMes: hoy().slice(0, 7), cajaFecha: hoy(), cajaContado: "",
   periodo: "7d", desde: sumarDias(hoy(), -29), hasta: hoy(), vuelve: null
@@ -396,6 +424,7 @@ function normalizar(d) {
   return o;
 }
 
+function modoPorNombre(n) { return /jaba/i.test(n) ? "jaba" : /kilo|^kg$/i.test(n) ? "kilo" : "unidad"; }
 function cfg() {
   const c = S.config || {};
   let productos = null;
@@ -403,14 +432,40 @@ function cfg() {
   if (!Array.isArray(productos) || !productos.length) productos = PRODUCTOS_BASE;
   return {
     negocio: c.negocio || NEGOCIO_DEFECTO,
-    productos: productos.map(p => ({ nombre: String(p.nombre), kg: num(p.kg) || 1, precio: p.precio })),
+    productos: productos.map(p => ({ nombre: String(p.nombre), modo: ["jaba", "kilo", "unidad"].includes(p.modo) ? p.modo : modoPorNombre(String(p.nombre)), kg: num(p.kg) || 1, precio: p.precio })),
     diasAviso: num(c.diasAviso) || 7,
     diasAlerta: num(c.diasAlerta) || 15,
     stockMinKg: (c.stockMinKg === undefined || c.stockMinKg === "") ? 30 : num(c.stockMinKg)
   };
 }
-const kgDe = prod => { const p = cfg().productos.find(x => x.nombre === prod); return p ? p.kg : 1; };
-const unidadGrande = () => cfg().productos.reduce((a, p) => p.kg > a.kg ? p : a, { nombre: "kg", kg: 1 });
+const prodDe = n => cfg().productos.find(x => x.nombre === n) || { nombre: String(n || ""), modo: "unidad", kg: 1, precio: "" };
+const kgDe = n => { const p = prodDe(n); return p.modo === "jaba" ? memo().jabaKg : p.modo === "kilo" ? 1 : p.kg; };
+const unidadGrande = () => { const j = cfg().productos.find(p => p.modo === "jaba"); return j ? { nombre: j.nombre, kg: memo().jabaKg } : cfg().productos.reduce((a, p) => p.kg > a.kg ? p : a, { nombre: "kg", kg: 1 }); };
+function plural(n, nombre) { const w = String(nombre).toLowerCase(); return Math.abs(num(n) - 1) < 1e-9 ? w : /[aeiou]$/.test(w) ? w + "s" : w + "es"; }
+const _lin = new WeakMap();
+function lineasDe(x) {
+  if (_lin.has(x)) return _lin.get(x);
+  let l = null; try { l = JSON.parse(x.detalle); } catch (e) {}
+  if (!Array.isArray(l) || !l.length) l = x.producto ? [{ p: x.producto, m: "unidad", c: num(x.cantidad), u: num(x.precio || x.costoUnit), s: num(x.total) }] : [];
+  _lin.set(x, l); return l;
+}
+const kgLinea = l => l.m === "unidad" ? num(l.c) * prodDe(l.p).kg : num(l.k);
+const subLinea = l => r2(l.m === "unidad" ? num(l.c) * num(l.u) : l.m === "jaba" && l.por === "pieza" ? num(l.u) : num(l.k) * num(l.u));
+const kgDoc = x => (x.kg !== undefined && x.kg !== "" && x.kg !== null) ? num(x.kg) : suma(lineasDe(x), kgLinea);
+function resumenLineas(ls) {
+  const g = {}, orden = [];
+  ls.forEach(l => { if (!g[l.p]) { g[l.p] = { m: l.m, n: 0, kg: 0, c: 0 }; orden.push(l.p); } const o = g[l.p]; o.n++; o.kg += kgLinea(l); o.c += num(l.c); });
+  return orden.map(p => { const o = g[p];
+    if (o.m === "jaba") return `${o.n} ${plural(o.n, p)} (${fnum(o.kg)} kg)`;
+    if (o.m === "kilo") return `${fnum(o.kg)} kg${/^kilos?$/i.test(p) ? "" : " de " + p.toLowerCase()}`;
+    return `${fnum(o.c)} ${plural(o.c, p)}`; }).join(", ");
+}
+function titulosLineas(ls) { const cont = {}, tot = {}; ls.forEach(l => tot[l.p] = (tot[l.p] || 0) + 1); return ls.map(l => { cont[l.p] = (cont[l.p] || 0) + 1; return l.m === "jaba" && tot[l.p] > 1 ? `${l.p} ${cont[l.p]}` : l.p; }); }
+function textoLinea(l, titulo) {
+  if (l.m === "unidad") return `${titulo}: ${fnum(l.c)} x ${money(l.u)} = ${money(l.s)}`;
+  if (l.m === "jaba" && l.por === "pieza") return `${titulo}: ${fnum(l.k)} kg, ${money(l.s)}`;
+  return `${titulo}: ${fnum(l.k)} kg x ${money(l.u)} = ${money(l.s)}`;
+}
 const clientePorId = id => S.clientes.find(c => same(c.id, id));
 const preciosCliente = c => { try { return JSON.parse(c.precios || "{}") || {}; } catch (e) { return {}; } };
 
@@ -418,28 +473,31 @@ const preciosCliente = c => { try { return JSON.parse(c.precios || "{}") || {}; 
 function invalidar() { _memo = null; }
 function memo() {
   if (_memo) return _memo;
-  const deudas = {};
-  S.clientes.forEach(c => deudas[c.id] = calcDeuda(c.id));
-  let kgC = 0, costoC = 0;
-  S.compras.forEach(c => { kgC += num(c.cantidad) * kgDe(c.producto); costoC += num(c.total); });
-  const costoKg = kgC > 0 ? costoC / kgC : 0;
-  const stock = kgC - suma(S.ventas, v => num(v.cantidad) * kgDe(v.producto)) - suma(S.mermas, m => num(m.cantidad) * kgDe(m.producto));
-  _memo = { deudas, costoKg, stock };
+  let nJ = 0, kJ = 0, kgC = 0, costoC = 0;
+  S.compras.forEach(x => { lineasDe(x).forEach(l => { if (l.m === "jaba" && num(l.k) > 0) { nJ++; kJ += num(l.k); } }); kgC += kgDoc(x); costoC += num(x.total); });
+  const ref = cfg().productos.find(p => p.modo === "jaba");
+  _memo = { deudas: {}, jabaKg: nJ ? kJ / nJ : (ref ? ref.kg : 15), costoKg: kgC > 0 ? costoC / kgC : 0, stock: 0 };
+  _memo.stock = kgC - suma(S.ventas, kgDoc) - suma(S.mermas, m => num(m.cantidad) * kgDe(m.producto));
+  S.clientes.forEach(c => _memo.deudas[c.id] = calcDeuda(c.id));
   return _memo;
 }
-function calcDeuda(cid) {
+function pendientes(cid) {
   const vs = S.ventas.filter(v => same(v.clienteId, cid)).sort(porFecha);
   let pagado = suma(S.pagos.filter(p => same(p.clienteId, cid)), p => p.monto);
-  let saldo = 0, desde = null;
+  const lista = [];
   for (const v of vs) {
     const f = num(v.total) - num(v.aCuenta);
     if (f <= 0.004) continue;
     if (pagado >= f - 0.004) { pagado -= f; continue; }
-    saldo += f - pagado; pagado = 0;
-    if (!desde) desde = f10(v.fecha);
+    lista.push({ v, falta: r2(f - pagado) }); pagado = 0;
   }
-  saldo = r2(saldo - pagado);
-  return { saldo, desde: saldo > 0.004 ? desde : null, dias: saldo > 0.004 && desde ? Math.max(0, diasEntre(desde, hoy())) : 0 };
+  return { lista, aFavor: r2(pagado) };
+}
+function calcDeuda(cid) {
+  const p = pendientes(cid);
+  const saldo = r2(suma(p.lista, x => x.falta) - p.aFavor);
+  const desde = saldo > 0.004 && p.lista.length ? f10(p.lista[0].v.fecha) : null;
+  return { saldo, desde, dias: desde ? Math.max(0, diasEntre(desde, hoy())) : 0 };
 }
 const deudaDe = cid => memo().deudas[cid] || calcDeuda(cid);
 const costoKg = () => memo().costoKg;
@@ -449,19 +507,27 @@ function edadTxt(d) {
   if (!(d.saldo > 0.004)) return "";
   return `<span class="edad ${nivel(d.dias)}">Debe desde ${relDias(d.dias)}</span>`;
 }
-function ultimoPrecio(prod) {
-  const v = S.ventas.filter(x => x.producto === prod && num(x.precio) > 0).sort(porFecha).pop();
-  return v ? num(v.precio) : 0;
+function precioSugerido(ctx, nombre) {
+  const p = prodDe(nombre), o = M[ctx], por = p.modo === "jaba" ? o.precioPor : "kg";
+  if (ctx === "venta" && por === "kg") { const c = clientePorId(o.clienteId); if (c) { const pe = num(preciosCliente(c)[p.nombre]); if (pe > 0) return pe; } }
+  const hist = [...(ctx === "venta" ? S.ventas : S.compras)].sort(porFecha).reverse();
+  for (const x of hist) { const l = lineasDe(x).find(l => l.p === p.nombre && (l.m !== "jaba" || (l.por || "kg") === por) && num(l.u) > 0); if (l) return num(l.u); }
+  if (ctx === "venta" && por === "kg" && num(p.precio) > 0) return num(p.precio);
+  return "";
 }
-function precioPara(cid, prod) {
-  const c = clientePorId(cid);
-  const pc = c ? num(preciosCliente(c)[prod]) : 0;
-  if (pc > 0) return { precio: pc, fuente: "Precio especial de este cliente" };
-  const u = ultimoPrecio(prod);
-  if (u > 0) return { precio: u, fuente: "Último precio que cobraste" };
-  const p = cfg().productos.find(x => x.nombre === prod);
-  if (p && num(p.precio) > 0) return { precio: num(p.precio), fuente: "Precio de lista" };
-  return { precio: "", fuente: "" };
+function nuevaLinea(ctx, nombre) {
+  const p = prodDe(nombre), o = M[ctx];
+  const prev = [...o.lineas].reverse().find(l => l.p === p.nombre);
+  const u = prev && prev.u !== "" ? prev.u : String(precioSugerido(ctx, p.nombre));
+  return { p: p.nombre, m: p.modo, k: "", c: p.modo === "unidad" ? "1" : "", u };
+}
+const lineaEf = (ctx, l) => ({ ...l, por: l.m === "jaba" ? M[ctx].precioPor : "kg" });
+function repreciar(ctx, soloJabas) {
+  const vistos = {};
+  M[ctx].lineas.forEach(l => { if (soloJabas && l.m !== "jaba") return; if (!(l.p in vistos)) vistos[l.p] = String(precioSugerido(ctx, l.p)); l.u = vistos[l.p]; });
+}
+function enfocarLinea(ctx, i) {
+  setTimeout(() => { const el = document.getElementById(ctx + "k" + i) || document.getElementById(ctx + "c" + i); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }, 40);
 }
 const codDia = fecha => DIAS.find(d => d[1] === aFecha(fecha).getDay())[0];
 function pedidosDe(fecha) {
@@ -547,7 +613,13 @@ async function cargar() {
     persistir(); invalidar(); $("#login").hidden = true; render();
   } catch (e) {
     if (e.tipo === "pin") { ls.del("huevos_pin"); mostrarLogin(intentoPin ? "PIN incorrecto. Intenta otra vez" : "Escribe el PIN"); }
-    else { enLinea = false; pintarSync(); if (!cache) toast("Sin conexión. Revisa tu internet", true); }
+    else {
+      enLinea = false; pintarSync();
+      const motivo = e.tipo === "servidor" ? "Google Sheets respondió: " + e.message
+        : "No se pudo conectar con Google Sheets. Revisa que la URL termine en /exec y que el acceso sea \"Cualquier usuario\".";
+      if (!$("#login").hidden) { ls.del("huevos_pin"); $("#loginMsg").textContent = motivo; }
+      else if (!cache) toast(motivo, true);
+    }
   }
 }
 
@@ -590,6 +662,7 @@ function ir(v, sinScroll) {
   vista = v;
   if (v === "vender" && !M.venta) M.venta = nuevaVenta();
   if (v === "cobrar" && !M.cobro) M.cobro = nuevoCobro();
+  if (v === "comprar" && !M.compra) nuevaCompra();
   render(true);
   if (!sinScroll) window.scrollTo(0, 0);
 }
@@ -602,7 +675,7 @@ function filaDeudor(c) {
     <span class="monto ${d.saldo > 0.004 ? "rojo" : d.saldo < -0.004 ? "verde" : "suave"}">${d.saldo > 0.004 ? money(d.saldo) : d.saldo < -0.004 ? money(-d.saldo) : "S/ 0.00"}</span></button>`;
 }
 function descVenta(v) {
-  const base = `${fnum(v.cantidad)} ${esc(v.producto)} a ${money(v.precio)}`;
+  const base = esc(v.resumen || resumenLineas(lineasDe(v)));
   const t = num(v.total), a = num(v.aCuenta);
   const pago = a >= t - 0.004 ? `Pagó completo${v.metodo ? " con " + esc(v.metodo) : ""}` : a > 0 ? `Pagó ${money(a)}${v.metodo ? " con " + esc(v.metodo) : ""}, fió ${money(t - a)}` : "Fiado";
   return { base, pago };
@@ -703,7 +776,7 @@ VISTAS.inicio = () => {
     <div class="tile"><div class="lbl">Vendiste</div><div class="val num">${money(vendido)}</div><div class="det">${vh.length} ${vh.length === 1 ? "venta" : "ventas"}</div></div>
     <button class="tile" style="text-align:left" data-a="ir" data-b="caja"><div class="lbl">Cobraste</div><div class="val num verde">${money(cobrado)}</div><div class="det">Ver caja del día</div></button>
     <div class="tile"><div class="lbl">Ganancia</div><div class="val num">${S.compras.length ? money(ganancia) : "—"}</div><div class="det">${S.compras.length ? "Venta menos costo" : "Registra compras para verla"}</div></div>
-    <button class="tile ${bajo ? "alerta" : ""}" style="text-align:left" data-a="ir" data-b="stock"><div class="lbl">Stock</div><div class="val num">${S.compras.length ? `${fnum(stock / ug.kg)} ${esc(ug.nombre.toLowerCase())}s` : "—"}</div><div class="det">${S.compras.length ? (bajo ? "Te estás quedando sin huevos" : `${fnum(stock)} kg aprox.`) : "Registra tu primera compra"}</div></button>
+    <button class="tile ${bajo ? "alerta" : ""}" style="text-align:left" data-a="ir" data-b="stock"><div class="lbl">Stock</div><div class="val num">${S.compras.length ? `${fnum(stock / ug.kg)} ${esc(plural(2, ug.nombre))}` : "—"}</div><div class="det">${S.compras.length ? (bajo ? "Te estás quedando sin huevos" : `${fnum(stock)} kg aprox.`) : "Registra tu primera compra"}</div></button>
   </section>
   ${peds.length ? `<div class="cab-sec"><h2>Reparto de hoy</h2><button class="enlace" data-a="ir" data-b="reparto">Ver reparto</button></div>
     <div class="lista">${pend.length ? pend.slice(0, 4).map(p => filaPedido(p, h)).join("") : `<div class="vacio">Entregaste los ${peds.length} pedidos de hoy</div>`}</div>` : ""}
@@ -713,120 +786,176 @@ VISTAS.inicio = () => {
   <div class="lista">${(() => { const m = movimientos().reverse().slice(0, 8); return m.length ? m.map(x => filaMov(x)).join("") : `<div class="vacio">Aquí aparecerán tus ventas y cobros. Empieza con el botón Vender.</div>`; })()}</div>`;
 };
 
+/* ---------- Editor de lo que se vende o se compra ---------- */
+function editorLineas(ctx) {
+  const o = M[ctx], cont = {};
+  const jaba = o.lineas.find(l => l.m === "jaba");
+  const filas = o.lineas.map((l, i) => {
+    cont[l.p] = (cont[l.p] || 0) + 1;
+    const titulo = l.m === "jaba" ? `${l.p} ${cont[l.p]}` : l.m === "kilo" ? `${l.p} suelto` : l.p;
+    let campos;
+    if (l.m === "unidad") campos = `<div><label class="f-s" for="${ctx}c${i}">Cantidad</label><input id="${ctx}c${i}" class="peso" data-m="${ctx}.lineas.${i}.c" data-enter="${ctx}|${esc(l.p)}" enterkeyhint="next" inputmode="decimal" value="${esc(l.c)}" placeholder="0" autocomplete="off"></div>
+      <div><label class="f-s" for="${ctx}u${i}">Precio de cada una</label>${inputSoles(ctx + "u" + i, `${ctx}.lineas.${i}.u`, l.u)}</div>`;
+    else campos = `<div><label class="f-s" for="${ctx}k${i}">Peso</label><div class="kg"><input id="${ctx}k${i}" class="peso" data-m="${ctx}.lineas.${i}.k" data-enter="${ctx}|${esc(l.p)}" enterkeyhint="next" inputmode="decimal" value="${esc(l.k)}" placeholder="0.0" autocomplete="off"><span>kg</span></div></div>
+      <div><label class="f-s" for="${ctx}u${i}">${l.m === "jaba" && o.precioPor === "pieza" ? "Precio de esta " + esc(l.p.toLowerCase()) : "Precio por kilo"}</label>${inputSoles(ctx + "u" + i, `${ctx}.lineas.${i}.u`, l.u)}</div>`;
+    return `<div class="linea"><div class="l-cab"><span class="l-tit">${esc(titulo)}</span><span class="l-sub num" id="${ctx}s${i}">${money(subLinea(lineaEf(ctx, l)))}</span>
+      <button class="borrar" data-a="quitarLinea" data-b="${ctx}" data-c="${i}" aria-label="Quitar ${esc(titulo)}">${ico("x", 18)}</button></div><div class="dos">${campos}</div></div>`;
+  }).join("");
+  const grupos = {};
+  o.lineas.forEach(l => { (grupos[l.p] = grupos[l.p] || []).push(l); });
+  const mismo = Object.entries(grupos).filter(([, ls]) => ls.length > 1 && num(ls[0].u) > 0 && ls.some(l => num(l.u) !== num(ls[0].u)))
+    .map(([p, ls]) => `<button class="enlace" data-a="mismoPrecio" data-b="${ctx}" data-c="${esc(p)}">Poner ${money(ls[0].u)} en todas las ${esc(plural(2, p))}</button>`).join("");
+  return `${jaba ? `<div class="segm" style="margin-bottom:12px" role="group" aria-label="Cómo se cobra">${[["kg", "Precio por kilo"], ["pieza", `Precio por ${esc(jaba.p.toLowerCase())}`]].map(([k, t]) => `<button class="${o.precioPor === k ? "on" : ""}" data-a="precioPor" data-b="${ctx}" data-c="${k}">${t}</button>`).join("")}</div>` : ""}
+    <div class="lineas">${filas || `<div class="vacio-l">Toca un botón de abajo para agregar</div>`}</div>
+    ${mismo ? `<div style="margin-top:4px">${mismo}</div>` : ""}
+    <div class="agregar">${cfg().productos.map(p => `<button class="mini-btn" data-a="agregarLinea" data-b="${ctx}" data-c="${esc(p.nombre)}">${ico("plus", 18)}${esc(p.modo === "kilo" ? p.nombre + " suelto" : p.nombre)}</button>`).join("")}</div>
+    <div class="total-l"><span id="${ctx}Res">${textoTotalL(ctx)}</span><b class="num" id="${ctx}Total">${money(suma(o.lineas, l => subLinea(lineaEf(ctx, l))))}</b></div>`;
+}
+function textoTotalL(ctx) { const ls = M[ctx].lineas.filter(l => l.m === "unidad" ? num(l.c) > 0 : num(l.k) > 0); return ls.length ? esc(resumenLineas(ls)) : "Total"; }
+function actualizarTotales(ctx) {
+  const t = $("#" + ctx + "Total"); if (t) t.textContent = money(suma(M[ctx].lineas, l => subLinea(lineaEf(ctx, l))));
+  const r = $("#" + ctx + "Res"); if (r) r.innerHTML = textoTotalL(ctx);
+  if (ctx === "venta") { const v = $("#vResumen"); if (v) v.innerHTML = resumenVenta(); }
+}
+function validarLineas(ctx) {
+  const o = M[ctx], cont = {};
+  if (!o.lineas.length) return ctx === "venta" ? "Agrega lo que llevó" : "Agrega lo que compraste";
+  for (const l of o.lineas) {
+    cont[l.p] = (cont[l.p] || 0) + 1;
+    const t = l.m === "jaba" ? `la ${l.p.toLowerCase()} ${cont[l.p]}` : l.p.toLowerCase();
+    if (l.m === "unidad" ? num(l.c) <= 0 : num(l.k) <= 0) return l.m === "unidad" ? `Falta la cantidad de ${t}` : `Falta el peso de ${t}`;
+    if (num(l.u) <= 0) return `Falta el precio de ${t}`;
+  }
+  return null;
+}
+function lineasFinales(ctx) {
+  return M[ctx].lineas.map(l => { const e = lineaEf(ctx, l); const o = { p: e.p, m: e.m }; if (e.m === "unidad") o.c = num(e.c); else o.k = num(e.k); o.u = num(e.u); if (e.m === "jaba") o.por = e.por; o.s = subLinea(e); return o; });
+}
+const tituloPaso = (n, t) => `<h2 class="paso-t"><span class="n">${n}</span>${t}</h2>`;
+const opcion = (accion, k, actual, tit, sub) => `<button class="opcion ${actual === k ? "on" : ""}" data-a="${accion}" data-b="${k}"><span class="radio"></span><span class="f-main"><span class="f-t">${tit}</span>${sub ? `<span class="f-s">${sub}</span>` : ""}</span></button>`;
+
 /* ---------- Vender ---------- */
 function nuevaVenta() {
-  return { clienteId: "", producto: cfg().productos[0].nombre, cantidad: "", precio: "", fuente: "", modo: "todo", aCuenta: "", metodo: "Efectivo", fecha: hoy(), notas: "", pedidoId: "" };
-}
-function aplicarPrecio() {
-  const v = M.venta, p = precioPara(v.clienteId, v.producto);
-  v.precio = p.precio === "" ? "" : String(p.precio); v.fuente = p.fuente;
+  M.venta = { clienteId: "", lineas: [], precioPor: ls.get("huevos_por_venta") || "kg", modo: "todo", aCuenta: "", metodo: "Efectivo", fecha: hoy(), notas: "", pedidoId: "" };
+  const p = cfg().productos.find(x => x.modo === "jaba") || cfg().productos[0];
+  M.venta.lineas.push(nuevaLinea("venta", p.nombre));
+  return M.venta;
 }
 function calcV() {
   const v = M.venta;
-  const total = r2(num(v.cantidad) * num(v.precio));
+  const total = r2(suma(v.lineas, l => subLinea(lineaEf("venta", l))));
   const pago = v.modo === "todo" ? total : v.modo === "fiado" ? 0 : r2(num(v.aCuenta));
   const fiado = r2(Math.max(0, total - pago));
   const c = clientePorId(v.clienteId);
   const saldoAntes = c ? deudaDe(c.id).saldo : 0;
+  const kg = suma(v.lineas, kgLinea);
   const avisos = [];
   if (v.modo === "parte" && pago > total + 0.004) avisos.push(["r", "Lo que pagó es más que el total"]);
-  if (!c && fiado > 0) avisos.push(["r", "Para fiar tienes que elegir un cliente"]);
+  if (!c && fiado > 0) avisos.push(["r", "Para fiar tienes que elegir a quién le vendes"]);
   if (c && num(c.limite) > 0 && fiado > 0 && saldoAntes + fiado > num(c.limite) + 0.004) avisos.push(["a", `Pasa su límite de fiado (${money(c.limite)})`]);
-  if (c && fiado > 0 && saldoAntes > 0.004 && nivel(deudaDe(c.id).dias) === "r") avisos.push(["a", `Tiene deuda de ${relDias(deudaDe(c.id).dias)} sin pagar`]);
-  const kg = num(v.cantidad) * kgDe(v.producto);
-  if (S.compras.length && kg > 0 && kg > stockKg() + 0.01) avisos.push(["a", `Según tu stock solo te quedan ${fnum(stockKg())} kg`]);
-  return { total, pago, fiado, c, saldoAntes, avisos };
+  if (c && fiado > 0 && saldoAntes > 0.004 && nivel(deudaDe(c.id).dias) === "r") avisos.push(["a", `Ya tiene una deuda de ${relDias(deudaDe(c.id).dias)}`]);
+  if (S.compras.length && kg > 0 && kg > stockKg() + 0.01) avisos.push(["a", `Según lo que registraste solo te quedan ${fnum(stockKg())} kg`]);
+  return { total, pago, fiado, c, saldoAntes, avisos, kg };
 }
 function resumenVenta() {
   const r = calcV();
-  return `<div class="r"><span>Total</span><b class="num">${money(r.total)}</b></div>
+  if (!r.total) return `<div class="r"><span>Cuando pongas peso y precio, aquí verás cuánto queda debiendo.</span></div>`;
+  return `<div class="r"><span>Total de la venta</span><b class="num">${money(r.total)}</b></div>
     <div class="r"><span>Pagó ahora</span><span class="num">${money(Math.min(r.pago, r.total))}</span></div>
-    <div class="r grande"><span>Queda fiado</span><span class="num ${r.fiado > 0 ? "rojo" : ""}">${money(r.fiado)}</span></div>
-    ${r.c ? `<div class="r"><span>${esc(r.c.nombre)} quedaría debiendo</span><b class="num">${money(r.saldoAntes + r.fiado)}</b></div>` : ""}
+    <div class="r grande"><span>Queda debiendo</span><span class="num ${r.fiado > 0 ? "rojo" : ""}">${money(r.fiado)}</span></div>
+    ${r.c && (r.fiado > 0 || r.saldoAntes > 0.004) ? `<div class="r"><span>Sumando lo de antes, ${esc(r.c.nombre)} debería</span><b class="num">${money(r.saldoAntes + r.fiado)}</b></div>` : ""}
     ${r.avisos.length ? `<div class="avisos">${r.avisos.map(([t, m]) => `<div class="aviso ${t === "r" ? "r" : ""}">${ico("alert", 20)}<span>${m}</span></div>`).join("")}</div>` : ""}`;
 }
 VISTAS.vender = () => {
   const v = M.venta;
-  if (!cfg().productos.some(p => p.nombre === v.producto)) v.producto = cfg().productos[0].nombre;
   const pedido = v.pedidoId && S.pedidos.find(p => p.id === v.pedidoId);
   return `<h1 class="titulo-vista">Nueva venta</h1>
   ${pedido ? `<div class="aviso info" style="margin-top:8px">${ico("truck", 20)}<span>Entrega del pedido de ${esc(pedido.cliente)}</span></div>` : ""}
-  <div class="campo"><span class="lbl">Cliente</span>${selectorCliente("venta", { contado: true })}</div>
-  <div class="campo"><span class="lbl">Producto</span>${chipsProducto("venta")}</div>
-  <div class="dos">
-    <div class="campo"><label class="lbl" for="vCant">Cantidad</label>${stepper("venta", "vCant")}</div>
-    <div class="campo"><label class="lbl" for="vPrecio">Precio por ${esc(v.producto.toLowerCase())}</label>${inputSoles("vPrecio", "venta.precio", v.precio)}<small class="hint" id="vFuente">${esc(v.fuente)}</small></div>
-  </div>
-  <div class="campo"><span class="lbl">¿Cómo pagó?</span>
-    <div class="segm" role="group">${[["todo", "Pagó todo"], ["fiado", "Fiado"], ["parte", "Una parte"]].map(([k, t]) => `<button class="${v.modo === k ? "on" : ""}" data-a="modoPago" data-b="${k}">${t}</button>`).join("")}</div>
-    ${v.modo === "parte" ? `<div style="margin-top:10px">${inputSoles("vACuenta", "venta.aCuenta", v.aCuenta)}</div>` : ""}
-  </div>
-  ${v.modo !== "fiado" ? `<div class="campo"><span class="lbl">Pagó con</span>${chipsMetodo("venta")}</div>` : ""}
+  <section class="paso">${tituloPaso(1, "¿A quién le vendes?")}${selectorCliente("venta", { contado: true })}</section>
+  <section class="paso">${tituloPaso(2, "¿Qué llevó?")}${editorLineas("venta")}</section>
+  <section class="paso">${tituloPaso(3, "¿Pagó?")}
+    <div class="opciones">${opcion("modoPago", "todo", v.modo, "Sí, pagó todo")}${opcion("modoPago", "parte", v.modo, "Pagó una parte")}${opcion("modoPago", "fiado", v.modo, "No pagó, se lo fié", v.clienteId ? "" : "Primero elige a quién le vendes")}</div>
+    ${v.modo === "parte" ? `<div style="margin-top:10px"><label class="lbl" for="vACuenta">¿Cuánto pagó?</label>${inputSoles("vACuenta", "venta.aCuenta", v.aCuenta)}</div>` : ""}
+    ${v.modo !== "fiado" ? `<div class="campo"><span class="lbl">¿Con qué pagó?</span>${chipsMetodo("venta")}</div>` : ""}
+  </section>
+  <div class="resumen" id="vResumen">${resumenVenta()}</div>
   <details class="mas-op" ${v.notas || v.fecha !== hoy() ? "open" : ""}><summary>Cambiar fecha o agregar nota</summary>
     <div class="dos"><div><label class="lbl" for="vFecha">Fecha</label><input id="vFecha" type="date" data-m="venta.fecha" value="${esc(v.fecha)}"></div>
     <div><label class="lbl" for="vNotas">Nota</label><input id="vNotas" data-m="venta.notas" value="${esc(v.notas)}" placeholder="Opcional"></div></div>
   </details>
-  <div class="resumen" id="vResumen">${resumenVenta()}</div>
   <button class="btn yema" data-a="guardarVenta">${ico("check")}Guardar venta</button>`;
 };
 function guardarVenta() {
-  const v = M.venta, r = calcV();
-  const cant = num(v.cantidad), precio = num(v.precio);
-  if (cant <= 0) return toast("Escribe la cantidad", true);
-  if (precio <= 0) return toast("Escribe el precio", true);
+  const v = M.venta, err = validarLineas("venta");
+  if (err) return toast(err, true);
+  const r = calcV();
   if (v.modo === "parte" && num(v.aCuenta) <= 0) return toast("Escribe cuánto pagó", true);
   if (r.pago > r.total + 0.004) return toast("Lo que pagó es más que el total", true);
-  if (!r.c && r.fiado > 0) return toast("Para fiar, elige un cliente", true);
+  if (!r.c && r.fiado > 0) return toast("Para fiar, elige a quién le vendes", true);
   if (r.c && num(r.c.limite) > 0 && r.fiado > 0 && r.saldoAntes + r.fiado > num(r.c.limite) + 0.004
       && !confirm(`${r.c.nombre} quedaría debiendo ${money(r.saldoAntes + r.fiado)} y su límite es ${money(r.c.limite)}. ¿Fiar igual?`)) return;
-  const kg = cant * kgDe(v.producto);
-  if (S.compras.length && kg > stockKg() + 0.01 && !confirm(`Según lo registrado solo te quedan ${fnum(stockKg())} kg. ¿Guardar igual?`)) return;
+  if (S.compras.length && r.kg > stockKg() + 0.01 && !confirm(`Según lo registrado solo te quedan ${fnum(stockKg())} kg. ¿Guardar igual?`)) return;
+  const lineas = lineasFinales("venta");
   const item = {
     id: uid("v"), fecha: v.fecha || hoy(), clienteId: r.c ? r.c.id : "", cliente: r.c ? r.c.nombre : "",
-    producto: v.producto, cantidad: cant, precio, total: r.total, aCuenta: r2(Math.min(r.pago, r.total)),
-    metodo: r.pago > 0 ? v.metodo : "", costo: r2(kg * costoKg()), pedidoId: v.pedidoId || "", notas: v.notas.trim(), creado: ""
+    resumen: resumenLineas(lineas), piezas: lineas.filter(l => l.m === "jaba").length, kg: r2(r.kg), total: r.total,
+    aCuenta: r2(Math.min(r.pago, r.total)), metodo: r.pago > 0 ? v.metodo : "", costo: r2(r.kg * costoKg()),
+    pedidoId: v.pedidoId || "", detalle: JSON.stringify(lineas), notas: v.notas.trim(), creado: ""
   };
+  ls.set("huevos_por_venta", v.precioPor);
   guardarItem("Ventas", item);
-  const prod = v.producto;
-  M.venta = nuevaVenta(); M.venta.producto = prod;
+  nuevaVenta();
   render(true);
   abrirModal(() => exito("venta", item));
 }
 
 /* ---------- Cobrar ---------- */
-function nuevoCobro() { return { clienteId: "", monto: "", metodo: "Efectivo", fecha: hoy(), notas: "" }; }
+function nuevoCobro() { return { clienteId: "", modo: "todo", monto: "", metodo: "Efectivo", fecha: hoy(), notas: "" }; }
+function montoCobro() {
+  const k = M.cobro, c = clientePorId(k.clienteId); if (!c) return 0;
+  const s = Math.max(0, deudaDe(c.id).saldo);
+  return k.modo === "todo" && s > 0 ? s : r2(num(k.monto));
+}
 function resumenCobro() {
-  const c = clientePorId(M.cobro.clienteId);
-  if (!c) return `<div class="r"><span>Elige un cliente para ver su deuda</span></div>`;
-  const d = deudaDe(c.id), m = num(M.cobro.monto), despues = r2(d.saldo - m);
-  return `<div class="r"><span>Debe ahora</span><b class="num">${money(Math.max(0, d.saldo))}</b></div>
+  const c = clientePorId(M.cobro.clienteId); if (!c) return "";
+  const d = deudaDe(c.id), m = montoCobro(), despues = r2(d.saldo - m);
+  return `<div class="r"><span>Debía</span><b class="num">${money(Math.max(0, d.saldo))}</b></div>
     <div class="r"><span>Paga</span><span class="num">${money(m)}</span></div>
-    <div class="r grande"><span>${despues < -0.004 ? "Queda a favor" : "Queda debiendo"}</span><span class="num ${despues > 0.004 ? "rojo" : "verde"}">${money(Math.abs(despues))}</span></div>`;
+    <div class="r grande"><span>${despues < -0.004 ? "Le queda a favor" : "Queda debiendo"}</span><span class="num ${despues > 0.004 ? "rojo" : "verde"}">${Math.abs(despues) > 0.004 ? money(Math.abs(despues)) : "Nada"}</span></div>`;
 }
 VISTAS.cobrar = () => {
   const k = M.cobro, c = clientePorId(k.clienteId), d = c ? deudaDe(c.id) : null;
-  return `<h1 class="titulo-vista">Registrar pago</h1>
-  <div class="campo"><span class="lbl">¿Quién paga?</span>${selectorCliente("cobro")}</div>
-  <div class="campo"><label class="lbl" for="cMonto">¿Cuánto paga?</label>${inputSoles("cMonto", "cobro.monto", k.monto)}
-    ${d && d.saldo > 0.004 ? `<div class="rapidos-monto"><button class="mini-btn yema" data-a="montoRapido" data-b="${d.saldo}">Todo: ${money(d.saldo)}</button>
-    ${[10, 20, 50, 100].filter(x => x < d.saldo).map(x => `<button class="mini-btn" data-a="montoRapido" data-b="${x}">S/ ${x}</button>`).join("")}</div>` : ""}
-  </div>
-  <div class="campo"><span class="lbl">Pagó con</span>${chipsMetodo("cobro")}</div>
+  if (!c) {
+    const deben = S.clientes.map(x => ({ x, d: deudaDe(x.id) })).filter(o => o.d.saldo > 0.004).sort((a, b) => b.d.dias - a.d.dias);
+    return `<h1 class="titulo-vista">Cobrar</h1><p class="bajada">Toca a la persona que te está pagando.</p>
+      ${deben.length ? `<div class="lista">${deben.map(o => `<button class="fila" data-a="cobrarA" data-b="${esc(o.x.id)}">${avatar(o.x.nombre)}<span class="f-main"><span class="f-t">${esc(o.x.nombre)}</span>${edadTxt(o.d)}</span><span class="monto rojo">${money(o.d.saldo)}</span></button>`).join("")}</div>` : `<div class="lista"><div class="vacio">Nadie te debe ahora mismo</div></div>`}
+      <button class="btn sec" data-a="elegirCliente" data-b="cobro">${ico("search")}Buscar otro cliente</button>`;
+  }
+  const debe = d.saldo > 0.004, pend = pendientes(c.id).lista;
+  if (!debe && k.modo === "todo") k.modo = "parte";
+  return `<h1 class="titulo-vista">Cobrar</h1>
+  <section class="paso">${tituloPaso(1, "¿Quién paga?")}${selectorCliente("cobro")}</section>
+  ${debe ? `<div class="saldo-box"><div class="suave" style="font-weight:700">Debe</div><div class="big num rojo">${money(d.saldo)}</div><div style="margin-top:4px">${edadTxt(d)}</div>
+    <details class="mas-op" style="margin-top:8px;border:0;padding:0"><summary>Ver qué debe</summary><div class="lista" style="margin-top:6px">${pend.map(x => `<div class="fila"><span class="f-main"><span class="f-t w">${cap(fechaCorta(x.v.fecha))}: ${descVenta(x.v).base}</span><span class="f-s">Venta de ${money(x.v.total)}${num(x.v.aCuenta) > 0 ? `, ese día pagó ${money(x.v.aCuenta)}` : ""}</span></span><span class="monto rojo">${money(x.falta)}</span></div>`).join("")}</div></details></div>`
+    : `<div class="aviso info" style="margin-top:12px">${ico("check", 20)}<span>${esc(c.nombre)} no debe nada. Si te deja un adelanto, anótalo aquí.</span></div>`}
+  <section class="paso">${tituloPaso(2, "¿Cuánto pagó?")}
+    ${debe ? `<div class="opciones">${opcion("modoCobro", "todo", k.modo, `Pagó todo: ${money(d.saldo)}`)}${opcion("modoCobro", "parte", k.modo, "Pagó una parte")}</div>` : ""}
+    ${k.modo === "parte" ? `<div style="margin-top:10px">${inputSoles("cMonto", "cobro.monto", k.monto)}</div>` : ""}
+  </section>
+  <section class="paso">${tituloPaso(3, "¿Con qué pagó?")}${chipsMetodo("cobro")}</section>
+  <div class="resumen verde-bg" id="cResumen">${resumenCobro()}</div>
   <details class="mas-op" ${k.notas || k.fecha !== hoy() ? "open" : ""}><summary>Cambiar fecha o agregar nota</summary>
     <div class="dos"><div><label class="lbl" for="cFecha">Fecha</label><input id="cFecha" type="date" data-m="cobro.fecha" value="${esc(k.fecha)}"></div>
     <div><label class="lbl" for="cNotas">Nota</label><input id="cNotas" data-m="cobro.notas" value="${esc(k.notas)}" placeholder="Opcional"></div></div>
   </details>
-  <div class="resumen verde-bg" id="cResumen">${resumenCobro()}</div>
-  <button class="btn verde" data-a="guardarCobro">${ico("check")}Guardar pago</button>
-  ${!c ? (() => { const deben = S.clientes.map(x => ({ x, d: deudaDe(x.id) })).filter(o => o.d.saldo > 0.004).sort((a, b) => b.d.dias - a.d.dias).slice(0, 5);
-    return deben.length ? `<h2>Los que más tiempo deben</h2><div class="lista">${deben.map(o => `<button class="fila" data-a="cobrarA" data-b="${esc(o.x.id)}">${avatar(o.x.nombre)}<span class="f-main"><span class="f-t">${esc(o.x.nombre)}</span>${edadTxt(o.d)}</span><span class="monto rojo">${money(o.d.saldo)}</span></button>`).join("")}</div>` : ""; })() : ""}`;
+  <button class="btn verde" data-a="guardarCobro">${ico("check")}Guardar pago</button>`;
 };
 function guardarCobro() {
-  const k = M.cobro, c = clientePorId(k.clienteId), monto = r2(num(k.monto));
+  const k = M.cobro, c = clientePorId(k.clienteId), monto = montoCobro();
   if (!c) return toast("Elige quién paga", true);
-  if (monto <= 0) return toast("Escribe cuánto paga", true);
+  if (monto <= 0) return toast("Escribe cuánto pagó", true);
   const s = deudaDe(c.id).saldo;
-  if (monto > s + 0.004 && !confirm(`${c.nombre} debe ${money(Math.max(0, s))} y está pagando ${money(monto)}. La diferencia queda a su favor. ¿Guardar igual?`)) return;
+  if (monto > s + 0.004 && s > 0.004 && !confirm(`${c.nombre} debe ${money(s)} y está pagando ${money(monto)}. La diferencia queda a su favor. ¿Guardar igual?`)) return;
   const item = { id: uid("p"), fecha: k.fecha || hoy(), clienteId: c.id, cliente: c.nombre, monto, metodo: k.metodo, notas: k.notas.trim(), creado: "" };
   guardarItem("Pagos", item);
   M.cobro = nuevoCobro();
@@ -836,8 +965,8 @@ function guardarCobro() {
 
 /* ---------- Constancias ---------- */
 function textoVenta(v) {
-  const c = clientePorId(v.clienteId), s = c ? deudaDe(c.id).saldo : 0;
-  return `*${cfg().negocio}*\nVenta del ${fechaCorta(v.fecha)}\n${fnum(v.cantidad)} ${v.producto} x ${money(v.precio)} = ${money(v.total)}\n` +
+  const c = clientePorId(v.clienteId), s = c ? deudaDe(c.id).saldo : 0, ls_ = lineasDe(v), tit = titulosLineas(ls_);
+  return `*${cfg().negocio}*\nVenta del ${fechaCorta(v.fecha)}\n${ls_.map((l, i) => textoLinea(l, tit[i])).join("\n")}\n*Total: ${money(v.total)}*\n` +
     `Pagó: ${money(v.aCuenta)}${v.metodo ? ` (${v.metodo})` : ""}\n` + (c ? `Saldo pendiente: ${money(Math.max(0, s))}\n` : "") + `Gracias por su compra.`;
 }
 function textoPago(p) {
@@ -845,16 +974,14 @@ function textoPago(p) {
   return `*${cfg().negocio}*\nRecibimos su pago de ${money(p.monto)} (${p.metodo}) el ${fechaCorta(p.fecha)}.\n${s > 0.004 ? `Saldo pendiente: ${money(s)}` : s < -0.004 ? `Saldo a favor: ${money(-s)}` : "Su cuenta queda al día."}\nGracias.`;
 }
 function textoEstado(c) {
-  const d = deudaDe(c.id);
-  const ult = movimientos(c.id).filter(m => m._t === "p" || num(m.total) - num(m.aCuenta) > 0.004).slice(-6);
-  const lineas = ult.map(m => m._t === "v" ? `- ${fechaCorta(m.fecha)}: ${fnum(m.cantidad)} ${m.producto}, ${money(m.total)}${num(m.aCuenta) > 0 ? ` (pagó ${money(m.aCuenta)})` : ""}` : `- ${fechaCorta(m.fecha)}: pago ${money(m.monto)}`);
-  return `Hola ${c.nombre}, te saluda ${cfg().negocio}.\nTu saldo pendiente es de *${money(d.saldo)}*.\n\nÚltimos movimientos:\n${lineas.join("\n")}\n\nGracias.`;
+  const d = deudaDe(c.id), p = pendientes(c.id).lista;
+  return `Hola ${c.nombre}, te saluda ${cfg().negocio}.\nTu saldo pendiente es de *${money(d.saldo)}*.\n\nDetalle:\n${p.map(x => `- ${fechaCorta(x.v.fecha)}: ${x.v.resumen || resumenLineas(lineasDe(x.v))}, falta ${money(x.falta)}`).join("\n")}\n\nGracias.`;
 }
 function exito(tipo, item) {
   const c = clientePorId(item.clienteId), tel = c && c.telefono;
   const s = c ? deudaDe(c.id).saldo : 0;
   const titulo = tipo === "venta" ? "Venta guardada" : "Pago guardado";
-  const det = tipo === "venta" ? `${fnum(item.cantidad)} ${esc(item.producto)}, ${money(item.total)}` : `${money(item.monto)} con ${esc(item.metodo)}`;
+  const det = tipo === "venta" ? `${esc(item.resumen)}, ${money(item.total)}` : `${money(item.monto)} con ${esc(item.metodo)}`;
   return `<div class="asa"></div><div class="exito"><div class="check">${ico("check", 34)}</div>
     <h3 style="margin:0;font:800 24px var(--disp)">${titulo}</h3>
     <p style="margin:6px 0 0">${esc(item.cliente || "Venta al contado")}: ${det}</p>
@@ -918,14 +1045,17 @@ function formCliente(id, alGuardar) {
     notas: c ? c.notas || "" : "", limite: c && num(c.limite) > 0 ? String(c.limite) : "", precios: cfg().productos.map(p => num(precios[p.nombre]) > 0 ? String(precios[p.nombre]) : ""), alGuardar };
   abrirModal(() => {
     const F = M.F, tieneMovs = F.id && movimientos(F.id).length;
+    const abierto = F.direccion || F.limite || F.notas || F.precios.some(x => x);
     return `<div class="asa"></div><div class="m-cab"><h3>${F.id ? "Editar cliente" : "Nuevo cliente"}</h3><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
-    <div class="campo"><label class="lbl" for="fNombre">Nombre</label><input id="fNombre" data-m="F.nombre" value="${esc(F.nombre)}" placeholder="Ej: Bodega Rosita"></div>
-    <div class="campo"><label class="lbl" for="fTel">Celular / WhatsApp</label><input id="fTel" type="tel" inputmode="tel" data-m="F.telefono" value="${esc(F.telefono)}" placeholder="987 654 321"></div>
-    <div class="campo"><label class="lbl" for="fDir">Dirección o referencia</label><input id="fDir" data-m="F.direccion" value="${esc(F.direccion)}" placeholder="Para el reparto y el mapa"></div>
-    <div class="campo"><label class="lbl" for="fLim">Límite de fiado</label>${inputSoles("fLim", "F.limite", F.limite, "Sin límite")}<small class="hint">La app te avisa si una venta fiada lo pasa</small></div>
-    <div class="campo"><span class="lbl">Precios especiales</span><small class="hint" style="margin:-4px 0 8px">Déjalo vacío para usar el precio normal</small>
-      <div class="dos">${cfg().productos.map((p, i) => `<div><label class="f-s" for="fp${i}">${esc(p.nombre)}</label>${inputSoles("fp" + i, "F.precios." + i, F.precios[i], "Normal")}</div>`).join("")}</div></div>
-    <div class="campo"><label class="lbl" for="fNotas">Notas</label><textarea id="fNotas" data-m="F.notas" placeholder="Ej: paga los sábados">${esc(F.notas)}</textarea></div>
+    <div class="campo"><label class="lbl" for="fNombre">Nombre</label><input id="fNombre" data-m="F.nombre" value="${esc(F.nombre)}" placeholder="Ej: Bodega Rosita" autocomplete="off"></div>
+    <div class="campo"><label class="lbl" for="fTel">Celular <span class="suave" style="font-weight:400">(opcional, para WhatsApp)</span></label><input id="fTel" type="tel" inputmode="tel" data-m="F.telefono" value="${esc(F.telefono)}" placeholder="987 654 321"></div>
+    <details class="mas-op" ${abierto ? "open" : ""}><summary>Más datos (opcional)</summary>
+      <div class="campo" style="margin-top:6px"><label class="lbl" for="fDir">Dirección o referencia</label><input id="fDir" data-m="F.direccion" value="${esc(F.direccion)}" placeholder="Para el reparto y el mapa"></div>
+      <div class="campo"><label class="lbl" for="fLim">¿Hasta cuánto le fías?</label>${inputSoles("fLim", "F.limite", F.limite, "Sin límite")}<small class="hint">La app te avisa si una venta fiada pasa este monto</small></div>
+      <div class="campo"><span class="lbl">Precio especial para este cliente</span><small class="hint" style="margin:-4px 0 8px">Déjalo vacío para usar el precio de siempre</small>
+        <div class="dos">${cfg().productos.map((p, i) => `<div><label class="f-s" for="fp${i}">${esc(p.nombre)} ${p.modo === "unidad" ? "(cada una)" : "(por kilo)"}</label>${inputSoles("fp" + i, "F.precios." + i, F.precios[i], "Normal")}</div>`).join("")}</div></div>
+      <div class="campo"><label class="lbl" for="fNotas">Notas</label><textarea id="fNotas" data-m="F.notas" placeholder="Ej: paga los sábados">${esc(F.notas)}</textarea></div>
+    </details>
     <button class="btn tinta" data-a="guardarCliente">${ico("check")}Guardar cliente</button>
     ${F.id && !tieneMovs ? `<button class="btn peligro" data-a="borrarCliente">${ico("trash")}Eliminar cliente</button>` : ""}`;
   });
@@ -983,7 +1113,7 @@ VISTAS.mas = () => {
   const ug = unidadGrande();
   const t = [
     ["reparto", "truck", "Reparto", peds.length ? (pend ? `${pend} por entregar hoy` : "Todo entregado hoy") : "Pedidos fijos y entregas"],
-    ["stock", "box", "Stock y compras", S.compras.length ? `${fnum(stockKg() / ug.kg)} ${esc(ug.nombre.toLowerCase())}s en stock` : "Registra lo que compras"],
+    ["stock", "box", "Stock y compras", S.compras.length ? `${fnum(stockKg() / ug.kg)} ${esc(plural(2, ug.nombre))} en stock` : "Registra lo que compras"],
     ["gastos", "receipt", "Gastos", `${money(gm)} este mes`],
     ["caja", "wallet", "Caja del día", "Efectivo, Yape y Plin de hoy"],
     ["reportes", "chart", "Reportes", "Ventas, ganancia y clientes"],
@@ -1043,51 +1173,55 @@ function guardarPedido() {
 
 /* ---------- Stock ---------- */
 VISTAS.stock = () => {
-  const st = stockKg(), ck = costoKg(), ug = unidadGrande(), c = cfg();
+  const st = stockKg(), ck = costoKg(), ug = unidadGrande(), c = cfg(), mm = memo();
   const bajo = S.compras.length && st < c.stockMinKg;
   const llenos = S.compras.length ? Math.max(0, Math.min(30, Math.round(st / Math.max(c.stockMinKg * 3, 1) * 30))) : 0;
   const compras = [...S.compras].sort(porFecha).reverse().slice(0, 15);
   const mermas = [...S.mermas].sort(porFecha).reverse().slice(0, 10);
+  const hayJaba = cfg().productos.some(p => p.modo === "jaba");
   return `<section class="stock-hero">
     <div class="bandeja" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<i class="${i < llenos ? "lleno" : ""}"></i>`).join("")}</div>
-    <div><div class="suave" style="font-weight:700">Tienes aprox.</div>
-      <div class="big num">${S.compras.length ? `${fnum(st / ug.kg)} ${esc(ug.nombre.toLowerCase())}s` : "—"}</div>
-      <div class="suave">${S.compras.length ? `${fnum(st)} kg` : "Registra tu primera compra"}</div></div>
+    <div><div class="suave" style="font-weight:700">Te quedan aprox.</div>
+      <div class="big num">${S.compras.length ? `${fnum(Math.max(0, st))} kg` : "—"}</div>
+      <div class="suave">${S.compras.length ? (hayJaba ? `unas ${fnum(Math.max(0, st) / ug.kg)} ${esc(plural(2, ug.nombre))}` : "") : "Registra tu primera compra"}</div></div>
   </section>
   ${bajo ? `<div class="aviso" style="margin-top:10px">${ico("alert", 20)}<span>Te quedan menos de ${fnum(c.stockMinKg)} kg. Toca reponer.</span></div>` : ""}
   ${S.compras.length ? `<div class="tiles" style="margin-top:12px">
-    <div class="tile"><div class="lbl">Te cuesta</div><div class="val num">${money(ck * ug.kg)}</div><div class="det">por ${esc(ug.nombre.toLowerCase())}, en promedio</div></div>
-    <div class="tile"><div class="lbl">Valor del stock</div><div class="val num">${money(Math.max(0, st) * ck)}</div><div class="det">a precio de compra</div></div></div>` : ""}
+    <div class="tile"><div class="lbl">El kilo te cuesta</div><div class="val num">${money(ck)}</div><div class="det">en promedio. Tu stock vale ${money(Math.max(0, st) * ck)}</div></div>
+    ${hayJaba ? `<div class="tile"><div class="lbl">Cada ${esc(ug.nombre.toLowerCase())} pesa</div><div class="val num">${fnum(mm.jabaKg)} kg</div><div class="det">en promedio, según tus compras</div></div>` : ""}</div>` : ""}
   <div class="btns" style="margin-top:14px"><button class="btn tinta" data-a="nuevaCompra">${ico("plus")}Compra</button><button class="btn sec" data-a="nuevaMerma">${ico("minus")}Merma</button></div>
   <p class="hint">Si ya tenías huevos guardados, regístralos como una compra con el proveedor "Stock inicial".</p>
   <h2>Compras</h2>
-  <div class="lista">${compras.length ? compras.map(x => `<div class="fila"><span class="ic-circ">${ico("box", 20)}</span><span class="f-main"><span class="f-t">${fnum(x.cantidad)} ${esc(x.producto)} a ${money(x.costoUnit)}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.proveedor || "Sin proveedor")}${x.metodo ? `, pagó con ${esc(x.metodo)}` : ""}</span></span><span class="monto">${money(x.total)}</span><button class="borrar" data-a="borrar" data-b="Compras" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`).join("") : `<div class="vacio">Sin compras registradas</div>`}</div>
+  <div class="lista">${compras.length ? compras.map(x => { const kg = kgDoc(x); return `<div class="fila"><span class="ic-circ">${ico("box", 20)}</span><span class="f-main"><span class="f-t w">${esc(x.resumen || resumenLineas(lineasDe(x)))}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.proveedor || "Sin proveedor")}${kg > 0 ? `. ${money(num(x.total) / kg)} el kilo` : ""}</span></span><span class="monto">${money(x.total)}</span><button class="borrar" data-a="borrar" data-b="Compras" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`; }).join("") : `<div class="vacio">Sin compras registradas</div>`}</div>
   <h2>Mermas</h2>
-  <div class="lista">${mermas.length ? mermas.map(x => `<div class="fila"><span class="ic-circ" style="background:var(--rojo-claro);color:var(--rojo)">${ico("minus", 20)}</span><span class="f-main"><span class="f-t">${fnum(x.cantidad)} ${esc(x.producto)}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.motivo)}${x.notas ? `. ${esc(x.notas)}` : ""}</span></span><span class="monto rojo">${money(num(x.cantidad) * kgDe(x.producto) * ck)}</span><button class="borrar" data-a="borrar" data-b="Mermas" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`).join("") : `<div class="vacio">Anota aquí los huevos rotos o que no se vendieron</div>`}</div>`;
+  <div class="lista">${mermas.length ? mermas.map(x => `<div class="fila"><span class="ic-circ" style="background:var(--rojo-claro);color:var(--rojo)">${ico("minus", 20)}</span><span class="f-main"><span class="f-t">${fnum(x.cantidad)} ${esc(plural(x.cantidad, x.producto))}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.motivo)}${x.notas ? `. ${esc(x.notas)}` : ""}</span></span><span class="monto rojo">${money(num(x.cantidad) * kgDe(x.producto) * ck)}</span><button class="borrar" data-a="borrar" data-b="Mermas" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`).join("") : `<div class="vacio">Anota aquí los huevos rotos o que no se vendieron</div>`}</div>`;
 };
-function formCompra() {
-  const prod = unidadGrande().nombre;
+function nuevaCompra() {
   const ult = [...S.compras].sort(porFecha).pop();
-  M.F = { _tipo: "compra", proveedor: ult ? ult.proveedor : "", producto: prod, cantidad: "", costoUnit: ult && ult.producto === prod ? String(ult.costoUnit) : "", metodo: "Efectivo", fecha: hoy(), notas: "" };
-  abrirModal(() => {
-    const F = M.F, provs = [...new Set(S.compras.map(c => c.proveedor).filter(Boolean))];
-    return `<div class="asa"></div><div class="m-cab"><h3>Registrar compra</h3><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
-    <div class="campo"><label class="lbl" for="kProv">Proveedor</label><input id="kProv" list="provs" data-m="F.proveedor" value="${esc(F.proveedor)}" placeholder="Ej: Granja San Pedro"><datalist id="provs">${provs.map(p => `<option value="${esc(p)}">`).join("")}</datalist></div>
-    <div class="campo"><span class="lbl">Producto</span>${chipsProducto("F")}</div>
-    <div class="dos"><div class="campo"><label class="lbl" for="kCant">Cantidad</label>${stepper("F", "kCant")}</div>
-      <div class="campo"><label class="lbl" for="kCosto">Costo por ${esc(F.producto.toLowerCase())}</label>${inputSoles("kCosto", "F.costoUnit", F.costoUnit)}</div></div>
-    <div class="campo"><span class="lbl">Pagaste con</span>${chipsMetodo("F")}</div>
-    <div class="campo"><label class="lbl" for="kFecha">Fecha</label><input id="kFecha" type="date" data-m="F.fecha" value="${esc(F.fecha)}"></div>
-    <div class="resumen"><div class="r grande" style="border:0;margin:0;padding:0"><span>Total</span><span class="num" id="fTotal">${money(num(F.cantidad) * num(F.costoUnit))}</span></div></div>
-    <button class="btn tinta" data-a="guardarCompra">${ico("check")}Guardar compra</button>`;
-  });
+  M.compra = { proveedor: ult ? ult.proveedor || "" : "", lineas: [], precioPor: ls.get("huevos_por_compra") || "kg", metodo: "Efectivo", fecha: hoy(), notas: "" };
+  const p = cfg().productos.find(x => x.modo === "jaba") || cfg().productos[0];
+  M.compra.lineas.push(nuevaLinea("compra", p.nombre));
+  return M.compra;
 }
+VISTAS.comprar = () => {
+  const k = M.compra, provs = [...new Set([...S.compras].sort(porFecha).reverse().map(c => c.proveedor).filter(Boolean))].slice(0, 4);
+  return `<p class="bajada" style="margin-top:12px">Anota lo que compraste cuando llegues a casa.</p>
+  <section class="paso">${tituloPaso(1, "¿A quién le compraste?")}
+    ${provs.length ? `<div class="chips" style="margin-bottom:10px">${provs.map(p => `<button class="chip ${k.proveedor === p ? "on" : ""}" data-a="proveedor" data-b="${esc(p)}">${esc(p)}</button>`).join("")}</div>` : ""}
+    <input data-m="compra.proveedor" value="${esc(k.proveedor)}" placeholder="Nombre del proveedor o granja" aria-label="Proveedor" autocomplete="off"></section>
+  <section class="paso">${tituloPaso(2, "Anota peso por peso")}${editorLineas("compra")}</section>
+  <section class="paso">${tituloPaso(3, "¿Con qué pagaste?")}${chipsMetodo("compra")}
+    <div class="campo"><label class="lbl" for="kFecha">¿Qué día compraste?</label><input id="kFecha" type="date" data-m="compra.fecha" value="${esc(k.fecha)}"></div></section>
+  <button class="btn tinta" data-a="guardarCompra">${ico("check")}Guardar compra</button>`;
+};
 function guardarCompra() {
-  const F = M.F, cant = num(F.cantidad), cu = num(F.costoUnit);
-  if (cant <= 0) return toast("Escribe la cantidad", true);
-  if (cu <= 0) return toast("Escribe el costo", true);
-  guardarItem("Compras", { id: uid("k"), fecha: F.fecha || hoy(), proveedor: F.proveedor.trim(), producto: F.producto, cantidad: cant, costoUnit: cu, total: r2(cant * cu), metodo: F.metodo, notas: "", creado: "" });
-  cerrarModal(); toast("Compra guardada"); render(true);
+  const k = M.compra, err = validarLineas("compra");
+  if (err) return toast(err, true);
+  const lineas = lineasFinales("compra"), kg = r2(suma(lineas, kgLinea));
+  guardarItem("Compras", { id: uid("k"), fecha: k.fecha || hoy(), proveedor: k.proveedor.trim(), resumen: resumenLineas(lineas), piezas: lineas.filter(l => l.m === "jaba").length,
+    kg, total: r2(suma(lineas, l => l.s)), metodo: k.metodo, detalle: JSON.stringify(lineas), notas: k.notas.trim(), creado: "" });
+  ls.set("huevos_por_compra", k.precioPor);
+  M.compra = null; toast("Compra guardada"); ir("stock");
 }
 function formMerma() {
   M.F = { _tipo: "merma", producto: "Unidad", cantidad: "", motivo: "Rotos", fecha: hoy(), notas: "" };
@@ -1177,8 +1311,7 @@ VISTAS.caja = () => {
     <p class="c-sub" style="margin-bottom:0">Lo que entró en efectivo menos lo que pagaste en efectivo</p></section>
   <div class="campo"><label class="lbl" for="contado">¿Cuánto efectivo contaste?</label>${inputSoles("contado", "cajaContado", M.cajaContado)}<div style="margin-top:8px" id="cajaDif">${difCaja()}</div></div>
   <h2>Por forma de pago</h2>
-  <div class="lista"><table class="tabla num"><thead><tr><th></th><th>Entró</th><th>Salió</th><th>Neto</th></tr></thead><tbody>
-    ${k.filas.map(x => `<tr><td>${x.m}</td><td class="verde">${money(x.ent)}</td><td>${money(x.sal)}</td><td><b>${money(x.neto)}</b></td></tr>`).join("")}</tbody></table></div>
+  <div class="lista">${k.filas.some(x => x.ent || x.sal) ? k.filas.filter(x => x.ent || x.sal).map(x => `<div class="fila"><span class="f-main"><span class="f-t">${x.m}</span><span class="f-s">Entró <b class="verde">${money(x.ent)}</b>, salió ${money(x.sal)}</span></span><span class="monto ${x.neto < 0 ? "rojo" : ""}">${money(x.neto)}</span></div>`).join("") : `<div class="vacio">Sin movimientos de dinero</div>`}</div>
   <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(textoCaja(f))}" target="_blank" rel="noopener">${ico("wa")}Enviar resumen por WhatsApp</a>
   <h2>Movimientos del día</h2>
   <div class="lista">${movs.length ? movs.map(m => `<div class="fila"><span class="f-main"><span class="f-t">${m[1]}</span><span class="f-s">${m[2]}</span></span><span class="monto ${m[4]}">${m[3]}</span></div>`).join("") : `<div class="vacio">No hubo entradas ni salidas de dinero este día</div>`}</div>`;
@@ -1194,13 +1327,13 @@ function rango() {
 }
 function niceMax(v) { if (v <= 0) return 10; const p = Math.pow(10, Math.floor(Math.log10(v))); const n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
 function grafico(datos, etiqueta) {
-  const W = 640, H = 220, pl = 52, pr = 8, pt = 14, pb = 30, n = datos.length;
+  const W = 360, H = 190, pl = 40, pr = 8, pt = 14, pb = 30, n = datos.length;
   const max = niceMax(Math.max(...datos.map(d => d.v), 0));
-  const cw = (W - pl - pr) / n, bw = Math.max(3, Math.min(34, cw * 0.62));
+  const cw = (W - pl - pr) / n, bw = Math.max(2, Math.min(26, cw * 0.62));
   const y = v => pt + (H - pt - pb) * (1 - v / max);
-  const paso = Math.ceil(n / 8);
+  const paso = Math.ceil(n / 7);
   let s = "";
-  [0, 0.5, 1].forEach(t => { const yy = y(max * t); s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="${t ? "#E8ECF4" : "#C9D2E3"}" stroke-width="1"/><text x="${pl - 8}" y="${yy + 4}" text-anchor="end">${money(max * t).replace(".00", "")}</text>`; });
+  [0, 0.5, 1].forEach(t => { const yy = y(max * t); s += `<line x1="${pl}" x2="${W - pr}" y1="${yy}" y2="${yy}" stroke="${t ? "#E8ECF4" : "#C9D2E3"}" stroke-width="1"/><text x="${pl - 6}" y="${yy + 4}" text-anchor="end">${fnum(Math.round(max * t))}</text>`; });
   datos.forEach((d, i) => {
     const x = pl + cw * i + (cw - bw) / 2, yy = y(d.v), base = y(0), h = base - yy, r = Math.min(4, h, bw / 2);
     if (h > 0.5) s += `<path d="M${x},${base} V${yy + r} Q${x},${yy} ${x + r},${yy} H${x + bw - r} Q${x + bw},${yy} ${x + bw},${yy + r} V${base} Z" fill="var(--tinta-2)"/>`;
@@ -1227,7 +1360,9 @@ VISTAS.reportes = () => {
   let serie = [];
   if (nd <= 62) { for (let i = 0; i < nd; i++) { const f = sumarDias(d, i); serie.push({ l: nd <= 8 ? aFecha(f).toLocaleDateString("es-PE", { weekday: "short" }).replace(".", "") : String(aFecha(f).getDate()), t: cap(fechaLarga(f)), v: suma(vs.filter(v => f10(v.fecha) === f), v => v.total) }); } }
   else { const meses = [...new Set(vs.map(v => f10(v.fecha).slice(0, 7)))].sort(); serie = meses.map(m => ({ l: aFecha(m + "-01").toLocaleDateString("es-PE", { month: "short" }).replace(".", ""), t: cap(aFecha(m + "-01").toLocaleDateString("es-PE", { month: "long", year: "numeric" })), v: suma(vs.filter(v => f10(v.fecha).startsWith(m)), v => v.total) })); }
-  const prods = cfg().productos.map(p => ({ n: p.nombre, c: suma(vs.filter(v => v.producto === p.nombre), v => v.cantidad), v: suma(vs.filter(v => v.producto === p.nombre), v => v.total) })).filter(x => x.c > 0);
+  const agg = {};
+  vs.forEach(v => lineasDe(v).forEach(l => { const a = agg[l.p] = agg[l.p] || { n: l.p, m: l.m, piezas: 0, kg: 0, c: 0, v: 0 }; a.piezas++; a.kg += kgLinea(l); a.c += num(l.c); a.v += num(l.s); }));
+  const prods = Object.values(agg).map(a => ({ n: a.n, c: a.m === "jaba" ? `${a.piezas} (${fnum(a.kg)} kg)` : a.m === "kilo" ? `${fnum(a.kg)} kg` : fnum(a.c), v: a.v }));
   const porCli = {}; vs.filter(v => v.clienteId).forEach(v => porCli[v.clienteId] = (porCli[v.clienteId] || 0) + num(v.total));
   const top = Object.entries(porCli).map(([id, v]) => ({ c: clientePorId(id), v })).filter(x => x.c).sort((a, b) => b.v - a.v).slice(0, 5);
   const maxTop = Math.max(1, ...top.map(x => x.v));
@@ -1246,9 +1381,9 @@ VISTAS.reportes = () => {
     <div class="tile kpi-neta"><div class="lbl">Ganancia neta</div><div class="val num">${money(neta)}</div><div class="det">Lo que realmente ganaste</div></div>
   </section>
   ${sinCosto && vs.length ? `<div class="aviso" style="margin-top:10px">${ico("alert", 20)}<span>${sinCosto} ${sinCosto === 1 ? "venta no tiene" : "ventas no tienen"} costo porque no había compras registradas. La ganancia puede verse más alta de lo real.</span></div>` : ""}
-  <h2>Ventas por ${nd <= 62 ? "día" : "mes"}</h2>
+  <h2>Ventas por ${nd <= 62 ? "día" : "mes"} (en soles)</h2>
   ${vs.length ? grafico(serie, "Ventas en soles por " + (nd <= 62 ? "día" : "mes")) : `<div class="lista"><div class="vacio">No hay ventas en estas fechas</div></div>`}
-  ${prods.length ? `<h2>Por producto</h2><div class="lista"><table class="tabla num"><thead><tr><th>Producto</th><th>Cantidad</th><th>Monto</th></tr></thead><tbody>${prods.map(p => `<tr><td>${esc(p.n)}</td><td>${fnum(p.c)}</td><td><b>${money(p.v)}</b></td></tr>`).join("")}</tbody></table></div>` : ""}
+  ${prods.length ? `<h2>Por producto</h2><div class="lista"><table class="tabla num"><thead><tr><th>Producto</th><th>Cantidad</th><th>Monto</th></tr></thead><tbody>${prods.map(p => `<tr><td>${esc(p.n)}</td><td>${p.c}</td><td><b>${money(p.v)}</b></td></tr>`).join("")}</tbody></table></div>` : ""}
   ${top.length ? `<h2>Mejores clientes</h2><div class="lista">${top.map(x => `<div class="barra-h"><span class="nom" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.c.nombre)}</span><span class="pista"><span style="width:${x.v / maxTop * 100}%"></span></span><span class="v">${money(x.v)}</span></div>`).join("")}</div>` : ""}
   ${lentos.length ? `<h2>Los que más demoran en pagar</h2><div class="lista">${lentos.map(x => `<button class="fila" data-a="verCliente" data-b="${esc(x.c.id)}">${avatar(x.c.nombre)}<span class="f-main"><span class="f-t">${esc(x.c.nombre)}</span>${edadTxt(x.d)}</span><span class="monto rojo">${money(x.d.saldo)}</span></button>`).join("")}</div>` : ""}
   ${metodos.length ? `<h2>Cómo te pagaron</h2><div class="lista">${metodos.map(([m, v]) => `<div class="barra-h"><span class="nom">${m}</span><span class="pista"><span style="width:${v / maxM * 100}%"></span></span><span class="v">${money(v)}</span></div>`).join("")}</div>` : ""}
@@ -1258,20 +1393,22 @@ VISTAS.reportes = () => {
 /* ---------- Ajustes ---------- */
 function prepararAjustes() {
   const c = cfg();
-  M.F = { _tipo: "ajustes", negocio: c.negocio, productos: c.productos.map(p => ({ nombre: p.nombre, kg: String(p.kg), precio: p.precio === "" ? "" : String(p.precio) })),
+  M.F = { _tipo: "ajustes", negocio: c.negocio, productos: c.productos.map(p => ({ nombre: p.nombre, modo: p.modo, kg: String(p.kg), precio: p.precio === "" ? "" : String(p.precio) })),
     diasAviso: String(c.diasAviso), diasAlerta: String(c.diasAlerta), stockMinKg: String(c.stockMinKg) };
 }
 VISTAS.ajustes = () => {
   if (M.F._tipo !== "ajustes") prepararAjustes();
   const F = M.F;
+  const modos = [["jaba", "Se pesa cada una"], ["kilo", "Suelto, por kilo"], ["unidad", "Por cantidad"]];
   return `<div class="campo"><label class="lbl" for="aNeg">Nombre del negocio</label><input id="aNeg" data-m="F.negocio" value="${esc(F.negocio)}"><small class="hint">Aparece arriba y en las constancias de WhatsApp</small></div>
-  <h2>Productos</h2>
-  <p class="bajada">La equivalencia en kilos sirve para calcular el stock y el costo. Ajústala a como compras y vendes.</p>
-  <div class="lista">${F.productos.map((p, i) => `<div class="fila" style="flex-wrap:wrap;gap:8px">
-    <div style="flex:2;min-width:120px"><label class="f-s" for="pn${i}">Nombre</label><input id="pn${i}" data-m="F.productos.${i}.nombre" value="${esc(p.nombre)}"></div>
-    <div style="flex:1;min-width:80px"><label class="f-s" for="pk${i}">Kilos</label><input id="pk${i}" data-m="F.productos.${i}.kg" inputmode="decimal" value="${esc(p.kg)}"></div>
-    <div style="flex:1;min-width:96px"><label class="f-s" for="pp${i}">Precio de lista</label><input id="pp${i}" data-m="F.productos.${i}.precio" inputmode="decimal" value="${esc(p.precio)}" placeholder="—"></div>
-    ${F.productos.length > 1 ? `<button class="borrar" style="align-self:flex-end;margin-bottom:6px" data-a="quitarProducto" data-b="${i}" aria-label="Quitar">${ico("trash", 20)}</button>` : ""}</div>`).join("")}</div>
+  <h2>Lo que vendes</h2>
+  <p class="bajada">"Se pesa cada una" es para jabas: cada una lleva su peso. "Por cantidad" es para planchas o unidades: pon cuánto pesa cada una para calcular el stock.</p>
+  <div class="lista">${F.productos.map((p, i) => `<div class="fila" style="flex-wrap:wrap;gap:8px;align-items:flex-end">
+    <div style="flex:1.3;min-width:120px"><label class="f-s" for="pn${i}">Nombre</label><input id="pn${i}" data-m="F.productos.${i}.nombre" value="${esc(p.nombre)}"></div>
+    <div style="flex:1.5;min-width:150px"><label class="f-s" for="pm${i}">Cómo se vende</label><select id="pm${i}" data-m="F.productos.${i}.modo">${modos.map(([k, t]) => `<option value="${k}" ${p.modo === k ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+    ${p.modo === "unidad" ? `<div style="flex:1;min-width:90px"><label class="f-s" for="pk${i}">Kilos c/u</label><input id="pk${i}" data-m="F.productos.${i}.kg" inputmode="decimal" value="${esc(p.kg)}"></div>` : ""}
+    <div style="flex:1;min-width:100px"><label class="f-s" for="pp${i}">${p.modo === "unidad" ? "Precio c/u" : "Precio por kilo"}</label><input id="pp${i}" data-m="F.productos.${i}.precio" inputmode="decimal" value="${esc(p.precio)}" placeholder="—"></div>
+    ${F.productos.length > 1 ? `<button class="borrar" style="margin-bottom:6px" data-a="quitarProducto" data-b="${i}" aria-label="Quitar">${ico("trash", 20)}</button>` : ""}</div>`).join("")}</div>
   <button class="btn sec" data-a="agregarProducto">${ico("plus")}Agregar producto</button>
   <h2>Avisos</h2>
   <div class="dos"><div class="campo" style="margin-top:0"><label class="lbl" for="aAv">Aviso amarillo a los</label><input id="aAv" data-m="F.diasAviso" inputmode="numeric" value="${esc(F.diasAviso)}"><small class="hint">días de deuda</small></div>
@@ -1289,28 +1426,28 @@ VISTAS.ajustes = () => {
 };
 function guardarAjustes() {
   const F = M.F;
-  const productos = F.productos.map(p => ({ nombre: p.nombre.trim(), kg: num(p.kg), precio: num(p.precio) > 0 ? num(p.precio) : "" })).filter(p => p.nombre);
+  const productos = F.productos.map(p => ({ nombre: p.nombre.trim(), modo: p.modo, kg: p.modo === "unidad" ? num(p.kg) : (p.modo === "kilo" ? 1 : num(p.kg) || 15), precio: num(p.precio) > 0 ? num(p.precio) : "" })).filter(p => p.nombre);
   if (!productos.length) return toast("Debe haber al menos un producto", true);
-  if (productos.some(p => p.kg <= 0)) return toast("Cada producto necesita sus kilos", true);
+  if (productos.some(p => p.modo === "unidad" && p.kg <= 0)) return toast("Pon cuántos kilos pesa cada plancha o unidad", true);
   if (new Set(productos.map(p => p.nombre.toLowerCase())).size !== productos.length) return toast("Hay productos con el mismo nombre", true);
   const av = Math.max(1, Math.round(num(F.diasAviso))), al = Math.max(av + 1, Math.round(num(F.diasAlerta)));
   guardarConfig("negocio", F.negocio.trim() || NEGOCIO_DEFECTO);
   guardarConfig("productos", JSON.stringify(productos));
   guardarConfig("diasAviso", av); guardarConfig("diasAlerta", al);
   guardarConfig("stockMinKg", Math.max(0, num(F.stockMinKg)));
-  prepararAjustes(); M.venta = null; toast("Ajustes guardados"); render(true);
+  prepararAjustes(); M.venta = null; M.compra = null; toast("Ajustes guardados"); render(true);
 }
 
 /* =================== Acciones =================== */
 const A = {
   ir: v => ir(v),
-  atras: () => ir("mas"),
+  atras: () => ir(vista === "comprar" ? "stock" : "mas"),
   irInicio: () => { cerrarModal(); ir("inicio"); },
   verDeudores: () => { M.filtroClientes = "deben"; ir("clientes"); },
   cerrarModal, cerrarPicker,
   elegirCliente: ctx => abrirPicker(id => {
     M[ctx].clienteId = id || "";
-    if (ctx === "venta") { aplicarPrecio(); if (!id && M.venta.modo !== "todo") M.venta.modo = "todo"; }
+    if (ctx === "venta") { repreciar("venta"); if (!id && M.venta.modo === "fiado") M.venta.modo = "todo"; }
     cerrarPicker(); ctx === "F" ? repintarModal() : pintar();
   }, { contado: ctx === "venta", nuevo: ctx !== "F" }),
   pick: id => pickerCb && pickerCb(id),
@@ -1319,7 +1456,13 @@ const A = {
     formCliente(null, id => { cerrarModal(); cb(id); });
     if (q) { M.F.nombre = q; repintarModal(); }
   },
-  prod: (ctx, nombre) => { M[ctx].producto = nombre; if (ctx === "venta") aplicarPrecio(); ctx === "F" ? repintarModal() : pintar(); },
+  prod: (ctx, nombre) => { M[ctx].producto = nombre; ctx === "F" ? repintarModal() : pintar(); },
+  agregarLinea: (ctx, p) => { M[ctx].lineas.push(nuevaLinea(ctx, p)); pintar(); enfocarLinea(ctx, M[ctx].lineas.length - 1); },
+  quitarLinea: (ctx, i) => { M[ctx].lineas.splice(Number(i), 1); pintar(); },
+  mismoPrecio: (ctx, p) => { const l = M[ctx].lineas.filter(x => x.p === p); l.forEach(x => x.u = l[0].u); pintar(); },
+  precioPor: (ctx, k) => { if (M[ctx].precioPor === k) return; M[ctx].precioPor = k; repreciar(ctx, true); pintar(); },
+  modoCobro: m => { M.cobro.modo = m; pintar(); if (m === "parte") setTimeout(() => $("#cMonto") && $("#cMonto").focus(), 30); },
+  proveedor: p => { M.compra.proveedor = p; pintar(); },
   metodo: (ctx, m) => { M[ctx].metodo = m; ctx === "F" ? repintarModal() : pintar(); },
   modoPago: m => { M.venta.modo = m; pintar(); if (m === "parte") setTimeout(() => $("#vACuenta") && $("#vACuenta").focus(), 30); },
   paso: (ctx, d) => {
@@ -1330,7 +1473,7 @@ const A = {
   montoRapido: v => { M.cobro.monto = String(r2(num(v))); const i = $("#cMonto"); if (i) i.value = M.cobro.monto; alEscribir("cobro.monto"); },
   guardarVenta, guardarCobro,
   verCliente: id => abrirModal(() => vistaCliente(id)),
-  venderA: id => { cerrarModal(); M.venta = nuevaVenta(); M.venta.clienteId = id; aplicarPrecio(); ir("vender"); },
+  venderA: id => { cerrarModal(); nuevaVenta(); M.venta.clienteId = id; repreciar("venta"); ir("vender"); },
   cobrarA: id => { cerrarModal(); M.cobro = nuevoCobro(); M.cobro.clienteId = id; ir("cobrar"); },
   nuevoCliente: () => formCliente(null),
   editarCliente: id => formCliente(id),
@@ -1351,18 +1494,21 @@ const A = {
   borrarPedido: () => { if (confirm("¿Eliminar este pedido?")) { borrarItem("Pedidos", M.F.id); cerrarModal(); toast("Pedido eliminado"); render(true); } },
   entregar: (id, fecha) => {
     const p = S.pedidos.find(x => x.id === id); if (!p) return;
-    M.venta = nuevaVenta(); Object.assign(M.venta, { clienteId: p.clienteId, producto: p.producto, cantidad: String(p.cantidad), pedidoId: p.id, fecha: fecha || hoy() });
-    aplicarPrecio(); cerrarModal(); ir("vender");
+    nuevaVenta(); Object.assign(M.venta, { clienteId: p.clienteId, pedidoId: p.id, fecha: fecha || hoy(), lineas: [] });
+    const pr = prodDe(p.producto), n = Math.max(1, Math.round(num(p.cantidad)));
+    if (pr.modo === "jaba") for (let i = 0; i < n; i++) M.venta.lineas.push(nuevaLinea("venta", pr.nombre));
+    else { const l = nuevaLinea("venta", pr.nombre); if (pr.modo === "kilo") l.k = String(p.cantidad); else l.c = String(p.cantidad); M.venta.lineas.push(l); }
+    repreciar("venta"); cerrarModal(); ir("vender");
   },
   volverReparto: () => { cerrarModal(); ir("reparto"); },
   repartoDia: d => { M.repartoFecha = sumarDias(M.repartoFecha, Number(d)); pintar(); },
   cajaDia: d => { M.cajaFecha = sumarDias(M.cajaFecha, Number(d)); M.cajaContado = ""; pintar(); },
   gastosMes: d => { const f = aFecha(M.gastosMes + "-01"); f.setMonth(f.getMonth() + Number(d)); M.gastosMes = iso(f).slice(0, 7); pintar(); },
-  nuevaCompra: formCompra, guardarCompra, nuevaMerma: formMerma, guardarMerma, nuevoGasto: formGasto, guardarGasto,
+  nuevaCompra: () => { nuevaCompra(); ir("comprar"); }, guardarCompra, nuevaMerma: formMerma, guardarMerma, nuevoGasto: formGasto, guardarGasto,
   motivo: m => { M.F.motivo = m; repintarModal(); },
   categoria: c => { M.F.categoria = c; repintarModal(); },
   periodo: p => { M.periodo = p; pintar(); },
-  agregarProducto: () => { M.F.productos.push({ nombre: "", kg: "1", precio: "" }); pintar(); },
+  agregarProducto: () => { M.F.productos.push({ nombre: "", modo: "unidad", kg: "1", precio: "" }); pintar(); },
   quitarProducto: i => { M.F.productos.splice(Number(i), 1); pintar(); },
   guardarAjustes,
   subirAhora: () => { if (!API_URL) return toast("Estás en modo demo: todo se guarda en este equipo"); enLinea = true; cola.length ? vaciarCola() : cargar(); },
@@ -1370,17 +1516,19 @@ const A = {
   descartarCola: () => { if (confirm(`Se perderán ${cola.length} cambios que no llegaron a Google Sheets. ¿Continuar?`)) { cola = []; guardarCola(); cargar(); } },
   salir: () => { if (confirm("¿Cerrar sesión en este equipo?")) { ls.del("huevos_pin"); ls.del("huevos_cache"); S = vacio(); render(true); mostrarLogin(); } },
   reiniciarDemo: () => { if (confirm("¿Volver a los datos de ejemplo?")) { ls.del("huevos_demo"); M.F = {}; cargar(); toast("Datos de ejemplo restaurados"); } },
-  vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; ir("inicio"); } }
+  vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; M.compra = null; ir("inicio"); } }
 };
 
 function alEscribir(path) {
-  if (path.startsWith("venta.")) { if (path === "venta.precio") { M.venta.fuente = ""; const h = $("#vFuente"); if (h) h.textContent = ""; } const r = $("#vResumen"); if (r) r.innerHTML = resumenVenta(); }
+  const mL = path.match(/^(venta|compra)\.lineas\.(\d+)\./);
+  if (mL) { const ctx = mL[1], i = Number(mL[2]), l = M[ctx].lineas[i], s = $("#" + ctx + "s" + i); if (s && l) s.textContent = money(subLinea(lineaEf(ctx, l))); actualizarTotales(ctx); return; }
+  if (path.startsWith("venta.")) { const r = $("#vResumen"); if (r) r.innerHTML = resumenVenta(); }
   else if (path.startsWith("cobro.")) { const r = $("#cResumen"); if (r) r.innerHTML = resumenCobro(); }
   else if (path === "pickerQ") $("#pickerLista").innerHTML = pickerLista();
   else if (path === "busqueda") $("#listaClientes").innerHTML = listaClientes();
   else if (path === "cajaContado") $("#cajaDif").innerHTML = difCaja();
   else if (path === "desde" || path === "hasta") pintar();
-  else if (path.startsWith("F.")) { const t = $("#fTotal"); if (t) t.textContent = money(num(M.F.cantidad) * num(M.F.costoUnit)); }
+  else if (/^F\.productos\.\d+\.modo$/.test(path)) pintar();
 }
 
 document.addEventListener("click", e => {
@@ -1397,6 +1545,11 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { if (!$("#picker").hidden) cerrarPicker(); else if (!$("#modal").hidden) cerrarModal(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button][data-a]")) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.enter) {
+    e.preventDefault();
+    const [ctx, p] = e.target.dataset.enter.split("|"), i = Number(e.target.dataset.m.split(".")[2]);
+    if (i < M[ctx].lineas.length - 1) enfocarLinea(ctx, i + 1); else if (num(e.target.value) > 0) A.agregarLinea(ctx, p);
+  }
 });
 document.addEventListener("input", e => {
   const el = e.target, p = el.dataset && el.dataset.m;
@@ -1404,16 +1557,17 @@ document.addEventListener("input", e => {
   setPath(M, p, el.value);
   alEscribir(p);
 });
-document.addEventListener("pointermove", e => {
+function mostrarTip(e) {
   const r = e.target.closest && e.target.closest("[data-tip]");
   document.querySelectorAll(".graf .tip").forEach(tp => { if (!r || !tp.parentNode.contains(r)) tp.hidden = true; });
   if (!r) return;
   const g = r.closest(".graf"), tip = g.querySelector(".tip"), gb = g.getBoundingClientRect(), rb = r.getBoundingClientRect();
   tip.textContent = r.dataset.tip; tip.hidden = false;
-  tip.style.left = Math.min(gb.width - 60, Math.max(60, rb.left - gb.left + rb.width / 2)) + "px";
-  tip.style.top = (e.clientY - gb.top) + "px";
-});
-document.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") document.dispatchEvent(new PointerEvent("pointermove", { clientX: e.clientX, clientY: e.clientY })) || 0; });
+  tip.style.left = Math.min(gb.width - 70, Math.max(70, rb.left - gb.left + rb.width / 2)) + "px";
+  tip.style.top = Math.max(40, e.clientY - gb.top) + "px";
+}
+document.addEventListener("pointermove", mostrarTip);
+document.addEventListener("pointerdown", mostrarTip);
 
 function toast(t, err) {
   const el = $("#toast");
@@ -1437,30 +1591,41 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* =================== Datos de ejemplo =================== */
 function semilla() {
   const d = n => sumarDias(hoy(), -n);
-  const prods = [{ nombre: "Jaba", kg: 15, precio: 95 }, { nombre: "Plancha", kg: 1.9, precio: 14 }, { nombre: "Kilo", kg: 1, precio: 7 }, { nombre: "Unidad", kg: 0.063, precio: 0.5 }];
-  const kg = p => prods.find(x => x.nombre === p).kg, ck = 82 / 15;
-  const cl = [["Bodega Rosita", "987654321", "Jr. Los Pinos 123", 600, { Jaba: 92 }], ["Sra. Carmen", "912345678", "Mz. B Lt. 4, Santa Rosa", 80, {}],
-    ["Restaurante El Sabor", "945001122", "Av. Principal 450", 800, { Jaba: 90 }], ["Panadería San Juan", "955112233", "Av. Grau 210", 0, {}],
+  let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const peso = () => r2(14 + rnd() * 2.4);
+  const prods = [{ nombre: "Jaba", modo: "jaba", kg: 15, precio: 6.5 }, { nombre: "Kilo", modo: "kilo", kg: 1, precio: 7 }, { nombre: "Plancha", modo: "unidad", kg: 1.9, precio: 14 }, { nombre: "Unidad", modo: "unidad", kg: 0.063, precio: 0.5 }];
+  const kgU = p => prods.find(x => x.nombre === p).kg;
+  const cl = [["Bodega Rosita", "987654321", "Jr. Los Pinos 123", 600, { Jaba: 6.3 }], ["Sra. Carmen", "912345678", "Mz. B Lt. 4, Santa Rosa", 80, {}],
+    ["Restaurante El Sabor", "945001122", "Av. Principal 450", 800, { Jaba: 6.2 }], ["Panadería San Juan", "955112233", "Av. Grau 210", 0, {}],
     ["Minimarket Doña Luz", "944556677", "Calle Lima 77", 150, {}], ["Don Julio", "", "", 0, {}]]
     .map((x, i) => ({ id: "c_demo" + i, nombre: x[0], telefono: x[1], direccion: x[2], notas: i === 1 ? "Paga los sábados" : "", limite: x[3] || "", precios: JSON.stringify(x[4]), creado: "" }));
   const ventas = [], pagos = [], compras = [], gastos = [], mermas = [];
   let k = 0;
-  const V = (n, ci, p, cant, precio, a, met, pid) => { const c = ci === null ? null : cl[ci]; const total = r2(cant * precio);
-    ventas.push({ id: "v_demo" + (k++), fecha: d(n), clienteId: c ? c.id : "", cliente: c ? c.nombre : "", producto: p, cantidad: cant, precio, total, aCuenta: a === "t" ? total : a, metodo: a === 0 ? "" : met, costo: r2(cant * kg(p) * ck), pedidoId: pid || "", notas: "", creado: d(n) + "T" + String(8 + k % 10).padStart(2, "0") + ":00:00" }); };
+  const lin = spec => spec.map(([p, x, u]) => { const m = prods.find(q => q.nombre === p).modo; const l = m === "jaba" ? { p, m, k: peso(), u, por: "kg" } : m === "kilo" ? { p, m, k: x, u } : { p, m, c: x, u }; l.s = r2(m === "unidad" ? l.c * l.u : l.k * l.u); return l; });
+  const kgL = l => l.m === "unidad" ? l.c * kgU(l.p) : l.k;
+  const J = (n, u) => Array.from({ length: n }, () => ["Jaba", 0, u]);
+  const V = (n, ci, spec, a, met, pid) => {
+    const c = ci === null ? null : cl[ci], ls_ = lin(spec), total = r2(ls_.reduce((s, l) => s + l.s, 0)), kg = r2(ls_.reduce((s, l) => s + kgL(l), 0));
+    ventas.push({ id: "v_demo" + (k++), fecha: d(n), clienteId: c ? c.id : "", cliente: c ? c.nombre : "", resumen: resumenLineas(ls_), piezas: ls_.filter(l => l.m === "jaba").length, kg, total,
+      aCuenta: a === "t" ? total : a, metodo: a === 0 ? "" : met, costo: r2(kg * 5.58), pedidoId: pid || "", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T" + String(8 + k % 10).padStart(2, "0") + ":00:00" });
+  };
   const P = (n, ci, m, met) => pagos.push({ id: "p_demo" + (k++), fecha: d(n), clienteId: cl[ci].id, cliente: cl[ci].nombre, monto: m, metodo: met, notas: "", creado: d(n) + "T17:00:00" });
-  [[22, 30, 80], [17, 25, 82], [12, 25, 82], [7, 25, 84], [3, 25, 84]].forEach(([n, c, cu]) => compras.push({ id: "k_demo" + (k++), fecha: d(n), proveedor: "Granja San Pedro", producto: "Jaba", cantidad: c, costoUnit: cu, total: c * cu, metodo: n % 2 ? "Transferencia" : "Efectivo", notas: "", creado: d(n) + "T06:00:00" }));
+  [[22, 30, 5.4], [17, 25, 5.5], [12, 25, 5.55], [7, 25, 5.7], [3, 25, 5.7]].forEach(([n, c, cu]) => {
+    const ls_ = lin(J(c, cu)), kg = r2(ls_.reduce((s, l) => s + l.k, 0));
+    compras.push({ id: "k_demo" + (k++), fecha: d(n), proveedor: "Granja San Pedro", resumen: resumenLineas(ls_), piezas: c, kg, total: r2(ls_.reduce((s, l) => s + l.s, 0)), metodo: n % 2 ? "Transferencia" : "Efectivo", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T06:00:00" });
+  });
   for (let n = 20; n >= 0; n--) {
     const wd = aFecha(d(n)).getDay();
-    if (wd !== 0) V(n, 3, "Jaba", 2, 95, "t", n % 3 ? "Efectivo" : "Yape", "pe_demo2");
-    if ([2, 5, 6].includes(wd)) V(n, 2, "Jaba", 5, 90, n === 2 || n === 1 ? 0 : "t", "Transferencia", "pe_demo1");
-    if ([1, 4].includes(wd)) V(n, 0, "Jaba", 3, 92, 100, "Efectivo", "pe_demo0");
-    if ([3, 6].includes(wd) && n < 18) P(n, 0, 170, "Yape");
-    if (n % 2 === 0) V(n, null, "Kilo", 4, 7, "t", n % 4 ? "Efectivo" : "Plin");
-    if (n % 3 === 1) V(n, null, "Plancha", 2, 14, "t", "Efectivo");
+    if (wd !== 0) V(n, 3, J(2, 6.5), "t", n % 3 ? "Efectivo" : "Yape", "pe_demo2");
+    if ([2, 5, 6].includes(wd)) V(n, 2, J(5, 6.2), n === 2 || n === 1 ? 0 : "t", "Transferencia", "pe_demo1");
+    if ([1, 4].includes(wd)) V(n, 0, J(3, 6.3), 100, "Efectivo", "pe_demo0");
+    if ([3, 6].includes(wd) && n < 18) P(n, 0, 180, "Yape");
+    if (n % 2 === 0) V(n, null, [["Kilo", 4, 7]], "t", n % 4 ? "Efectivo" : "Plin");
+    if (n % 3 === 1) V(n, null, [["Plancha", 2, 14]], "t", "Efectivo");
     if (n % 5 === 0) gastos.push({ id: "g_demo" + (k++), fecha: d(n), concepto: "Mototaxi al mercado", categoria: "Transporte", monto: 12, metodo: "Efectivo", notas: "", creado: d(n) + "T07:00:00" });
   }
-  V(18, 1, "Kilo", 3, 7, 0); V(12, 1, "Plancha", 2, 14, 0); P(10, 1, 10, "Efectivo"); V(4, 1, "Kilo", 2, 7, 0);
-  V(9, 4, "Plancha", 4, 14, 20, "Yape"); V(2, 4, "Plancha", 3, 14, "t", "Yape");
+  V(18, 1, [["Kilo", 3, 7]], 0); V(12, 1, [["Plancha", 2, 14]], 0); P(10, 1, 10, "Efectivo"); V(4, 1, [["Kilo", 2, 7]], 0);
+  V(9, 4, [["Plancha", 4, 14]], 20, "Yape"); V(2, 4, [["Plancha", 3, 14]], "t", "Yape");
   gastos.push({ id: "g_demo" + (k++), fecha: d(8), concepto: "Bolsas y cajas", categoria: "Empaque", monto: 35, metodo: "Efectivo", notas: "", creado: d(8) + "T07:00:00" });
   gastos.push({ id: "g_demo" + (k++), fecha: d(6), concepto: "Gasolina", categoria: "Combustible", monto: 60, metodo: "Yape", notas: "", creado: d(6) + "T07:00:00" });
   mermas.push({ id: "m_demo" + (k++), fecha: d(11), producto: "Unidad", cantidad: 18, motivo: "Rotos", notas: "Se cayó una plancha", creado: d(11) + "T09:00:00" });
@@ -1471,7 +1636,6 @@ function semilla() {
     { id: "pe_demo2", clienteId: cl[3].id, cliente: cl[3].nombre, producto: "Jaba", cantidad: 2, dias: "lu,ma,mi,ju,vi,sa", fecha: "", activo: true, notas: "", creado: "" },
     { id: "pe_demo3", clienteId: cl[4].id, cliente: cl[4].nombre, producto: "Plancha", cantidad: 4, dias: "", fecha: hoy(), activo: true, notas: "", creado: "" }
   ];
-  // Quita las entregas de hoy de los pedidos para que el reparto tenga pendientes
   const hoyV = ventas.filter(v => v.fecha === hoy() && v.pedidoId && v.pedidoId !== "pe_demo2");
   return { clientes: cl, ventas: ventas.filter(v => !hoyV.includes(v)), pagos, compras, mermas, gastos, pedidos,
     config: { negocio: "Venta de Huevos", productos: JSON.stringify(prods), diasAviso: 7, diasAlerta: 15, stockMinKg: 30 } };
