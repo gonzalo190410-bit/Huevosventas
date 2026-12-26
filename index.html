@@ -195,6 +195,17 @@ input.peso{font-size:22px;font-weight:700}
 .opcion.on .radio{border-color:var(--tinta)}
 .opcion.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinta)}
 
+/* ---------- Detalles amenos ---------- */
+.confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.exito .check{animation:popin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes popin{from{transform:scale(.3);opacity:0}}
+.peso-chip.nuevo{animation:chipin .25s cubic-bezier(.2,1.5,.4,1)}
+@keyframes chipin{from{transform:scale(.5);background:var(--tinta-2);color:#fff}}
+.switch{width:50px;height:30px;border-radius:15px;background:var(--borde);position:relative;flex:none;transition:background .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .15s}
+.switch.on{background:var(--tinta-2)}
+.switch.on::after{left:23px}
+
 /* ---------- Barra fija y WhatsApp ---------- */
 .barra-accion{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:12px;align-items:center;background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:10px 10px 10px 16px;margin-top:20px;box-shadow:0 8px 24px rgba(120,60,20,.14)}
 .barra-accion .btn{margin:0;flex:1;min-height:52px}
@@ -940,9 +951,9 @@ function addPeso(ctx, i) {
   if (v <= 0) { toast("Escribe el peso", true); inp.focus(); return; }
   const p = prodDe(l.p);
   if (p.modo === "jaba" && (v > 40 || v < 3) && !confirm(`¿${fnum(v)} kg en una ${p.nombre.toLowerCase()}? Parece un error. ¿Agregarlo igual?`)) { inp.select(); return; }
-  l.pesos.push(v); inp.value = ""; vibrar();
+  l.pesos.push(v); inp.value = ""; vibrar(35); sonar("pop");
   refrescarLote(ctx, i, true);
-  const box = $("#" + ctx + "P" + i); if (box) box.scrollTop = box.scrollHeight;
+  const box = $("#" + ctx + "P" + i); if (box) { box.scrollTop = box.scrollHeight; if (box.lastElementChild) box.lastElementChild.classList.add("nuevo"); }
   if (!$("#" + ctx + "L" + i).querySelector("[data-a=borrarUltimo]")) { const acc = $("#" + ctx + "L" + i).querySelector(".l-acc"); if (acc) acc.insertAdjacentHTML("beforeend", `<button class="enlace" data-a="borrarUltimo" data-b="${ctx}" data-c="${i}" data-keep="1">Borrar el último</button>`); }
   inp.focus();
 }
@@ -964,7 +975,7 @@ const ACC_LOTES = {
     if (v.trim() === "") l.pesos.splice(j, 1); else if (num(v) > 0) l.pesos[j] = Math.round(num(v) * 100) / 100; else return toast("Ese peso no es válido", true);
     refrescarLote(ctx, i, true);
   },
-  borrarUltimo: (ctx, i) => { const l = M[ctx].lotes[Number(i)]; if (!l.pesos.length) return; const v = l.pesos.pop(); refrescarLote(ctx, Number(i), true); toast(`Se borró ${fnum(v)} kg`); const inp = document.getElementById(ctx + "in" + i); if (inp) inp.focus(); },
+  borrarUltimo: (ctx, i) => { const l = M[ctx].lotes[Number(i)]; if (!l.pesos.length) return; const v = l.pesos.pop(); sonar("borrar"); vibrar(20); refrescarLote(ctx, Number(i), true); toast(`Se borró ${fnum(v)} kg`); const inp = document.getElementById(ctx + "in" + i); if (inp) inp.focus(); },
   pegarPesos: (ctx, i) => {
     abrirModal(() => `<div class="asa"></div><div class="m-cab"><h3>Pegar varios pesos</h3><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
       <p class="suave" style="margin:8px 0 0">Escribe o pega los pesos separados por espacios, comas o saltos de línea. Por ejemplo: 15.2 14.8 16.1</p>
@@ -1082,7 +1093,7 @@ function guardarVenta() {
     pedidoId: v.pedidoId || "", detalle: JSON.stringify(lineas), notas: v.notas.trim(), creado: ""
   };
   const jl = v.lotes.find(l => prodDe(l.p).modo === "jaba"); if (jl) ls.set("huevos_por_venta", jl.por);
-  guardarItem("Ventas", item); vibrar();
+  guardarItem("Ventas", item); vibrar([40, 60, 40]); sonar("exito");
   ls.del("huevos_borrador_venta");
   nuevaVenta(true);
   render(true);
@@ -1137,7 +1148,9 @@ function guardarCobro() {
   const s = deudaDe(c.id).saldo;
   if (monto > s + 0.004 && s > 0.004 && !confirm(`${c.nombre} debe ${money(s)} y está pagando ${money(monto)}. La diferencia queda a su favor. ¿Guardar igual?`)) return;
   const item = { id: uid("p"), fecha: k.fecha || hoy(), clienteId: c.id, cliente: c.nombre, monto, metodo: k.metodo, notas: k.notas.trim(), creado: "" };
-  guardarItem("Pagos", item); vibrar();
+  guardarItem("Pagos", item);
+  const alDia = s > 0.004 && deudaDe(c.id).saldo <= 0.004;
+  vibrar(alDia ? [60, 50, 60, 50, 140] : [40, 60, 40]); sonar(alDia ? "fiesta" : "caja"); if (alDia) setTimeout(confeti, 180);
   M.cobro = nuevoCobro();
   render(true);
   abrirModal(() => exito("pago", item));
@@ -1192,7 +1205,7 @@ function exito(tipo, item) {
   return `<div class="asa"></div><div class="exito"><div class="check">${ico("check", 34)}</div>
     <h3 style="margin:0;font:800 24px var(--disp)">${titulo}</h3>
     <p style="margin:6px 0 0">${esc(item.cliente || "Venta al contado")}: ${det}</p>
-    ${c ? `<p class="${s > 0.004 ? "rojo" : "verde"}" style="margin:4px 0 0;font-weight:700">${s > 0.004 ? `Ahora debe ${money(s)}` : "Queda al día"}</p>` : ""}</div>
+    ${c ? `<p class="${s > 0.004 ? "rojo" : "verde"}" style="margin:4px 0 0;font-weight:700">${s > 0.004 ? `Ahora debe ${money(s)}` : tipo === "pago" ? "🎉 ¡Quedó al día!" : "Queda al día"}</p>` : ""}</div>
     ${bloqueWhatsApp(tipo, item)}
     ${item.pedidoId ? `<button class="btn tinta" data-a="volverReparto">${ico("truck")}Volver al reparto</button>` : ""}
     <div class="btns" style="margin-top:12px"><button class="btn sec" data-a="cerrarModal">${tipo === "venta" ? "Otra venta" : "Otro pago"}</button><button class="btn sec" data-a="irInicio">Ir al inicio</button></div>
@@ -1234,7 +1247,43 @@ function corregir(t, id) {
   }
   toast("Corrige lo que necesites y vuelve a guardar");
 }
-function vibrar() { try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} }
+/* ---------- Sonidos, vibración y celebraciones ---------- */
+function vibrar(patron = 40) { if (ls.get("huevos_vib") === "0") return; try { navigator.vibrate && navigator.vibrate(patron); } catch (e) {} }
+let _ac = null;
+function ac() {
+  try { if (!_ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; _ac = new C(); } if (_ac.state === "suspended") _ac.resume(); return _ac; } catch (e) { return null; }
+}
+function tono(f, t0, dur, tipo = "sine", vol = 0.18, f2) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0;
+  o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.03);
+}
+const SONIDOS = {
+  pop: () => tono(650, 0, 0.08, "sine", 0.2, 1150),
+  borrar: () => tono(620, 0, 0.1, "sine", 0.14, 300),
+  exito: () => { tono(1046.5, 0, 0.13, "triangle", 0.18); tono(1318.5, 0.09, 0.13, "triangle", 0.18); tono(1568, 0.18, 0.26, "triangle", 0.2); },
+  caja: () => { tono(1568, 0, 0.06, "square", 0.04); tono(2093, 0.05, 0.4, "triangle", 0.18); tono(2637, 0.05, 0.4, "sine", 0.08); },
+  fiesta: () => { [1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => tono(f, i * 0.08, 0.22, "triangle", 0.16)); },
+  error: () => { tono(240, 0, 0.12, "square", 0.05); tono(190, 0.14, 0.16, "square", 0.05); }
+};
+function sonar(n) { if (ls.get("huevos_son") === "0") return; try { SONIDOS[n] && SONIDOS[n](); } catch (e) {} }
+function confeti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"); c.className = "confeti"; document.body.appendChild(c);
+  const dpr = window.devicePixelRatio || 1, W = innerWidth, H = innerHeight; c.width = W * dpr; c.height = H * dpr;
+  const x = c.getContext("2d"); x.scale(dpr, dpr);
+  const cols = ["#F06A17", "#FFB81C", "#C4470B", "#1B7A46", "#F9C9A3"];
+  const ps = Array.from({ length: 110 }, () => ({ x: W / 2 + (Math.random() - 0.5) * 90, y: H * 0.42, vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 12 - 5, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, w: 6 + Math.random() * 7, h: 4 + Math.random() * 4, c: cols[Math.random() * cols.length | 0] }));
+  const t0 = performance.now();
+  (function cuadro(t) {
+    const dt = t - t0; x.clearRect(0, 0, W, H);
+    ps.forEach(p => { p.vy += 0.33; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.globalAlpha = Math.max(0, 1 - dt / 2000); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
+    dt < 2000 ? requestAnimationFrame(cuadro) : c.remove();
+  })(t0);
+}
+document.addEventListener("pointerdown", () => ac(), { once: true });
 const ACC_UX = {
   telYEnviar: (tipo, id) => {
     const inp = $("#telRapido"), tel = (inp ? inp.value : "").trim();
@@ -1483,6 +1532,7 @@ function guardarCompra() {
   if (!confirm(`Vas a guardar ${resumenLineas(lineas)} por ${money(total)}. ¿Está bien?`)) return;
   guardarItem("Compras", { id: uid("k"), fecha: k.fecha || hoy(), proveedor: k.proveedor.trim(), resumen: resumenLineas(lineas), piezas: lineas.filter(l => l.m === "jaba").length,
     kg, total, metodo: k.metodo, detalle: JSON.stringify(lineas), notas: k.notas.trim(), creado: "" });
+  vibrar([40, 60, 40]); sonar("exito");
   const jl = k.lotes.find(l => prodDe(l.p).modo === "jaba"); if (jl) ls.set("huevos_por_compra", jl.por);
   ls.del("huevos_borrador_compra");
   M.compra = null; toast("Compra guardada"); ir("stock");
@@ -1680,6 +1730,13 @@ VISTAS.ajustes = () => {
     <div class="campo" style="margin-top:0"><label class="lbl" for="aAl">Alerta roja a los</label><input id="aAl" data-m="F.diasAlerta" inputmode="numeric" value="${esc(F.diasAlerta)}"><small class="hint">días de deuda</small></div></div>
   <div class="campo"><label class="lbl" for="aSt">Avisar cuando el stock baje de</label><input id="aSt" data-m="F.stockMinKg" inputmode="decimal" value="${esc(F.stockMinKg)}"><small class="hint">kilos</small></div>
   <button class="btn tinta" data-a="guardarAjustes">${ico("check")}Guardar ajustes</button>
+  <h2>Sonidos y vibración</h2>
+  <div class="lista">
+    <button class="fila" data-a="toggleAjuste" data-b="huevos_son"><span class="ic-circ">🔔</span><span class="f-main"><span class="f-t">Sonidos</span><span class="f-s">Al agregar pesos, guardar y cobrar</span></span><span class="switch ${ls.get("huevos_son") === "0" ? "" : "on"}" role="switch" aria-checked="${ls.get("huevos_son") !== "0"}"></span></button>
+    <button class="fila" data-a="toggleAjuste" data-b="huevos_vib"><span class="ic-circ">📳</span><span class="f-main"><span class="f-t">Vibración</span><span class="f-s">${"vibrate" in navigator ? "El celular vibra al confirmar" : "Este celular no permite vibrar desde apps web (pasa en iPhone). Los sonidos sí funcionan."}</span></span><span class="switch ${ls.get("huevos_vib") === "0" ? "" : "on"}" role="switch" aria-checked="${ls.get("huevos_vib") !== "0"}"></span></button>
+  </div>
+  <button class="btn sec" data-a="probarSonido">🎵 Probar</button>
+  <p class="hint">Si no escuchas nada, sube el volumen y revisa que el celular no esté en silencio.</p>
   <h2>Sincronización</h2>
   <div class="lista"><div class="fila"><span class="f-main"><span class="f-t">${!API_URL ? "Modo demo" : cola.length ? `${cola.length} cambios sin subir` : "Todo guardado en Google Sheets"}</span>
     <span class="f-s">${!API_URL ? "Los datos se guardan solo en este equipo" : cola.length ? "Se suben solos cuando vuelve la señal" : "Los cambios se suben al instante"}</span></span>
@@ -1785,7 +1842,10 @@ const A = {
   vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; M.compra = null; ir("inicio"); } }
 };
 
-Object.assign(A, ACC_LOTES, ACC_UX);
+Object.assign(A, ACC_LOTES, ACC_UX, {
+  toggleAjuste: k => { ls.set(k, ls.get(k) === "0" ? "1" : "0"); if (ls.get(k) === "1") { k === "huevos_son" ? sonar("pop") : vibrar(60); } pintar(); },
+  probarSonido: () => { sonar("pop"); setTimeout(() => sonar("exito"), 350); setTimeout(() => sonar("caja"), 900); vibrar([40, 60, 40]); setTimeout(confeti, 900); }
+});
 
 function alEscribir(path) {
   const mT = path.match(/^(venta|compra)\.lotes\.(\d+)\.(\w+)$/);
@@ -1844,7 +1904,7 @@ document.addEventListener("pointerdown", mostrarTip);
 
 function toast(t, err) {
   const el = $("#toast");
-  el.textContent = t; el.className = "on" + (err ? " err" : "");
+  el.textContent = t; el.className = "on" + (err ? " err" : ""); if (err) { sonar("error"); vibrar([70, 40, 70]); }
   clearTimeout(toast._t); toast._t = setTimeout(() => el.className = "", 2600);
 }
 function mostrarLogin(msg) {
