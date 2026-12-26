@@ -1,6 +1,6 @@
 {
-  "name": "Venta de Huevos",
-  "short_name": "Huevos",
+  "name": "Huevos Ponguito",
+  "short_name": "Ponguito",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F5F7FB",
