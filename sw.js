@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que abra aunque no haya señal.
-const CACHE = "huevos-v3";
+const CACHE = "huevos-v4";
 const BASE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
