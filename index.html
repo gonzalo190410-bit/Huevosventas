@@ -195,6 +195,19 @@ input.peso{font-size:22px;font-weight:700}
 .opcion.on .radio{border-color:var(--tinta)}
 .opcion.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinta)}
 
+/* ---------- Seguimiento ---------- */
+.atenuada{opacity:.6}
+.tocar{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer}
+.btn-wa-mini{background:#25D366;border-color:#25D366;color:#06341B;display:inline-flex;align-items:center;gap:4px}
+.msjs{display:grid;gap:10px}
+.msj{text-align:left;border:1.5px solid var(--borde);background:var(--hoja);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.msj:active{border-color:#25D366}
+.msj-t{display:flex;align-items:center;gap:6px;font-weight:700;color:#0E6B3A}
+.msj-c{font-size:15px;color:var(--texto);background:#E7FFDB;border-radius:12px 12px 12px 3px;padding:9px 11px;line-height:1.4}
+.habito{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.habito small{display:block;color:var(--suave);font-size:13px}
+.habito b{font:700 17px/1.2 var(--disp)}
+
 /* ---------- Detalles amenos ---------- */
 .confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 .exito .check{animation:popin .45s cubic-bezier(.2,1.5,.4,1)}
@@ -381,7 +394,7 @@ const MOTIVOS = ["Rotos", "Vencidos", "Consumo propio", "Otro"];
 const DIAS = [["lu", 1, "L", "lunes"], ["ma", 2, "M", "martes"], ["mi", 3, "X", "miércoles"], ["ju", 4, "J", "jueves"], ["vi", 5, "V", "viernes"], ["sa", 6, "S", "sábado"], ["do", 0, "D", "domingo"]];
 const HOJAS = { Clientes: "clientes", Ventas: "ventas", Pagos: "pagos", Compras: "compras", Mermas: "mermas", Gastos: "gastos", Pedidos: "pedidos" };
 const PRINCIPALES = ["inicio", "clientes", "vender", "cobrar", "mas"];
-const TITULOS = { reparto: "Reparto", stock: "Stock y compras", gastos: "Gastos", caja: "Caja del día", reportes: "Reportes", ajustes: "Ajustes", comprar: "Registrar compra" };
+const TITULOS = { reparto: "Reparto", stock: "Stock y compras", gastos: "Gastos", caja: "Caja del día", reportes: "Reportes", ajustes: "Ajustes", comprar: "Registrar compra", seguimiento: "Seguimiento" };
 
 /* ---------- Utilidades ---------- */
 const $ = s => document.querySelector(s);
@@ -825,8 +838,10 @@ VISTAS.inicio = () => {
     <div class="tile"><div class="lbl">Vendiste</div><div class="val num">${money(vendido)}</div><div class="det">${vh.length} ${vh.length === 1 ? "venta" : "ventas"}</div></div>
     <button class="tile" style="text-align:left" data-a="ir" data-b="caja"><div class="lbl">Cobraste</div><div class="val num verde">${money(cobrado)}</div><div class="det">Ver caja del día</div></button>
     <div class="tile"><div class="lbl">Ganancia</div><div class="val num">${S.compras.length ? money(ganancia) : "—"}</div><div class="det">${S.compras.length ? "Venta menos costo" : "Registra compras para verla"}</div></div>
-    <button class="tile ${bajo ? "alerta" : ""}" style="text-align:left" data-a="ir" data-b="stock"><div class="lbl">Stock</div><div class="val num">${S.compras.length ? `${fnum(stock / ug.kg)} ${esc(plural(2, ug.nombre))}` : "—"}</div><div class="det">${S.compras.length ? (bajo ? "Te estás quedando sin huevos" : `${fnum(stock)} kg aprox.`) : "Registra tu primera compra"}</div></button>
+    <button class="tile ${bajo ? "alerta" : ""}" style="text-align:left" data-a="ir" data-b="stock"><div class="lbl">Stock</div><div class="val num">${S.compras.length ? `${fnum(stock / ug.kg)} ${esc(plural(2, ug.nombre))}` : "—"}</div><div class="det">${S.compras.length ? (bajo ? "Te estás quedando sin huevos" : (() => { const py = proyeccionStock(); return py ? `Te alcanza para ~${Math.floor(py.diasAlcanza)} ${Math.floor(py.diasAlcanza) === 1 ? "día" : "días"}` : `${fnum(stock)} kg aprox.`; })()) : "Registra tu primera compra"}</div></button>
   </section>
+  ${(() => { const sg = seguimiento(); const l = [...sg.toca.filter(o => o.hb.diasPara <= 1), ...sg.atrasado].filter(o => !avisadoReciente(o.c.id)).slice(0, 4);
+    return l.length ? `<div class="cab-sec"><h2>Para avisar hoy</h2><button class="enlace" data-a="ir" data-b="seguimiento">Ver todos</button></div><p class="bajada" style="margin-top:-4px">Se les están acabando los huevos o no han vuelto.</p><div class="lista">${l.map(o => filaSeg(o, "mensajes", `${ico("wa", 16)}Avisar`, `<b class="${o.hb.diasPara <= 0 ? "rojo" : ""}">${cuandoTxt(o.hb)}</b>. Suele llevar ${esc(cantidadHabitual(o.hb))}`)).join("")}</div>` : ""; })()}
   ${peds.length ? `<div class="cab-sec"><h2>Reparto de hoy</h2><button class="enlace" data-a="ir" data-b="reparto">Ver reparto</button></div>
     <div class="lista">${pend.length ? pend.slice(0, 4).map(p => filaPedido(p, h)).join("") : `<div class="vacio">Entregaste los ${peds.length} pedidos de hoy</div>`}</div>` : ""}
   <div class="cab-sec"><h2>Quién debe</h2>${deben.length > 6 ? `<button class="enlace" data-a="verDeudores">Ver los ${deben.length}</button>` : ""}</div>
@@ -1338,6 +1353,7 @@ function vistaCliente(id) {
   </div>
   <div class="btns" style="margin-top:12px"><button class="btn yema" data-a="venderA" data-b="${esc(id)}">${ico("egg")}Vender</button><button class="btn verde" data-a="cobrarA" data-b="${esc(id)}">${ico("cash")}Cobrar</button></div>
   ${d.saldo > 0.004 && c.telefono ? `<a class="btn wa" style="margin-top:10px" href="${waLink(c.telefono, textoEstado(c))}" target="_blank" rel="noopener">${ico("wa")}Enviar estado de cuenta</a>` : ""}
+  ${cajaHabito(c)}
   ${pk.length ? `<h2>Precios especiales</h2><div class="lista">${pk.map(k => `<div class="fila"><span class="f-main"><span class="f-t">${esc(k)}</span></span><span class="monto">${money(precios[k])}</span></div>`).join("")}</div>` : ""}
   <div class="cab-sec"><h2>Pedidos fijos</h2><button class="enlace" data-a="nuevoPedido" data-b="${esc(id)}">Agregar pedido</button></div>
   <div class="lista">${peds.length ? peds.map(p => `<button class="fila" data-a="editarPedido" data-b="${esc(p.id)}"><span class="ic-circ">${ico("truck", 20)}</span><span class="f-main"><span class="f-t">${fnum(p.cantidad)} ${esc(p.producto)}</span><span class="f-s">${diasTxt(p)}${String(p.activo) === "false" ? ". Pausado" : ""}</span></span>${ico("edit", 20)}</button>`).join("") : `<div class="vacio">Sin pedidos fijos</div>`}</div>
@@ -1422,6 +1438,7 @@ VISTAS.mas = () => {
   const mes = h.slice(0, 7), gm = suma(S.gastos.filter(g => f10(g.fecha).startsWith(mes)), g => g.monto);
   const ug = unidadGrande();
   const t = [
+    ["seguimiento", "users", "Seguimiento", (() => { const sg = seguimiento(), n = sg.toca.length + sg.atrasado.length; return n ? `${n} ${n === 1 ? "cliente" : "clientes"} por avisar` : "A quién escribirle"; })()],
     ["reparto", "truck", "Reparto", peds.length ? (pend ? `${pend} por entregar hoy` : "Todo entregado hoy") : "Pedidos fijos y entregas"],
     ["stock", "box", "Stock y compras", S.compras.length ? `${fnum(stockKg() / ug.kg)} ${esc(plural(2, ug.nombre))} en stock` : "Registra lo que compras"],
     ["gastos", "receipt", "Gastos", `${money(gm)} este mes`],
@@ -1496,6 +1513,8 @@ VISTAS.stock = () => {
       <div class="suave">${S.compras.length ? (hayJaba ? `unas ${fnum(Math.max(0, st) / ug.kg)} ${esc(plural(2, ug.nombre))}` : "") : "Registra tu primera compra"}</div></div>
   </section>
   ${bajo ? `<div class="aviso" style="margin-top:10px">${ico("alert", 20)}<span>Te quedan menos de ${fnum(c.stockMinKg)} kg. Toca reponer.</span></div>` : ""}
+  ${(() => { const py = proyeccionStock(); if (!py) return ""; return `<h2>Proyección</h2><div class="tile"><div class="lbl">Vendes unos</div><div class="val num">${fnum(py.kgDia)} kg por día</div><div class="det">Unas ${fnum(py.jabasDia)} ${esc(plural(2, ug.nombre))} diarias, según las últimas 4 semanas</div></div>
+    <div class="aviso ${py.diasAlcanza < 3 ? "r" : py.sugerido ? "" : "info"}" style="margin-top:10px">${ico(py.sugerido ? "alert" : "check", 20)}<span>Con lo que tienes te alcanza para <b>${fnum(Math.floor(py.diasAlcanza))} ${Math.floor(py.diasAlcanza) === 1 ? "día" : "días"}</b> (hasta el ${fechaLarga(py.hasta)}). ${py.sugerido ? `Para cubrir la próxima semana te conviene comprar unas <b>${py.sugerido} ${esc(plural(py.sugerido, ug.nombre))}</b>.` : "Tienes suficiente para toda la semana."}</span></div>`; })()}
   ${S.compras.length ? `<div class="tiles" style="margin-top:12px">
     <div class="tile"><div class="lbl">El kilo te cuesta</div><div class="val num">${money(ck)}</div><div class="det">en promedio. Tu stock vale ${money(Math.max(0, st) * ck)}</div></div>
     ${hayJaba ? `<div class="tile"><div class="lbl">Cada ${esc(ug.nombre.toLowerCase())} pesa</div><div class="val num">${fnum(mm.jabaKg)} kg</div><div class="det">en promedio, según tus compras</div></div>` : ""}</div>` : ""}
@@ -1686,6 +1705,7 @@ VISTAS.reportes = () => {
   return `<div class="segm" style="margin-top:12px">${[["7d", "7 días"], ["mes", "Este mes"], ["mesp", "Mes pasado"], ["elegir", "Elegir"]].map(([k, t]) => `<button class="${M.periodo === k ? "on" : ""}" data-a="periodo" data-b="${k}">${t}</button>`).join("")}</div>
   ${M.periodo === "elegir" ? `<div class="dos" style="margin-top:10px"><div><label class="lbl" for="rD">Desde</label><input id="rD" type="date" data-m="desde" value="${esc(M.desde)}"></div><div><label class="lbl" for="rH">Hasta</label><input id="rH" type="date" data-m="hasta" value="${esc(M.hasta)}"></div></div>` : ""}
   <p class="bajada" style="margin-top:12px">Del ${fechaCorta(d)} al ${fechaCorta(h)}</p>
+  ${M.periodo === "mes" && vs.length ? (() => { const hd = aFecha(h), dm = new Date(hd.getFullYear(), hd.getMonth() + 1, 0).getDate(), dt = hd.getDate(); return dt < dm ? `<div class="aviso info" style="margin-bottom:12px">${ico("chart", 20)}<span>A este ritmo, este mes venderías unos <b>${money(vendido / dt * dm)}</b> y ganarías unos <b>${money(neta / dt * dm)}</b>.</span></div>` : ""; })() : ""}
   <section class="tiles">
     <div class="tile"><div class="lbl">Vendiste</div><div class="val num">${money(vendido)}</div><div class="det">${vs.length} ventas</div></div>
     <div class="tile"><div class="lbl">Cobraste</div><div class="val num verde">${money(R.cobrado)}</div><div class="det">${money(cobP)} fueron pagos de deudas</div></div>
@@ -1760,6 +1780,169 @@ function guardarAjustes() {
   guardarConfig("yape", (F.yape || "").trim());
   prepararAjustes(); M.venta = null; M.compra = null; toast("Ajustes guardados"); render(true);
 }
+
+/* ---------- Hábitos de compra y seguimiento de clientes ---------- */
+const mediana = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : 0; };
+const _hab = {};
+function habito(cid) {
+  const key = cid + "|" + S.ventas.length + "|" + S.pedidos.length + "|" + S.pedidos.filter(p => String(p.activo) !== "false").length + "|" + hoy();
+  if (_hab[cid] && _hab[cid].key === key) return _hab[cid].v;
+  const vs = S.ventas.filter(v => same(v.clienteId, cid)).sort(porFecha);
+  const dias = [...new Set(vs.map(v => f10(v.fecha)))];
+  let r = null;
+  if (dias.length) {
+    const porDia = dias.map(d => { const del = vs.filter(v => f10(v.fecha) === d); return { d, kg: suma(del, kgDoc), jabas: suma(del, v => v.piezas), total: suma(del, v => v.total), res: del[del.length - 1].resumen || "" }; });
+    const n = porDia.length, ultima = dias[n - 1], hace = Math.max(0, diasEntre(ultima, hoy()));
+    const gaps = []; for (let i = 1; i < n; i++) gaps.push(diasEntre(dias[i - 1], dias[i]));
+    const rec = gaps.slice(-8), intervalo = rec.length ? Math.max(1, Math.round(mediana(rec))) : null;
+    const ult = porDia.slice(-6), kgProm = suma(ult, x => x.kg) / ult.length, jabasProm = suma(ult, x => x.jabas) / ult.length, totalProm = suma(ult, x => x.total) / ult.length;
+    const disp = rec.length >= 3 ? mediana(rec.map(g => Math.abs(g - intervalo))) / intervalo : 1;
+    const regular = rec.length >= 3 && disp <= 0.35;
+    const tieneFijo = S.pedidos.some(p => same(p.clienteId, cid) && String(p.activo) !== "false");
+    let estado = n < 2 ? "nuevo" : "ok", diasPara = null;
+    if (intervalo) {
+      diasPara = intervalo - hace;
+      if (hace >= Math.max(3 * intervalo, intervalo + 21)) estado = "perdido";
+      else if (hace > intervalo + Math.max(2, Math.round(intervalo * 0.5))) estado = "atrasado";
+      else if (diasPara <= 0) estado = "toca";
+      else if (diasPara <= 2) estado = "pronto";
+    }
+    const h = hoy(), k30 = suma(porDia.filter(x => diasEntre(x.d, h) < 30), x => x.kg), k60 = suma(porDia.filter(x => diasEntre(x.d, h) >= 30 && diasEntre(x.d, h) < 60), x => x.kg);
+    const tendencia = k60 > 0 && n >= 4 ? (k30 - k60) / k60 : null;
+    const cuenta = {}; porDia.slice(-12).forEach(x => { const c = codDia(x.d); cuenta[c] = (cuenta[c] || 0) + 1; });
+    const nUlt = Math.min(12, n), diasSemana = DIAS.map(d => d[0]).filter(c => (cuenta[c] || 0) >= Math.max(2, nUlt * 0.25));
+    r = { n, ultima, hace, intervalo, kgProm, jabasProm, totalProm, regular, tieneFijo, estado, diasPara, tendencia, baja: tendencia !== null && tendencia <= -0.3,
+      proxima: intervalo ? sumarDias(ultima, intervalo) : null, diasSemana, ultimoRes: porDia[n - 1].res };
+  }
+  _hab[cid] = { key, v: r };
+  return r;
+}
+function cantidadHabitual(hb) {
+  const j = cfg().productos.find(p => p.modo === "jaba");
+  if (j && hb.jabasProm >= 0.6) { const n = Math.max(1, Math.round(hb.jabasProm)); return `${n} ${plural(n, j.nombre)}`; }
+  return hb.ultimoRes ? hb.ultimoRes.replace(/\s*\(.*?\)/g, "") : `${fnum(Math.round(hb.kgProm))} kg`;
+}
+function cuandoTxt(hb) {
+  if (hb.diasPara === null) return "";
+  if (hb.estado === "perdido") return `No compra hace ${hb.hace} días`;
+  if (hb.estado === "atrasado") return `Se pasó ${-hb.diasPara} ${-hb.diasPara === 1 ? "día" : "días"}`;
+  return hb.diasPara <= 0 ? (hb.diasPara === 0 ? "Le toca hoy" : `Le tocaba hace ${-hb.diasPara} ${-hb.diasPara === 1 ? "día" : "días"}`) : hb.diasPara === 1 ? "Le toca mañana" : `En ${hb.diasPara} días`;
+}
+function avisos() { return leerJSON("huevos_avisos", {}); }
+function avisadoReciente(cid) { const a = avisos()[cid], hb = habito(cid); return a && diasEntre(a, hoy()) <= 1 && (!hb || a >= hb.ultima); }
+function marcarAvisado(cid) { const a = avisos(); a[cid] = hoy(); ls.set("huevos_avisos", JSON.stringify(a)); }
+function seguimiento() {
+  const out = { toca: [], atrasado: [], perdido: [], baja: [], fijo: [] };
+  S.clientes.forEach(c => {
+    const hb = habito(c.id); if (!hb || hb.n < 2) return;
+    if ((hb.estado === "toca" || hb.estado === "pronto") && !hb.tieneFijo) out.toca.push({ c, hb });
+    if (hb.estado === "atrasado") out.atrasado.push({ c, hb });
+    if (hb.estado === "perdido") out.perdido.push({ c, hb });
+    if (hb.baja && hb.estado !== "perdido") out.baja.push({ c, hb });
+    if (hb.regular && !hb.tieneFijo && hb.n >= 4 && hb.estado !== "perdido" && hb.diasSemana.length) out.fijo.push({ c, hb });
+  });
+  out.toca.sort((a, b) => a.hb.diasPara - b.hb.diasPara);
+  out.atrasado.sort((a, b) => b.hb.hace - a.hb.hace);
+  out.perdido.sort((a, b) => b.hb.totalProm - a.hb.totalProm);
+  out.baja.sort((a, b) => a.hb.tendencia - b.hb.tendencia);
+  return out;
+}
+function diasLista(cods) { const n = DIAS.filter(d => cods.includes(d[0])).map(d => /s$/.test(d[3]) ? d[3] : d[3] + "s"); return n.length > 1 ? n.slice(0, -1).join(", ") + " y " + n.slice(-1) : n[0] || ""; }
+function plantillas(c, hb) {
+  const neg = cfg().negocio, cant = hb && hb.n >= 2 ? cantidadHabitual(hb) : "";
+  const T = [];
+  const reponer = { t: "Ya se le deben estar acabando", m: `¡Hola, ${c.nombre}! 👋 ¿Cómo va todo?\nTe saludamos de ${neg} 🥚\nPor la fecha calculo que ya se te estarán acabando los huevos.${cant ? ` ¿Te llevo ${cant} como siempre?` : " ¿Te llevo unas jabas?"}\nSolo respóndeme y te los dejo 😊` };
+  const corto = { t: "Corto y directo", m: `¡Hola, ${c.nombre}! 🥚 ¿Necesitas huevos esta semana? Tenemos jabas frescas. Dime cuántas y te las llevo 🚚\n— ${neg}` };
+  const checkin = { t: "Preguntar si todo está bien", m: `¡Hola, ${c.nombre}! 😊 Te escribimos de ${neg}.\nHace unos días que no te vemos, ¿todo bien? Si necesitas huevos te los llevamos cuando quieras 🥚` };
+  const recuperar = { t: "Recuperar al cliente", m: `¡Hola, ${c.nombre}! 👋 Te saludamos de ${neg} 🥚\nHace tiempo que no te vemos y te extrañamos por aquí 😊 Tenemos huevos frescos y te los llevamos a tu local.\n¿Te separo unas jabas esta semana?` };
+  const calidad = { t: "Preguntar por la calidad", m: `¡Hola, ${c.nombre}! 👋 Quería saber cómo te fue con los últimos huevos, ¿todo bien con la calidad y el tamaño?\nTu opinión nos importa mucho. Cualquier cosa me avisas 🙏\n— ${neg}` };
+  const fijo = hb && hb.diasSemana.length ? { t: "Ofrecer entrega fija", m: `¡Hola, ${c.nombre}! 👋 Te saludamos de ${neg} 🥚\nVimos que sueles comprar los ${diasLista(hb.diasSemana)}. Si quieres, te dejamos ${cant || "tus huevos"} fijo esos días, sin que tengas que pedir. ¿Te animas? 😊` } : null;
+  if (!hb || hb.n < 2) T.push(corto, reponer);
+  else if (hb.estado === "perdido") T.push(recuperar, corto, calidad);
+  else if (hb.estado === "atrasado") T.push(checkin, reponer, calidad);
+  else { T.push(reponer, corto); if (hb.baja) T.push(calidad); }
+  if (fijo && hb.regular && !hb.tieneFijo && hb.estado !== "perdido") T.push(fijo);
+  return T;
+}
+function abrirMensajes(cid) {
+  const c = clientePorId(cid); if (!c) return;
+  const hb = habito(cid), T = plantillas(c, hb);
+  M.msjCliente = cid; M.msjTextos = T.map(x => x.m);
+  $("#picker").hidden = false; document.body.classList.add("sin-scroll");
+  $("#pickerBody").innerHTML = `<div class="asa"></div><div class="m-cab"><h3>Escribirle a ${esc(c.nombre)}</h3><button class="btn-icono" data-a="cerrarPicker" aria-label="Cerrar">${ico("x")}</button></div>
+    ${hb && hb.n >= 2 ? `<p class="suave" style="margin:4px 0 0">Compra cada ~${hb.intervalo} ${hb.intervalo === 1 ? "día" : "días"}, unas ${esc(cantidadHabitual(hb))}. Última compra ${relDias(hb.hace)}.</p>` : ""}
+    ${c.telefono ? "" : `<div class="campo"><label class="lbl" for="telMsj">Celular de ${esc(c.nombre)}</label><input id="telMsj" type="tel" inputmode="tel" placeholder="987 654 321"><small class="hint">Se guarda en su ficha</small></div>`}
+    <p class="lbl" style="margin:16px 0 8px">Elige un mensaje</p>
+    <div class="msjs">${T.map((x, i) => `<button class="msj" data-a="enviarMsj" data-b="${i}"><span class="msj-t">${ico("wa", 18)}${esc(x.t)}</span><span class="msj-c">${esc(x.m).replace(/\n/g, "<br>")}</span></button>`).join("")}</div>
+    <p class="hint">Se abre WhatsApp con el mensaje listo. Puedes cambiarlo antes de enviarlo.</p>`;
+}
+function filaSeg(o, accion, boton, sub) {
+  const av = avisadoReciente(o.c.id);
+  return `<div class="fila ${av ? "atenuada" : ""}"><span class="tocar" data-a="verCliente" data-b="${esc(o.c.id)}" role="button" tabindex="0">${avatar(o.c.nombre)}
+    <span class="f-main"><span class="f-t">${esc(o.c.nombre)}</span><span class="f-s">${sub}</span></span></span>
+    ${av ? `<span class="ok-tag" style="font-size:13px">${ico("check", 16)}Avisado</span>` : `<button class="mini-btn ${accion === "mensajes" ? "btn-wa-mini" : "yema"}" style="display:inline-flex;align-items:center;gap:4px" data-a="${accion}" data-b="${esc(o.c.id)}">${boton}</button>`}</div>`;
+}
+VISTAS.seguimiento = () => {
+  const s = seguimiento(), total = s.toca.length + s.atrasado.length + s.perdido.length + s.baja.length + s.fijo.length;
+  const conDatos = S.clientes.filter(c => { const h = habito(c.id); return h && h.n >= 2; }).length;
+  const sec = (tit, desc, lista, accion, boton, sub) => lista.length ? `<div class="cab-sec"><h2>${tit}</h2><span class="f-s">${lista.length}</span></div><p class="bajada" style="margin-top:-4px">${desc}</p><div class="lista">${lista.map(o => filaSeg(o, accion, boton, sub(o))).join("")}</div>` : "";
+  return `<p class="bajada" style="margin-top:12px">La app aprende cada cuánto compra cada cliente y te avisa a quién escribirle.</p>
+  ${!conDatos ? `<div class="lista"><div class="vacio">Cuando tus clientes tengan al menos 2 compras registradas, aquí verás a quién se le están acabando los huevos.</div></div>` : ""}
+  ${conDatos && !total ? `<div class="lista"><div class="vacio">🙌 Todo en orden: nadie necesita aviso por ahora.</div></div>` : ""}
+  ${sec("Se les están acabando", "Según cada cuánto compran, les toca hoy o en los próximos días.", s.toca, "mensajes", `${ico("wa", 16)}Avisar`, o => `<b class="${o.hb.diasPara <= 0 ? "rojo" : ""}">${cuandoTxt(o.hb)}</b>. Compra cada ~${o.hb.intervalo} días, unas ${esc(cantidadHabitual(o.hb))}`)}
+  ${sec("No han vuelto", "Ya pasaron más días de lo normal. Puede que estén comprando en otro lado.", s.atrasado, "mensajes", `${ico("wa", 16)}Preguntar`, o => `Solía comprar cada ~${o.hb.intervalo} días, ya van ${o.hb.hace}`)}
+  ${sec("Compran menos que antes", "En el último mes compraron bastante menos que el mes anterior.", s.baja, "mensajes", `${ico("wa", 16)}Escribir`, o => `<b class="rojo">${Math.round(o.hb.tendencia * 100)}%</b> en el último mes`)}
+  ${sec("Podrían tener entrega fija", "Compran casi siempre los mismos días. Ofréceles dejarles los huevos sin que tengan que pedir.", s.fijo, "ofrecerFijo", `${ico("truck", 16)}Crear`, o => `Suele comprar los ${diasLista(o.hb.diasSemana)}, unas ${esc(cantidadHabitual(o.hb))}`)}
+  ${sec("Clientes perdidos", "Dejaron de comprar hace tiempo. Vale la pena intentar recuperarlos.", s.perdido, "mensajes", `${ico("wa", 16)}Recuperar`, o => `Última compra ${relDias(o.hb.hace)}. Gastaba ~${money(o.hb.totalProm)} por compra`)}
+  <p class="hint" style="margin-top:16px">Los clientes con pedido fijo no aparecen en "Se les están acabando" porque ya los atiendes en el reparto.</p>`;
+};
+function cajaHabito(c) {
+  const hb = habito(c.id);
+  if (!hb || hb.n < 2) return `<h2>Cómo compra</h2><div class="lista"><div class="vacio">Con 2 compras o más, la app calcula cada cuánto compra y cuándo se le acaban los huevos.</div></div>`;
+  const est = { toca: ["rojo", "🔔"], pronto: ["", "⏳"], atrasado: ["rojo", "⚠️"], perdido: ["rojo", "💤"], ok: ["verde", "✅"], nuevo: ["", ""] }[hb.estado] || ["", ""];
+  return `<h2>Cómo compra</h2><div class="saldo-box" style="margin-top:0">
+    <div class="habito"><div><small>Compra cada</small><b>~${hb.intervalo} ${hb.intervalo === 1 ? "día" : "días"}</b></div><div><small>Lleva unas</small><b>${esc(cantidadHabitual(hb))}</b></div><div><small>Gasta por compra</small><b>${money(hb.totalProm)}</b></div></div>
+    <p style="margin:12px 0 0;font-weight:700" class="${est[0]}">${est[1]} ${hb.estado === "ok" ? `Próxima compra ${cuandoTxt(hb).toLowerCase()}` : cuandoTxt(hb)}<span class="suave" style="font-weight:400">. Última compra ${relDias(hb.hace)}${hb.diasSemana.length ? `, suele venir los ${diasLista(hb.diasSemana)}` : ""}.</span></p>
+    ${hb.baja ? `<p class="rojo" style="margin:6px 0 0;font-size:15px">📉 Compró ${Math.abs(Math.round(hb.tendencia * 100))}% menos en el último mes</p>` : ""}
+    <button class="btn wa" style="margin-top:12px" data-a="mensajes" data-b="${esc(c.id)}">${ico("wa")}Preguntar si necesita huevos</button>
+    ${hb.regular && !hb.tieneFijo && hb.diasSemana.length ? `<button class="btn sec" style="margin-top:8px" data-a="ofrecerFijo" data-b="${esc(c.id)}">${ico("truck")}Ofrecerle entrega fija los ${diasLista(hb.diasSemana)}</button>` : ""}
+  </div>`;
+}
+/* ---------- Proyección de stock y ventas ---------- */
+function demanda() {
+  const h = hoy(), desde = sumarDias(h, -28), vs = S.ventas.filter(v => f10(v.fecha) > desde && f10(v.fecha) <= h);
+  if (!vs.length) return null;
+  const primera = S.ventas.map(v => f10(v.fecha)).sort()[0];
+  const dias = Math.max(1, Math.min(28, diasEntre(primera, h) + 1));
+  const kgDia = suma(vs, kgDoc) / dias;
+  return { kgDia, jabasDia: kgDia / memo().jabaKg, solesDia: suma(vs, v => v.total) / dias };
+}
+function proyeccionStock() {
+  const d = demanda(); if (!d || d.kgDia <= 0 || !S.compras.length) return null;
+  const st = Math.max(0, stockKg()), diasAlcanza = st / d.kgDia;
+  const sugerido = Math.max(0, Math.ceil((d.kgDia * 7 * 1.1 - st) / memo().jabaKg));
+  return { ...d, diasAlcanza, hasta: sumarDias(hoy(), Math.floor(diasAlcanza)), sugerido };
+}
+const ACC_SEG = {
+  mensajes: cid => abrirMensajes(cid),
+  enviarMsj: i => {
+    const c = clientePorId(M.msjCliente); if (!c) return;
+    let tel = c.telefono;
+    const inp = $("#telMsj");
+    if (!tel && inp) { tel = inp.value.trim(); if (tel.replace(/\D/g, "").length < 9) { toast("Escribe el celular completo (9 dígitos)", true); inp.focus(); return; } guardarItem("Clientes", { ...c, telefono: tel }); }
+    window.open(waLink(tel, M.msjTextos[Number(i)]), "_blank");
+    marcarAvisado(c.id); sonar("pop"); vibrar(30);
+    cerrarPicker(); pintar();
+  },
+  ofrecerFijo: cid => {
+    const hb = habito(cid), c = clientePorId(cid); if (!hb || !c) return;
+    cerrarPicker(); formPedido(null, cid);
+    const j = cfg().productos.find(p => p.modo === "jaba");
+    if (j && hb.jabasProm >= 0.6) { M.F.producto = j.nombre; M.F.cantidad = String(Math.max(1, Math.round(hb.jabasProm))); }
+    M.F.tipo = "fijo"; M.F.dias = [...hb.diasSemana]; repintarModal();
+    toast("Revisa los días y la cantidad, y guarda el pedido");
+  }
+};
 
 /* =================== Acciones =================== */
 const A = {
@@ -1842,7 +2025,7 @@ const A = {
   vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; M.compra = null; ir("inicio"); } }
 };
 
-Object.assign(A, ACC_LOTES, ACC_UX, {
+Object.assign(A, ACC_LOTES, ACC_UX, ACC_SEG, {
   toggleAjuste: k => { ls.set(k, ls.get(k) === "0" ? "1" : "0"); if (ls.get(k) === "1") { k === "huevos_son" ? sonar("pop") : vibrar(60); } pintar(); },
   probarSonido: () => { sonar("pop"); setTimeout(() => sonar("exito"), 350); setTimeout(() => sonar("caja"), 900); vibrar([40, 60, 40]); setTimeout(confeti, 900); }
 });
@@ -1931,7 +2114,7 @@ function semilla() {
   const kgU = p => prods.find(x => x.nombre === p).kg;
   const cl = [["Bodega Rosita", "987654321", "Jr. Los Pinos 123", 600, { Jaba: 6.3 }], ["Sra. Carmen", "912345678", "Mz. B Lt. 4, Santa Rosa", 80, {}],
     ["Restaurante El Sabor", "945001122", "Av. Principal 450", 800, { Jaba: 6.2 }], ["Panadería San Juan", "955112233", "Av. Grau 210", 0, {}],
-    ["Minimarket Doña Luz", "944556677", "Calle Lima 77", 150, {}], ["Don Julio", "", "", 0, {}]]
+    ["Minimarket Doña Luz", "944556677", "Calle Lima 77", 150, {}], ["Don Julio", "", "", 0, {}], ["Bodega Don Lucho", "987111333", "Jr. Ayacucho 310", 0, {}], ["Juguería Frutal", "", "Mercado central, puesto 12", 0, {}], ["Pollería El Buen Sabor", "966222444", "Av. Los Álamos 88", 0, {}]]
     .map((x, i) => ({ id: "c_demo" + i, nombre: x[0], telefono: x[1], direccion: x[2], notas: i === 1 ? "Paga los sábados" : "", limite: x[3] || "", precios: JSON.stringify(x[4]), creado: "" }));
   const ventas = [], pagos = [], compras = [], gastos = [], mermas = [];
   let k = 0;
@@ -1944,7 +2127,7 @@ function semilla() {
       aCuenta: a === "t" ? total : a, metodo: a === 0 ? "" : met, costo: r2(kg * 5.58), pedidoId: pid || "", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T" + String(8 + k % 10).padStart(2, "0") + ":00:00" });
   };
   const P = (n, ci, m, met) => pagos.push({ id: "p_demo" + (k++), fecha: d(n), clienteId: cl[ci].id, cliente: cl[ci].nombre, monto: m, metodo: met, notas: "", creado: d(n) + "T17:00:00" });
-  [[22, 30, 5.4], [17, 25, 5.5], [12, 25, 5.55], [7, 25, 5.7], [3, 25, 5.7]].forEach(([n, c, cu]) => {
+  [[60, 40, 5.3], [22, 30, 5.4], [17, 25, 5.5], [12, 25, 5.55], [7, 25, 5.7], [3, 25, 5.7]].forEach(([n, c, cu]) => {
     const ls_ = n === 7 ? [...lin(J(20, cu)).map(l => ({ ...l, lote: "Primera" })), ...lin(J(5, r2(cu - 0.4))).map(l => ({ ...l, lote: "Segunda" }))] : lin(J(c, cu)).map(l => ({ ...l, lote: "Lote 1" })), kg = r2(ls_.reduce((s, l) => s + l.k, 0));
     compras.push({ id: "k_demo" + (k++), fecha: d(n), proveedor: "Granja San Pedro", resumen: resumenLineas(ls_), piezas: ls_.length, kg, total: r2(ls_.reduce((s, l) => s + l.s, 0)), metodo: n % 2 ? "Transferencia" : "Efectivo", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T06:00:00" });
   });
@@ -1958,6 +2141,9 @@ function semilla() {
     if (n % 3 === 1) V(n, null, [["Plancha", 2, 14]], "t", "Efectivo");
     if (n % 5 === 0) gastos.push({ id: "g_demo" + (k++), fecha: d(n), concepto: "Mototaxi al mercado", categoria: "Transporte", monto: 12, metodo: "Efectivo", notas: "", creado: d(n) + "T07:00:00" });
   }
+  [20, 15, 10, 5].forEach(n => V(n, 6, J(2, 6.5), "t", "Efectivo"));
+  [48, 43, 38, 33].forEach(n => V(n, 7, [["Plancha", 3, 14]], "t", "Yape"));
+  for (let n = 58; n >= 0; n--) { if ([2, 5].includes(aFecha(d(n)).getDay())) V(n, 8, J(n > 29 ? 4 : 2, 6.4), "t", "Efectivo"); }
   V(18, 1, [["Kilo", 3, 7]], 0); V(12, 1, [["Plancha", 2, 14]], 0); P(10, 1, 10, "Efectivo"); V(4, 1, [["Kilo", 2, 7]], 0);
   V(9, 4, [["Plancha", 4, 14]], 20, "Yape"); V(2, 4, [["Plancha", 3, 14]], "t", "Yape");
   gastos.push({ id: "g_demo" + (k++), fecha: d(8), concepto: "Bolsas y cajas", categoria: "Empaque", monto: 35, metodo: "Efectivo", notas: "", creado: d(8) + "T07:00:00" });
