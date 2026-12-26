@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F5F7FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Venta de Huevos</title>
+<title>Huevos Ponguito</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -194,6 +194,27 @@ input.peso{font-size:22px;font-weight:700}
 .opcion.on .radio{border-color:var(--tinta)}
 .opcion.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinta)}
 
+/* ---------- Lotes ---------- */
+.lotes{display:grid;gap:12px}
+.lote{background:var(--hoja);border:1.5px solid var(--borde);border-radius:18px;padding:12px 14px 14px}
+.l-nombre{flex:1;border:0;border-bottom:1.5px dashed var(--borde);border-radius:0;min-height:40px;padding:4px 2px;font-weight:700;font-size:17px;background:transparent}
+.l-nombre:focus{box-shadow:none;border-bottom-color:var(--tinta-2)}
+.chips-s{margin-bottom:10px}
+.chips-s .chip{min-height:40px;padding:0 14px;font-size:15px}
+.segm-s button{min-height:40px;font-size:14px}
+.pesos-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-weight:700}
+.pesos-cab b{color:var(--tinta);font-variant-numeric:tabular-nums}
+.pesos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:232px;overflow:auto;padding:2px}
+.peso-chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--linea);background:#F2F5FB;border-radius:8px;padding:6px 9px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;color:var(--texto)}
+.peso-chip small{font-weight:600;font-size:11px;color:var(--suave)}
+.peso-in{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.btn-add{display:flex;align-items:center;gap:6px;border:0;border-radius:12px;background:var(--tinta);color:#fff;font-weight:700;padding:0 16px;min-height:52px;font-size:17px}
+.l-acc{display:flex;justify-content:space-between;gap:12px;margin-top:2px}
+.l-subt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--borde)}
+.l-subt b{font-size:18px;text-align:right}
+.l-subt small{font-weight:400;color:var(--suave);font-size:13px}
+.r-l{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+
 /* ---------- Navegación de fechas ---------- */
 .nav-fecha{display:flex;align-items:center;gap:6px;background:var(--hoja);border:1px solid var(--linea);border-radius:14px;padding:4px;margin:12px 0}
 .nav-fecha .txt{flex:1;text-align:center;font-weight:700}
@@ -289,7 +310,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 
 <header class="top" id="top">
   <button class="btn-icono" id="btnAtras" hidden aria-label="Volver" data-a="atras"></button>
-  <h1 id="tituloTop">Venta de Huevos</h1>
+  <h1 id="tituloTop">Huevos Ponguito</h1>
   <button class="sync" id="sync" data-a="subirAhora" aria-live="polite"><span class="punto"></span><span id="syncTxt">Cargando</span></button>
 </header>
 
@@ -317,7 +338,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 const API_URL = "https://script.google.com/macros/s/AKfycbzwMezm8lm8TLyN_PAIzlizZHPwN6zfzQzkf8W2ChR9yvAMothLuz8c4KTpOdkuc8x6/exec";
 /* ===================================================== */
 
-const NEGOCIO_DEFECTO = "Venta de Huevos";
+const NEGOCIO_DEFECTO = "Huevos Ponguito";
 const PRODUCTOS_BASE = [
   { nombre: "Jaba", modo: "jaba", kg: 15, precio: "" },
   { nombre: "Kilo", modo: "kilo", kg: 1, precio: "" },
@@ -435,7 +456,8 @@ function cfg() {
     productos: productos.map(p => ({ nombre: String(p.nombre), modo: ["jaba", "kilo", "unidad"].includes(p.modo) ? p.modo : modoPorNombre(String(p.nombre)), kg: num(p.kg) || 1, precio: p.precio })),
     diasAviso: num(c.diasAviso) || 7,
     diasAlerta: num(c.diasAlerta) || 15,
-    stockMinKg: (c.stockMinKg === undefined || c.stockMinKg === "") ? 30 : num(c.stockMinKg)
+    stockMinKg: (c.stockMinKg === undefined || c.stockMinKg === "") ? 30 : num(c.stockMinKg),
+    yape: String(c.yape || "")
   };
 }
 const prodDe = n => cfg().productos.find(x => x.nombre === n) || { nombre: String(n || ""), modo: "unidad", kg: 1, precio: "" };
@@ -522,10 +544,6 @@ function nuevaLinea(ctx, nombre) {
   return { p: p.nombre, m: p.modo, k: "", c: p.modo === "unidad" ? "1" : "", u };
 }
 const lineaEf = (ctx, l) => ({ ...l, por: l.m === "jaba" ? M[ctx].precioPor : "kg" });
-function repreciar(ctx, soloJabas) {
-  const vistos = {};
-  M[ctx].lineas.forEach(l => { if (soloJabas && l.m !== "jaba") return; if (!(l.p in vistos)) vistos[l.p] = String(precioSugerido(ctx, l.p)); l.u = vistos[l.p]; });
-}
 function enfocarLinea(ctx, i) {
   setTimeout(() => { const el = document.getElementById(ctx + "k" + i) || document.getElementById(ctx + "c" + i); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }, 40);
 }
@@ -786,93 +804,233 @@ VISTAS.inicio = () => {
   <div class="lista">${(() => { const m = movimientos().reverse().slice(0, 8); return m.length ? m.map(x => filaMov(x)).join("") : `<div class="vacio">Aquí aparecerán tus ventas y cobros. Empieza con el botón Vender.</div>`; })()}</div>`;
 };
 
-/* ---------- Editor de lo que se vende o se compra ---------- */
-function editorLineas(ctx) {
-  const o = M[ctx], cont = {};
-  const jaba = o.lineas.find(l => l.m === "jaba");
-  const filas = o.lineas.map((l, i) => {
-    cont[l.p] = (cont[l.p] || 0) + 1;
-    const titulo = l.m === "jaba" ? `${l.p} ${cont[l.p]}` : l.m === "kilo" ? `${l.p} suelto` : l.p;
-    let campos;
-    if (l.m === "unidad") campos = `<div><label class="f-s" for="${ctx}c${i}">Cantidad</label><input id="${ctx}c${i}" class="peso" data-m="${ctx}.lineas.${i}.c" data-enter="${ctx}|${esc(l.p)}" enterkeyhint="next" inputmode="decimal" value="${esc(l.c)}" placeholder="0" autocomplete="off"></div>
-      <div><label class="f-s" for="${ctx}u${i}">Precio de cada una</label>${inputSoles(ctx + "u" + i, `${ctx}.lineas.${i}.u`, l.u)}</div>`;
-    else campos = `<div><label class="f-s" for="${ctx}k${i}">Peso</label><div class="kg"><input id="${ctx}k${i}" class="peso" data-m="${ctx}.lineas.${i}.k" data-enter="${ctx}|${esc(l.p)}" enterkeyhint="next" inputmode="decimal" value="${esc(l.k)}" placeholder="0.0" autocomplete="off"><span>kg</span></div></div>
-      <div><label class="f-s" for="${ctx}u${i}">${l.m === "jaba" && o.precioPor === "pieza" ? "Precio de esta " + esc(l.p.toLowerCase()) : "Precio por kilo"}</label>${inputSoles(ctx + "u" + i, `${ctx}.lineas.${i}.u`, l.u)}</div>`;
-    return `<div class="linea"><div class="l-cab"><span class="l-tit">${esc(titulo)}</span><span class="l-sub num" id="${ctx}s${i}">${money(subLinea(lineaEf(ctx, l)))}</span>
-      <button class="borrar" data-a="quitarLinea" data-b="${ctx}" data-c="${i}" aria-label="Quitar ${esc(titulo)}">${ico("x", 18)}</button></div><div class="dos">${campos}</div></div>`;
-  }).join("");
-  const grupos = {};
-  o.lineas.forEach(l => { (grupos[l.p] = grupos[l.p] || []).push(l); });
-  const mismo = Object.entries(grupos).filter(([, ls]) => ls.length > 1 && num(ls[0].u) > 0 && ls.some(l => num(l.u) !== num(ls[0].u)))
-    .map(([p, ls]) => `<button class="enlace" data-a="mismoPrecio" data-b="${ctx}" data-c="${esc(p)}">Poner ${money(ls[0].u)} en todas las ${esc(plural(2, p))}</button>`).join("");
-  return `${jaba ? `<div class="segm" style="margin-bottom:12px" role="group" aria-label="Cómo se cobra">${[["kg", "Precio por kilo"], ["pieza", `Precio por ${esc(jaba.p.toLowerCase())}`]].map(([k, t]) => `<button class="${o.precioPor === k ? "on" : ""}" data-a="precioPor" data-b="${ctx}" data-c="${k}">${t}</button>`).join("")}</div>` : ""}
-    <div class="lineas">${filas || `<div class="vacio-l">Toca un botón de abajo para agregar</div>`}</div>
-    ${mismo ? `<div style="margin-top:4px">${mismo}</div>` : ""}
-    <div class="agregar">${cfg().productos.map(p => `<button class="mini-btn" data-a="agregarLinea" data-b="${ctx}" data-c="${esc(p.nombre)}">${ico("plus", 18)}${esc(p.modo === "kilo" ? p.nombre + " suelto" : p.nombre)}</button>`).join("")}</div>
-    <div class="total-l"><span id="${ctx}Res">${textoTotalL(ctx)}</span><b class="num" id="${ctx}Total">${money(suma(o.lineas, l => subLinea(lineaEf(ctx, l))))}</b></div>`;
+/* ---------- Lotes: pesos rápidos y un precio por lote ---------- */
+const prodBase = () => cfg().productos.find(x => x.modo === "jaba") || cfg().productos[0];
+function precioLote(ctx, nombre, por) {
+  const p = prodDe(nombre); if (p.modo !== "jaba") por = "kg";
+  if (ctx === "venta" && por === "kg") { const c = clientePorId(M.venta.clienteId); if (c) { const pe = num(preciosCliente(c)[p.nombre]); if (pe > 0) return pe; } }
+  const hist = [...(ctx === "venta" ? S.ventas : S.compras)].sort(porFecha).reverse();
+  for (const x of hist) { const l = lineasDe(x).find(l => l.p === p.nombre && (l.m !== "jaba" || (l.por || "kg") === por) && num(l.u) > 0); if (l) return num(l.u); }
+  if (ctx === "venta" && por === "kg" && num(p.precio) > 0) return num(p.precio);
+  return "";
 }
-function textoTotalL(ctx) { const ls = M[ctx].lineas.filter(l => l.m === "unidad" ? num(l.c) > 0 : num(l.k) > 0); return ls.length ? esc(resumenLineas(ls)) : "Total"; }
-function actualizarTotales(ctx) {
-  const t = $("#" + ctx + "Total"); if (t) t.textContent = money(suma(M[ctx].lineas, l => subLinea(lineaEf(ctx, l))));
-  const r = $("#" + ctx + "Res"); if (r) r.innerHTML = textoTotalL(ctx);
-  if (ctx === "venta") { const v = $("#vResumen"); if (v) v.innerHTML = resumenVenta(); }
+function nuevoLote(ctx, nombre) {
+  const o = M[ctx], ult = o.lotes[o.lotes.length - 1];
+  const p = prodDe(nombre || (ult ? ult.p : prodBase().nombre));
+  const por = p.modo === "jaba" ? (ult && ult.por) || ls.get("huevos_por_" + ctx) || "kg" : "kg";
+  return { nombre: "", p: p.nombre, por, precio: String(precioLote(ctx, p.nombre, por)), pesos: [], c: "", meta: 0 };
 }
-function validarLineas(ctx) {
-  const o = M[ctx], cont = {};
-  if (!o.lineas.length) return ctx === "venta" ? "Agrega lo que llevó" : "Agrega lo que compraste";
-  for (const l of o.lineas) {
-    cont[l.p] = (cont[l.p] || 0) + 1;
-    const t = l.m === "jaba" ? `la ${l.p.toLowerCase()} ${cont[l.p]}` : l.p.toLowerCase();
-    if (l.m === "unidad" ? num(l.c) <= 0 : num(l.k) <= 0) return l.m === "unidad" ? `Falta la cantidad de ${t}` : `Falta el peso de ${t}`;
-    if (num(l.u) <= 0) return `Falta el precio de ${t}`;
+function calcLote(l) {
+  const p = prodDe(l.p), m = p.modo, u = num(l.precio);
+  if (m === "unidad") { const n = num(l.c); return { m, n, kg: n * p.kg, total: r2(n * u) }; }
+  const n = l.pesos.length, kg = r2(suma(l.pesos, x => x));
+  return { m, n, kg, total: r2(m === "jaba" && l.por === "pieza" ? n * u : suma(l.pesos, k => r2(k * u))) };
+}
+const totalLotes = ctx => r2(suma(M[ctx].lotes, l => calcLote(l).total));
+const kgLotes = ctx => suma(M[ctx].lotes, l => calcLote(l).kg);
+function lineasDeLotes(ctx) {
+  const out = [], varios = M[ctx].lotes.length > 1;
+  M[ctx].lotes.forEach((l, i) => {
+    const p = prodDe(l.p), u = num(l.precio), nom = l.nombre.trim() || (varios ? `Lote ${i + 1}` : "Lote 1");
+    if (p.modo === "unidad") { if (num(l.c) > 0) out.push({ p: p.nombre, m: "unidad", c: num(l.c), u, s: r2(num(l.c) * u), lote: nom }); return; }
+    const pieza = p.modo === "jaba" && l.por === "pieza";
+    l.pesos.forEach(k => { const o = { p: p.nombre, m: p.modo, k, u, s: r2(pieza ? u : k * u), lote: nom }; if (p.modo === "jaba") o.por = l.por; out.push(o); });
+  });
+  return out;
+}
+function validarLotes(ctx) {
+  const ls_ = M[ctx].lotes, varios = ls_.length > 1;
+  if (!ls_.length) return ctx === "venta" ? "Agrega lo que llevó" : "Agrega lo que compraste";
+  for (let i = 0; i < ls_.length; i++) {
+    const l = ls_[i], p = prodDe(l.p), en = varios ? ` en el ${l.nombre.trim() || "lote " + (i + 1)}` : "";
+    if (p.modo === "unidad" ? num(l.c) <= 0 : !l.pesos.length) return p.modo === "unidad" ? `Falta la cantidad${en}` : `Falta anotar los pesos${en}`;
+    if (num(l.precio) <= 0) return `Falta el precio${en}`;
   }
   return null;
 }
-function lineasFinales(ctx) {
-  return M[ctx].lineas.map(l => { const e = lineaEf(ctx, l); const o = { p: e.p, m: e.m }; if (e.m === "unidad") o.c = num(e.c); else o.k = num(e.k); o.u = num(e.u); if (e.m === "jaba") o.por = e.por; o.s = subLinea(e); return o; });
+const etiquetaPrecio = (l, p) => p.modo === "unidad" ? `Precio de cada ${esc(p.nombre.toLowerCase())}` : p.modo === "jaba" && l.por === "pieza" ? `Precio de cada ${esc(p.nombre.toLowerCase())}` : "Precio por kilo";
+function pesosHTML(ctx, i) {
+  const l = M[ctx].lotes[i];
+  return l.pesos.length ? l.pesos.map((k, j) => `<button class="peso-chip" data-a="editPeso" data-b="${ctx}" data-c="${i}|${j}" aria-label="Peso ${j + 1}: ${fnum(k)} kg. Toca para corregir"><small>${j + 1}</small>${fnum(k)}</button>`).join("")
+    : `<span class="f-s">Todavía no hay pesos. Escribe el primero abajo.</span>`;
+}
+function infoLote(ctx, i) {
+  const l = M[ctx].lotes[i], p = prodDe(l.p), c = calcLote(l);
+  const cuenta = p.modo === "jaba" ? `${c.n} ${plural(c.n, p.nombre)}${l.meta ? ` de ${l.meta}` : ""}` : `${c.n} ${c.n === 1 ? "peso" : "pesos"}`;
+  return `${cuenta}, ${fnum(c.kg)} kg`;
+}
+function subLoteHTML(ctx, i) {
+  const l = M[ctx].lotes[i], c = calcLote(l);
+  const prom = c.m !== "unidad" && c.kg > 0 && c.total > 0 ? ` <small>(${money(c.total / c.kg)} el kilo)</small>` : "";
+  return `<span>Subtotal</span><b class="num">${money(c.total)}${prom}</b>`;
+}
+function loteHTML(ctx, l, i, varios) {
+  const p = prodDe(l.p), prods = cfg().productos;
+  const nombre = ctx === "compra"
+    ? `<input class="l-nombre" data-m="${ctx}.lotes.${i}.nombre" value="${esc(l.nombre)}" placeholder="${varios ? `Lote ${i + 1}` : "Lote"} (ej: Primera, Extra)" aria-label="Nombre del lote" autocomplete="off">`
+    : `<span class="l-tit">${varios ? `Grupo ${i + 1}` : "Lo que llevó"}</span>`;
+  return `<div class="lote" id="${ctx}L${i}">
+    <div class="l-cab">${nombre}${varios ? `<button class="borrar" data-a="quitarLote" data-b="${ctx}" data-c="${i}" aria-label="Quitar este lote">${ico("trash", 18)}</button>` : ""}</div>
+    ${prods.length > 1 ? `<div class="chips chips-s">${prods.map(x => `<button class="chip ${x.nombre === l.p ? "on" : ""}" data-a="loteProd" data-b="${ctx}" data-c="${i}|${esc(x.nombre)}">${esc(x.modo === "kilo" ? x.nombre + " suelto" : x.nombre)}</button>`).join("")}</div>` : ""}
+    ${p.modo === "jaba" ? `<div class="segm segm-s" role="group" aria-label="Cómo se cobra">${[["kg", "Por kilo"], ["pieza", `Por ${esc(p.nombre.toLowerCase())}`]].map(([k, t]) => `<button class="${l.por === k ? "on" : ""}" data-a="lotePor" data-b="${ctx}" data-c="${i}|${k}">${t}</button>`).join("")}</div>` : ""}
+    <div class="campo" style="margin-top:10px"><label class="f-s" for="${ctx}pr${i}">${etiquetaPrecio(l, p)}</label>${inputSoles(`${ctx}pr${i}`, `${ctx}.lotes.${i}.precio`, l.precio)}</div>
+    ${p.modo === "unidad"
+      ? `<div class="campo" style="margin-top:10px"><label class="f-s" for="${ctx}c${i}">¿Cuántas ${esc(plural(2, p.nombre))}?</label><input id="${ctx}c${i}" class="peso" data-m="${ctx}.lotes.${i}.c" inputmode="decimal" value="${esc(l.c)}" placeholder="0" autocomplete="off"></div>`
+      : `<div class="pesos-cab"><span>Pesos</span><b id="${ctx}N${i}">${infoLote(ctx, i)}</b></div>
+        <div class="pesos" id="${ctx}P${i}">${pesosHTML(ctx, i)}</div>
+        <div class="peso-in"><div class="kg"><input id="${ctx}in${i}" class="peso" data-peso="${ctx}|${i}" inputmode="decimal" enterkeyhint="done" placeholder="Peso" autocomplete="off" aria-label="Nuevo peso"><span>kg</span></div>
+          <button class="btn-add" data-a="addPeso" data-b="${ctx}" data-c="${i}" data-keep="1">${ico("plus", 22)}Agregar</button></div>
+        <div class="l-acc"><button class="enlace" data-a="pegarPesos" data-b="${ctx}" data-c="${i}">Pegar varios pesos</button>${l.pesos.length ? `<button class="enlace" data-a="borrarUltimo" data-b="${ctx}" data-c="${i}" data-keep="1">Borrar el último</button>` : ""}</div>`}
+    <div class="l-subt" id="${ctx}S${i}">${subLoteHTML(ctx, i)}</div>
+  </div>`;
+}
+function editorLotes(ctx) {
+  const o = M[ctx], varios = o.lotes.length > 1;
+  return `${o._recuperado ? `<div class="aviso info" style="margin-bottom:10px">${ico("sync", 20)}<span>Recuperamos lo que estabas anotando. <button class="enlace" data-a="descartarBorrador" data-b="${ctx}">Empezar de nuevo</button></span></div>` : ""}
+    <div class="lotes">${o.lotes.map((l, i) => loteHTML(ctx, l, i, varios)).join("")}</div>
+    <button class="btn sec" style="margin-top:10px" data-a="agregarLote" data-b="${ctx}">${ico("plus")}${ctx === "compra" ? "Agregar otro lote con otro precio" : "Agregar otro precio u otro producto"}</button>
+    <div class="total-l"><span id="${ctx}Res">${textoTotalLotes(ctx)}</span><b class="num" id="${ctx}Total">${money(totalLotes(ctx))}</b></div>`;
+}
+function textoTotalLotes(ctx) { const ls_ = lineasDeLotes(ctx); return ls_.length ? esc(resumenLineas(ls_)) : "Total"; }
+function refrescarLote(ctx, i, conPesos) {
+  if (conPesos) { const p = $("#" + ctx + "P" + i); if (p) p.innerHTML = pesosHTML(ctx, i); const n = $("#" + ctx + "N" + i); if (n) n.textContent = infoLote(ctx, i); }
+  const s = $("#" + ctx + "S" + i); if (s) s.innerHTML = subLoteHTML(ctx, i);
+  const t = $("#" + ctx + "Total"); if (t) t.textContent = money(totalLotes(ctx));
+  const r = $("#" + ctx + "Res"); if (r) r.innerHTML = textoTotalLotes(ctx);
+  if (ctx === "venta") { const v = $("#vResumen"); if (v) v.innerHTML = resumenVenta(); }
+  guardarBorrador(ctx);
+}
+function guardarBorrador(ctx) {
+  const o = M[ctx]; if (!o) return;
+  const hay = o.lotes.some(l => l.pesos.length || num(l.c) > 0);
+  hay ? ls.set("huevos_borrador_" + ctx, JSON.stringify(o)) : ls.del("huevos_borrador_" + ctx);
+}
+function recuperarBorrador(ctx) {
+  const b = leerJSON("huevos_borrador_" + ctx, null);
+  if (b && Array.isArray(b.lotes) && b.lotes.some(l => (l.pesos || []).length || num(l.c) > 0)) { b._recuperado = true; b.lotes.forEach(l => { l.pesos = (l.pesos || []).map(Number); l.nombre = l.nombre || ""; }); return b; }
+  return null;
+}
+function repreciar(ctx) { M[ctx].lotes.forEach(l => { l.precio = String(precioLote(ctx, l.p, l.por)); }); }
+function addPeso(ctx, i) {
+  i = Number(i);
+  const inp = document.getElementById(ctx + "in" + i), l = M[ctx].lotes[i];
+  if (!inp || !l) return;
+  const v = Math.round(num(inp.value) * 100) / 100;
+  if (v <= 0) { toast("Escribe el peso", true); inp.focus(); return; }
+  const p = prodDe(l.p);
+  if (p.modo === "jaba" && (v > 40 || v < 3) && !confirm(`¿${fnum(v)} kg en una ${p.nombre.toLowerCase()}? Parece un error. ¿Agregarlo igual?`)) { inp.select(); return; }
+  l.pesos.push(v); inp.value = "";
+  refrescarLote(ctx, i, true);
+  const box = $("#" + ctx + "P" + i); if (box) box.scrollTop = box.scrollHeight;
+  if (!$("#" + ctx + "L" + i).querySelector("[data-a=borrarUltimo]")) { const acc = $("#" + ctx + "L" + i).querySelector(".l-acc"); if (acc) acc.insertAdjacentHTML("beforeend", `<button class="enlace" data-a="borrarUltimo" data-b="${ctx}" data-c="${i}" data-keep="1">Borrar el último</button>`); }
+  inp.focus();
+}
+const ACC_LOTES = {
+  addPeso,
+  agregarLote: ctx => { M[ctx].lotes.push(nuevoLote(ctx)); pintar(); guardarBorrador(ctx); setTimeout(() => { const el = document.getElementById(ctx + "pr" + (M[ctx].lotes.length - 1)); if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); } }, 40); },
+  quitarLote: (ctx, i) => { const l = M[ctx].lotes[Number(i)]; if ((l.pesos.length || num(l.c) > 0) && !confirm("¿Quitar este lote y sus pesos?")) return; M[ctx].lotes.splice(Number(i), 1); pintar(); guardarBorrador(ctx); },
+  loteProd: (ctx, arg) => {
+    const [i, nombre] = arg.split("|"), l = M[ctx].lotes[Number(i)], antes = prodDe(l.p).modo, p = prodDe(nombre);
+    l.p = p.nombre; if (p.modo !== "jaba") l.por = "kg";
+    if ((antes === "unidad") !== (p.modo === "unidad")) { l.pesos = []; l.c = ""; }
+    l.precio = String(precioLote(ctx, l.p, l.por)); pintar(); guardarBorrador(ctx);
+  },
+  lotePor: (ctx, arg) => { const [i, k] = arg.split("|"), l = M[ctx].lotes[Number(i)]; if (l.por === k) return; l.por = k; l.precio = String(precioLote(ctx, l.p, k)); pintar(); guardarBorrador(ctx); },
+  editPeso: (ctx, arg) => {
+    const [i, j] = arg.split("|").map(Number), l = M[ctx].lotes[i];
+    const v = prompt(`Peso ${j + 1}. Corrígelo, o déjalo vacío para borrarlo:`, String(l.pesos[j]));
+    if (v === null) return;
+    if (v.trim() === "") l.pesos.splice(j, 1); else if (num(v) > 0) l.pesos[j] = Math.round(num(v) * 100) / 100; else return toast("Ese peso no es válido", true);
+    refrescarLote(ctx, i, true);
+  },
+  borrarUltimo: (ctx, i) => { const l = M[ctx].lotes[Number(i)]; if (!l.pesos.length) return; const v = l.pesos.pop(); refrescarLote(ctx, Number(i), true); toast(`Se borró ${fnum(v)} kg`); const inp = document.getElementById(ctx + "in" + i); if (inp) inp.focus(); },
+  pegarPesos: (ctx, i) => {
+    abrirModal(() => `<div class="asa"></div><div class="m-cab"><h3>Pegar varios pesos</h3><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
+      <p class="suave" style="margin:8px 0 0">Escribe o pega los pesos separados por espacios, comas o saltos de línea. Por ejemplo: 15.2 14.8 16.1</p>
+      <textarea id="pegados" style="margin-top:12px;min-height:160px;font-size:20px" inputmode="decimal" placeholder="15.2  14.8  16.1"></textarea>
+      <button class="btn tinta" data-a="confirmarPegado" data-b="${ctx}" data-c="${i}">${ico("check")}Agregar estos pesos</button>`);
+    setTimeout(() => $("#pegados") && $("#pegados").focus(), 60);
+  },
+  confirmarPegado: (ctx, i) => {
+    const txt = ($("#pegados") || {}).value || "";
+    const vals = (txt.match(/\d+(?:[.,]\d+)?/g) || []).map(x => Math.round(num(x) * 100) / 100).filter(x => x > 0);
+    if (!vals.length) return toast("No encontré pesos en el texto", true);
+    M[ctx].lotes[Number(i)].pesos.push(...vals); cerrarModal(); pintar(); guardarBorrador(ctx); toast(`Se agregaron ${vals.length} pesos`);
+  },
+  descartarBorrador: ctx => { if (!confirm("¿Borrar lo que estabas anotando y empezar de nuevo?")) return; ls.del("huevos_borrador_" + ctx); M[ctx] = null; ctx === "venta" ? nuevaVenta(true) : nuevaCompra(true); pintar(); },
+  verCompra: id => abrirModal(() => vistaCompra(id))
+};
+function agrupar(ls_) {
+  const out = [], idx = {};
+  ls_.forEach((l, i) => { const key = l.lote || ("_" + i); if (!(key in idx)) { idx[key] = out.length; out.push({ nombre: l.lote || "", lines: [] }); } out[idx[key]].lines.push(l); });
+  return out;
+}
+function precioTexto(l0) { return l0.m === "unidad" ? `${money(l0.u)} c/u` : l0.m === "jaba" && l0.por === "pieza" ? `${money(l0.u)} por ${String(l0.p).toLowerCase()}` : `${money(l0.u)} el kilo`; }
+function textoDetalle(ls_) {
+  return agrupar(ls_).map(g => {
+    const l0 = g.lines[0], sub = r2(suma(g.lines, l => l.s));
+    const pesos = l0.m !== "unidad" && g.lines.length > 1 ? `\nPesos: ${g.lines.map(l => fnum(l.k)).join(", ")}` : "";
+    return `${resumenLineas(g.lines)} a ${precioTexto(l0)} = ${money(sub)}${pesos}`;
+  }).join("\n");
+}
+function vistaCompra(id) {
+  const x = S.compras.find(c => c.id === id);
+  if (!x) return `<div class="asa"></div><p class="vacio">Esta compra ya no existe.</p><button class="btn sec" data-a="cerrarModal">Cerrar</button>`;
+  const grupos = agrupar(lineasDe(x)), kg = kgDoc(x);
+  return `<div class="asa"></div><div class="m-cab"><h3>Compra del ${fechaCorta(x.fecha)}</h3><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
+    <p class="suave" style="margin:4px 0 0">${esc(x.proveedor || "Sin proveedor")}${x.metodo ? `. Pagaste con ${esc(x.metodo)}` : ""}</p>
+    <div class="saldo-box"><div class="suave" style="font-weight:700">Total pagado</div><div class="big num">${money(x.total)}</div><div class="f-s">${esc(x.resumen || resumenLineas(lineasDe(x)))}${kg > 0 ? `. Salió a ${money(num(x.total) / kg)} el kilo` : ""}</div></div>
+    ${grupos.map((g, gi) => { const l0 = g.lines[0]; return `<h2>${esc(grupos.length > 1 || (g.nombre && g.nombre !== "Lote 1") ? g.nombre || "Lote " + (gi + 1) : "Detalle")}</h2>
+      <div class="lote"><div class="r-l"><span>${esc(resumenLineas(g.lines))} a ${precioTexto(l0)}</span><b class="num">${money(suma(g.lines, l => l.s))}</b></div>
+      ${l0.m !== "unidad" ? `<div class="pesos" style="max-height:none;margin-top:8px">${g.lines.map((l, j) => `<span class="peso-chip"><small>${j + 1}</small>${fnum(l.k)}</span>`).join("")}</div>` : ""}</div>`; }).join("")}
+    <button class="btn peligro" data-a="borrar" data-b="Compras" data-c="${esc(x.id)}">${ico("trash")}Eliminar esta compra</button>`;
 }
 const tituloPaso = (n, t) => `<h2 class="paso-t"><span class="n">${n}</span>${t}</h2>`;
 const opcion = (accion, k, actual, tit, sub) => `<button class="opcion ${actual === k ? "on" : ""}" data-a="${accion}" data-b="${k}"><span class="radio"></span><span class="f-main"><span class="f-t">${tit}</span>${sub ? `<span class="f-s">${sub}</span>` : ""}</span></button>`;
 
 /* ---------- Vender ---------- */
-function nuevaVenta() {
-  M.venta = { clienteId: "", lineas: [], precioPor: ls.get("huevos_por_venta") || "kg", modo: "todo", aCuenta: "", metodo: "Efectivo", fecha: hoy(), notas: "", pedidoId: "" };
-  const p = cfg().productos.find(x => x.modo === "jaba") || cfg().productos[0];
-  M.venta.lineas.push(nuevaLinea("venta", p.nombre));
+function nuevaVenta(sinRecuperar) {
+  const b = sinRecuperar ? null : recuperarBorrador("venta");
+  if (b) { M.venta = b; return M.venta; }
+  M.venta = { clienteId: "", lotes: [], modo: "todo", aCuenta: "", metodo: "Efectivo", fecha: hoy(), notas: "", pedidoId: "" };
+  M.venta.lotes.push(nuevoLote("venta"));
   return M.venta;
 }
 function calcV() {
   const v = M.venta;
-  const total = r2(suma(v.lineas, l => subLinea(lineaEf("venta", l))));
+  const total = totalLotes("venta");
   const pago = v.modo === "todo" ? total : v.modo === "fiado" ? 0 : r2(num(v.aCuenta));
   const fiado = r2(Math.max(0, total - pago));
   const c = clientePorId(v.clienteId);
   const saldoAntes = c ? deudaDe(c.id).saldo : 0;
-  const kg = suma(v.lineas, kgLinea);
+  const kg = kgLotes("venta");
   const avisos = [];
   if (v.modo === "parte" && pago > total + 0.004) avisos.push(["r", "Lo que pagó es más que el total"]);
   if (!c && fiado > 0) avisos.push(["r", "Para fiar tienes que elegir a quién le vendes"]);
   if (c && num(c.limite) > 0 && fiado > 0 && saldoAntes + fiado > num(c.limite) + 0.004) avisos.push(["a", `Pasa su límite de fiado (${money(c.limite)})`]);
   if (c && fiado > 0 && saldoAntes > 0.004 && nivel(deudaDe(c.id).dias) === "r") avisos.push(["a", `Ya tiene una deuda de ${relDias(deudaDe(c.id).dias)}`]);
   if (S.compras.length && kg > 0 && kg > stockKg() + 0.01) avisos.push(["a", `Según lo que registraste solo te quedan ${fnum(stockKg())} kg`]);
-  return { total, pago, fiado, c, saldoAntes, avisos, kg };
+  const ganancia = costoKg() > 0 && total > 0 ? r2(total - kg * costoKg()) : null;
+  if (ganancia !== null && ganancia < 0) avisos.push(["r", `Estás vendiendo por debajo de lo que te costó (${money(costoKg())} el kilo)`]);
+  return { total, pago, fiado, c, saldoAntes, avisos, kg, ganancia };
 }
 function resumenVenta() {
   const r = calcV();
-  if (!r.total) return `<div class="r"><span>Cuando pongas peso y precio, aquí verás cuánto queda debiendo.</span></div>`;
+  if (!r.total) return `<div class="r"><span>Cuando anotes pesos y precio, aquí verás cuánto queda debiendo.</span></div>`;
   return `<div class="r"><span>Total de la venta</span><b class="num">${money(r.total)}</b></div>
     <div class="r"><span>Pagó ahora</span><span class="num">${money(Math.min(r.pago, r.total))}</span></div>
     <div class="r grande"><span>Queda debiendo</span><span class="num ${r.fiado > 0 ? "rojo" : ""}">${money(r.fiado)}</span></div>
     ${r.c && (r.fiado > 0 || r.saldoAntes > 0.004) ? `<div class="r"><span>Sumando lo de antes, ${esc(r.c.nombre)} debería</span><b class="num">${money(r.saldoAntes + r.fiado)}</b></div>` : ""}
+    ${r.ganancia !== null ? `<div class="r suave"><span>Ganas aprox. en esta venta</span><span class="num">${money(r.ganancia)}</span></div>` : ""}
     ${r.avisos.length ? `<div class="avisos">${r.avisos.map(([t, m]) => `<div class="aviso ${t === "r" ? "r" : ""}">${ico("alert", 20)}<span>${m}</span></div>`).join("")}</div>` : ""}`;
 }
 VISTAS.vender = () => {
   const v = M.venta;
   const pedido = v.pedidoId && S.pedidos.find(p => p.id === v.pedidoId);
   return `<h1 class="titulo-vista">Nueva venta</h1>
-  ${pedido ? `<div class="aviso info" style="margin-top:8px">${ico("truck", 20)}<span>Entrega del pedido de ${esc(pedido.cliente)}</span></div>` : ""}
+  ${pedido ? `<div class="aviso info" style="margin-top:8px">${ico("truck", 20)}<span>Entrega del pedido de ${esc(pedido.cliente)}: ${fnum(pedido.cantidad)} ${esc(plural(pedido.cantidad, pedido.producto))}</span></div>` : ""}
   <section class="paso">${tituloPaso(1, "¿A quién le vendes?")}${selectorCliente("venta", { contado: true })}</section>
-  <section class="paso">${tituloPaso(2, "¿Qué llevó?")}${editorLineas("venta")}</section>
+  <section class="paso">${tituloPaso(2, "¿Qué llevó?")}${editorLotes("venta")}</section>
   <section class="paso">${tituloPaso(3, "¿Pagó?")}
     <div class="opciones">${opcion("modoPago", "todo", v.modo, "Sí, pagó todo")}${opcion("modoPago", "parte", v.modo, "Pagó una parte")}${opcion("modoPago", "fiado", v.modo, "No pagó, se lo fié", v.clienteId ? "" : "Primero elige a quién le vendes")}</div>
     ${v.modo === "parte" ? `<div style="margin-top:10px"><label class="lbl" for="vACuenta">¿Cuánto pagó?</label>${inputSoles("vACuenta", "venta.aCuenta", v.aCuenta)}</div>` : ""}
@@ -886,7 +1044,7 @@ VISTAS.vender = () => {
   <button class="btn yema" data-a="guardarVenta">${ico("check")}Guardar venta</button>`;
 };
 function guardarVenta() {
-  const v = M.venta, err = validarLineas("venta");
+  const v = M.venta, err = validarLotes("venta");
   if (err) return toast(err, true);
   const r = calcV();
   if (v.modo === "parte" && num(v.aCuenta) <= 0) return toast("Escribe cuánto pagó", true);
@@ -895,16 +1053,17 @@ function guardarVenta() {
   if (r.c && num(r.c.limite) > 0 && r.fiado > 0 && r.saldoAntes + r.fiado > num(r.c.limite) + 0.004
       && !confirm(`${r.c.nombre} quedaría debiendo ${money(r.saldoAntes + r.fiado)} y su límite es ${money(r.c.limite)}. ¿Fiar igual?`)) return;
   if (S.compras.length && r.kg > stockKg() + 0.01 && !confirm(`Según lo registrado solo te quedan ${fnum(stockKg())} kg. ¿Guardar igual?`)) return;
-  const lineas = lineasFinales("venta");
+  const lineas = lineasDeLotes("venta");
   const item = {
     id: uid("v"), fecha: v.fecha || hoy(), clienteId: r.c ? r.c.id : "", cliente: r.c ? r.c.nombre : "",
     resumen: resumenLineas(lineas), piezas: lineas.filter(l => l.m === "jaba").length, kg: r2(r.kg), total: r.total,
     aCuenta: r2(Math.min(r.pago, r.total)), metodo: r.pago > 0 ? v.metodo : "", costo: r2(r.kg * costoKg()),
     pedidoId: v.pedidoId || "", detalle: JSON.stringify(lineas), notas: v.notas.trim(), creado: ""
   };
-  ls.set("huevos_por_venta", v.precioPor);
+  const jl = v.lotes.find(l => prodDe(l.p).modo === "jaba"); if (jl) ls.set("huevos_por_venta", jl.por);
   guardarItem("Ventas", item);
-  nuevaVenta();
+  ls.del("huevos_borrador_venta");
+  nuevaVenta(true);
   render(true);
   abrirModal(() => exito("venta", item));
 }
@@ -964,19 +1123,37 @@ function guardarCobro() {
 }
 
 /* ---------- Constancias ---------- */
+const comoPago = m => !m ? "" : m === "Efectivo" ? " en efectivo" : ` con ${m}`;
+function firma() { return `\n— *${cfg().negocio}* 🥚`; }
+function lineaPagoYape() { const y = cfg().yape.trim(); return y ? `\n📲 Yape / Plin: *${y}*` : ""; }
+function detalleBonito(ls_) {
+  return agrupar(ls_).map(g => {
+    const l0 = g.lines[0], sub = r2(suma(g.lines, l => l.s));
+    const pesos = l0.m !== "unidad" && g.lines.length > 1 && g.lines.length <= 30 ? `\n   _Pesos: ${g.lines.map(l => fnum(l.k)).join(", ")}_` : "";
+    return `• ${resumenLineas(g.lines)} a ${precioTexto(l0)} = *${money(sub)}*${pesos}`;
+  }).join("\n");
+}
 function textoVenta(v) {
-  const c = clientePorId(v.clienteId), s = c ? deudaDe(c.id).saldo : 0, ls_ = lineasDe(v), tit = titulosLineas(ls_);
-  return `*${cfg().negocio}*\nVenta del ${fechaCorta(v.fecha)}\n${ls_.map((l, i) => textoLinea(l, tit[i])).join("\n")}\n*Total: ${money(v.total)}*\n` +
-    `Pagó: ${money(v.aCuenta)}${v.metodo ? ` (${v.metodo})` : ""}\n` + (c ? `Saldo pendiente: ${money(Math.max(0, s))}\n` : "") + `Gracias por su compra.`;
+  const c = clientePorId(v.clienteId), s = c ? deudaDe(c.id).saldo : 0;
+  const t = num(v.total), a = num(v.aCuenta), esHoy = f10(v.fecha) === hoy();
+  const hola = c ? `¡Hola, ${c.nombre}! 👋` : "¡Hola! 👋";
+  const pago = a >= t - 0.004 ? `✅ Pagaste todo${comoPago(v.metodo)}. ¡Gracias!`
+    : a > 0 ? `✅ Pagaste ${money(a)}${comoPago(v.metodo)}\n🕒 Quedó pendiente de esta compra: ${money(t - a)}`
+    : `🕒 Esta compra quedó pendiente: ${money(t)}`;
+  const saldo = !c ? "" : s > 0.004 ? `\n\n📒 Tu saldo total pendiente es *${money(s)}*.${a < t - 0.004 ? " Cuando puedas, nos avisas 🙏" : ""}` : `\n\n🙌 ¡Estás al día con nosotros!`;
+  return `${hola}\nGracias por tu compra${esHoy ? " de hoy" : ` del ${fechaCorta(v.fecha)}`} 😊\n\n🧾 *Detalle*\n${detalleBonito(lineasDe(v))}\n\n💰 *Total: ${money(t)}*\n${pago}${saldo}${s > 0.004 ? lineaPagoYape() : ""}\n\n¡Que tengas un buen día!${firma()}`;
 }
 function textoPago(p) {
   const s = deudaDe(p.clienteId).saldo;
-  return `*${cfg().negocio}*\nRecibimos su pago de ${money(p.monto)} (${p.metodo}) el ${fechaCorta(p.fecha)}.\n${s > 0.004 ? `Saldo pendiente: ${money(s)}` : s < -0.004 ? `Saldo a favor: ${money(-s)}` : "Su cuenta queda al día."}\nGracias.`;
+  const estado = s > 0.004 ? `📒 Te queda un saldo de *${money(s)}*. Sin apuro, cuando puedas 😊` : s < -0.004 ? `📒 Te queda un saldo a favor de *${money(-s)}*, lo descontamos en tu próxima compra.` : "🙌 ¡Con esto quedas al día!";
+  return `¡Hola, ${p.cliente}! 👋\n\n✅ Recibimos tu pago de *${money(p.monto)}*${comoPago(p.metodo)}${f10(p.fecha) === hoy() ? "" : ` (${fechaCorta(p.fecha)})`}.\n¡Muchas gracias! 🙏\n\n${estado}${firma()}`;
 }
 function textoEstado(c) {
   const d = deudaDe(c.id), p = pendientes(c.id).lista;
-  return `Hola ${c.nombre}, te saluda ${cfg().negocio}.\nTu saldo pendiente es de *${money(d.saldo)}*.\n\nDetalle:\n${p.map(x => `- ${fechaCorta(x.v.fecha)}: ${x.v.resumen || resumenLineas(lineasDe(x.v))}, falta ${money(x.falta)}`).join("\n")}\n\nGracias.`;
+  const items = p.slice(-12).map(x => `• ${cap(fechaCorta(x.v.fecha))}: ${x.v.resumen || resumenLineas(lineasDe(x.v))} → falta ${money(x.falta)}`).join("\n");
+  return `¡Hola, ${c.nombre}! 😊 ¿Cómo estás?\nTe saludamos de ${cfg().negocio}. Te paso el detalle de tu cuenta para que lo tengas a la mano:\n\n${p.length > 12 ? `_(últimas 12 compras pendientes)_\n` : ""}${items}\n\n💰 *Saldo pendiente: ${money(d.saldo)}*\n\nCuando puedas nos avisas. Puedes pagar en efectivo, Yape o Plin.${lineaPagoYape()}\n\n¡Gracias por tu confianza! 🙏${firma()}`;
 }
+function textoSaludo(c) { return `¡Hola, ${c.nombre}! 👋 Te saludamos de ${cfg().negocio} 🥚\n`; }
 function exito(tipo, item) {
   const c = clientePorId(item.clienteId), tel = c && c.telefono;
   const s = c ? deudaDe(c.id).saldo : 0;
@@ -1020,7 +1197,7 @@ function vistaCliente(id) {
   <div class="m-cab">${avatar(c.nombre, true)}<div style="flex:1;min-width:0"><h3>${esc(c.nombre)}</h3>${c.direccion ? `<div class="suave">${esc(c.direccion)}</div>` : ""}</div>
     <button class="btn-icono" data-a="editarCliente" data-b="${esc(id)}" aria-label="Editar">${ico("edit")}</button><button class="btn-icono" data-a="cerrarModal" aria-label="Cerrar">${ico("x")}</button></div>
   ${c.telefono || c.direccion ? `<div class="contacto">
-    ${c.telefono ? `<a href="tel:${esc(String(c.telefono).replace(/[^\d+]/g, ""))}">${ico("phone")}Llamar</a><a href="${waLink(c.telefono, `Hola ${c.nombre}`)}" target="_blank" rel="noopener">${ico("wa")}WhatsApp</a>` : ""}
+    ${c.telefono ? `<a href="tel:${esc(String(c.telefono).replace(/[^\d+]/g, ""))}">${ico("phone")}Llamar</a><a href="${waLink(c.telefono, textoSaludo(c))}" target="_blank" rel="noopener">${ico("wa")}WhatsApp</a>` : ""}
     ${c.direccion ? `<a href="${mapaLink(c.direccion)}" target="_blank" rel="noopener">${ico("pin")}Cómo llegar</a>` : ""}</div>` : ""}
   <div class="saldo-box">
     <div class="suave" style="font-weight:700">${d.saldo > 0.004 ? "Debe" : d.saldo < -0.004 ? "Tiene a favor" : "Cuenta"}</div>
@@ -1192,35 +1369,38 @@ VISTAS.stock = () => {
   <div class="btns" style="margin-top:14px"><button class="btn tinta" data-a="nuevaCompra">${ico("plus")}Compra</button><button class="btn sec" data-a="nuevaMerma">${ico("minus")}Merma</button></div>
   <p class="hint">Si ya tenías huevos guardados, regístralos como una compra con el proveedor "Stock inicial".</p>
   <h2>Compras</h2>
-  <div class="lista">${compras.length ? compras.map(x => { const kg = kgDoc(x); return `<div class="fila"><span class="ic-circ">${ico("box", 20)}</span><span class="f-main"><span class="f-t w">${esc(x.resumen || resumenLineas(lineasDe(x)))}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.proveedor || "Sin proveedor")}${kg > 0 ? `. ${money(num(x.total) / kg)} el kilo` : ""}</span></span><span class="monto">${money(x.total)}</span><button class="borrar" data-a="borrar" data-b="Compras" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`; }).join("") : `<div class="vacio">Sin compras registradas</div>`}</div>
+  <div class="lista">${compras.length ? compras.map(x => { const kg = kgDoc(x); return `<button class="fila" data-a="verCompra" data-b="${esc(x.id)}"><span class="ic-circ">${ico("box", 20)}</span><span class="f-main"><span class="f-t w">${esc(x.resumen || resumenLineas(lineasDe(x)))}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.proveedor || "Sin proveedor")}${kg > 0 ? `. ${money(num(x.total) / kg)} el kilo` : ""}</span></span><span class="monto">${money(x.total)}</span>${ico("chevR", 20)}</button>`; }).join("") : `<div class="vacio">Sin compras registradas</div>`}</div>
   <h2>Mermas</h2>
   <div class="lista">${mermas.length ? mermas.map(x => `<div class="fila"><span class="ic-circ" style="background:var(--rojo-claro);color:var(--rojo)">${ico("minus", 20)}</span><span class="f-main"><span class="f-t">${fnum(x.cantidad)} ${esc(plural(x.cantidad, x.producto))}</span><span class="f-s">${cap(fechaCorta(x.fecha))}. ${esc(x.motivo)}${x.notas ? `. ${esc(x.notas)}` : ""}</span></span><span class="monto rojo">${money(num(x.cantidad) * kgDe(x.producto) * ck)}</span><button class="borrar" data-a="borrar" data-b="Mermas" data-c="${esc(x.id)}" aria-label="Eliminar">${ico("trash", 20)}</button></div>`).join("") : `<div class="vacio">Anota aquí los huevos rotos o que no se vendieron</div>`}</div>`;
 };
-function nuevaCompra() {
+function nuevaCompra(sinRecuperar) {
+  const b = sinRecuperar ? null : recuperarBorrador("compra");
+  if (b) { M.compra = b; return M.compra; }
   const ult = [...S.compras].sort(porFecha).pop();
-  M.compra = { proveedor: ult ? ult.proveedor || "" : "", lineas: [], precioPor: ls.get("huevos_por_compra") || "kg", metodo: "Efectivo", fecha: hoy(), notas: "" };
-  const p = cfg().productos.find(x => x.modo === "jaba") || cfg().productos[0];
-  M.compra.lineas.push(nuevaLinea("compra", p.nombre));
+  M.compra = { proveedor: ult ? ult.proveedor || "" : "", lotes: [], metodo: "Efectivo", fecha: hoy(), notas: "" };
+  M.compra.lotes.push(nuevoLote("compra"));
   return M.compra;
 }
 VISTAS.comprar = () => {
   const k = M.compra, provs = [...new Set([...S.compras].sort(porFecha).reverse().map(c => c.proveedor).filter(Boolean))].slice(0, 4);
-  return `<p class="bajada" style="margin-top:12px">Anota lo que compraste cuando llegues a casa.</p>
+  return `<p class="bajada" style="margin-top:12px">Anota los pesos uno tras otro. Si te cobraron dos precios distintos, separa la compra en dos lotes.</p>
   <section class="paso">${tituloPaso(1, "¿A quién le compraste?")}
     ${provs.length ? `<div class="chips" style="margin-bottom:10px">${provs.map(p => `<button class="chip ${k.proveedor === p ? "on" : ""}" data-a="proveedor" data-b="${esc(p)}">${esc(p)}</button>`).join("")}</div>` : ""}
     <input data-m="compra.proveedor" value="${esc(k.proveedor)}" placeholder="Nombre del proveedor o granja" aria-label="Proveedor" autocomplete="off"></section>
-  <section class="paso">${tituloPaso(2, "Anota peso por peso")}${editorLineas("compra")}</section>
+  <section class="paso">${tituloPaso(2, "Anota los pesos y el precio")}${editorLotes("compra")}</section>
   <section class="paso">${tituloPaso(3, "¿Con qué pagaste?")}${chipsMetodo("compra")}
     <div class="campo"><label class="lbl" for="kFecha">¿Qué día compraste?</label><input id="kFecha" type="date" data-m="compra.fecha" value="${esc(k.fecha)}"></div></section>
   <button class="btn tinta" data-a="guardarCompra">${ico("check")}Guardar compra</button>`;
 };
 function guardarCompra() {
-  const k = M.compra, err = validarLineas("compra");
+  const k = M.compra, err = validarLotes("compra");
   if (err) return toast(err, true);
-  const lineas = lineasFinales("compra"), kg = r2(suma(lineas, kgLinea));
+  const lineas = lineasDeLotes("compra"), kg = r2(suma(lineas, kgLinea)), total = r2(suma(lineas, l => l.s));
+  if (!confirm(`Vas a guardar ${resumenLineas(lineas)} por ${money(total)}. ¿Está bien?`)) return;
   guardarItem("Compras", { id: uid("k"), fecha: k.fecha || hoy(), proveedor: k.proveedor.trim(), resumen: resumenLineas(lineas), piezas: lineas.filter(l => l.m === "jaba").length,
-    kg, total: r2(suma(lineas, l => l.s)), metodo: k.metodo, detalle: JSON.stringify(lineas), notas: k.notas.trim(), creado: "" });
-  ls.set("huevos_por_compra", k.precioPor);
+    kg, total, metodo: k.metodo, detalle: JSON.stringify(lineas), notas: k.notas.trim(), creado: "" });
+  const jl = k.lotes.find(l => prodDe(l.p).modo === "jaba"); if (jl) ls.set("huevos_por_compra", jl.por);
+  ls.del("huevos_borrador_compra");
   M.compra = null; toast("Compra guardada"); ir("stock");
 }
 function formMerma() {
@@ -1297,8 +1477,8 @@ function difCaja() {
 }
 function textoCaja(f) {
   const k = datosCaja(f);
-  return `*${cfg().negocio}*\nCaja del ${fechaCorta(f)}\n` + k.filas.filter(x => x.ent || x.sal).map(x => `${x.m}: entró ${money(x.ent)}, salió ${money(x.sal)}`).join("\n") +
-    `\nEfectivo que debe haber: ${money(k.efectivo)}`;
+  const filas = k.filas.filter(x => x.ent || x.sal).map(x => `• ${x.m}: entró ${money(x.ent)}${x.sal ? `, salió ${money(x.sal)}` : ""}`).join("\n");
+  return `🥚 *${cfg().negocio}*\n📅 Caja del ${fechaCorta(f)}\n\n${filas || "Sin movimientos de dinero"}\n\n💵 *Efectivo que debe haber: ${money(k.efectivo)}*`;
 }
 VISTAS.caja = () => {
   const f = M.cajaFecha, k = datosCaja(f);
@@ -1344,7 +1524,7 @@ function grafico(datos, etiqueta) {
     <details class="mas-op" style="margin-top:6px"><summary>Ver como tabla</summary><div class="lista"><table class="tabla num"><tbody>${datos.map(d => `<tr><td>${esc(d.t)}</td><td>${money(d.v)}</td></tr>`).join("")}</tbody></table></div></details>`;
 }
 function textoReporte(R) {
-  return `*${cfg().negocio}*\nReporte del ${fechaCorta(R.d)} al ${fechaCorta(R.h)}\nVendido: ${money(R.vendido)}\nCobrado: ${money(R.cobrado)}\nFiado nuevo: ${money(R.fiado)}\nGastos: ${money(R.gastos)}\nGanancia neta: ${money(R.neta)}\nTe deben en total: ${money(R.deuda)}`;
+  return `🥚 *${cfg().negocio}*\n📊 Resumen del ${fechaCorta(R.d)} al ${fechaCorta(R.h)}\n\n🛒 Vendido: ${money(R.vendido)}\n💵 Cobrado: ${money(R.cobrado)}\n📒 Fiado nuevo: ${money(R.fiado)}\n🧾 Gastos: ${money(R.gastos)}\n✨ *Ganancia neta: ${money(R.neta)}*\n\n📌 En total te deben: ${money(R.deuda)}`;
 }
 VISTAS.reportes = () => {
   const [d, h] = rango(), dentro = x => f10(x.fecha) >= d && f10(x.fecha) <= h;
@@ -1394,7 +1574,7 @@ VISTAS.reportes = () => {
 function prepararAjustes() {
   const c = cfg();
   M.F = { _tipo: "ajustes", negocio: c.negocio, productos: c.productos.map(p => ({ nombre: p.nombre, modo: p.modo, kg: String(p.kg), precio: p.precio === "" ? "" : String(p.precio) })),
-    diasAviso: String(c.diasAviso), diasAlerta: String(c.diasAlerta), stockMinKg: String(c.stockMinKg) };
+    diasAviso: String(c.diasAviso), diasAlerta: String(c.diasAlerta), stockMinKg: String(c.stockMinKg), yape: c.yape };
 }
 VISTAS.ajustes = () => {
   if (M.F._tipo !== "ajustes") prepararAjustes();
@@ -1410,6 +1590,7 @@ VISTAS.ajustes = () => {
     <div style="flex:1;min-width:100px"><label class="f-s" for="pp${i}">${p.modo === "unidad" ? "Precio c/u" : "Precio por kilo"}</label><input id="pp${i}" data-m="F.productos.${i}.precio" inputmode="decimal" value="${esc(p.precio)}" placeholder="—"></div>
     ${F.productos.length > 1 ? `<button class="borrar" style="margin-bottom:6px" data-a="quitarProducto" data-b="${i}" aria-label="Quitar">${ico("trash", 20)}</button>` : ""}</div>`).join("")}</div>
   <button class="btn sec" data-a="agregarProducto">${ico("plus")}Agregar producto</button>
+  <div class="campo"><label class="lbl" for="aYape">Yape o Plin para cobrar</label><input id="aYape" data-m="F.yape" value="${esc(F.yape)}" placeholder="Ej: 987 654 321 (Juan Pérez)"><small class="hint">Sale en los mensajes de WhatsApp cuando alguien tiene saldo pendiente</small></div>
   <h2>Avisos</h2>
   <div class="dos"><div class="campo" style="margin-top:0"><label class="lbl" for="aAv">Aviso amarillo a los</label><input id="aAv" data-m="F.diasAviso" inputmode="numeric" value="${esc(F.diasAviso)}"><small class="hint">días de deuda</small></div>
     <div class="campo" style="margin-top:0"><label class="lbl" for="aAl">Alerta roja a los</label><input id="aAl" data-m="F.diasAlerta" inputmode="numeric" value="${esc(F.diasAlerta)}"><small class="hint">días de deuda</small></div></div>
@@ -1435,6 +1616,7 @@ function guardarAjustes() {
   guardarConfig("productos", JSON.stringify(productos));
   guardarConfig("diasAviso", av); guardarConfig("diasAlerta", al);
   guardarConfig("stockMinKg", Math.max(0, num(F.stockMinKg)));
+  guardarConfig("yape", (F.yape || "").trim());
   prepararAjustes(); M.venta = null; M.compra = null; toast("Ajustes guardados"); render(true);
 }
 
@@ -1473,7 +1655,7 @@ const A = {
   montoRapido: v => { M.cobro.monto = String(r2(num(v))); const i = $("#cMonto"); if (i) i.value = M.cobro.monto; alEscribir("cobro.monto"); },
   guardarVenta, guardarCobro,
   verCliente: id => abrirModal(() => vistaCliente(id)),
-  venderA: id => { cerrarModal(); nuevaVenta(); M.venta.clienteId = id; repreciar("venta"); ir("vender"); },
+  venderA: id => { cerrarModal(); ls.del("huevos_borrador_venta"); nuevaVenta(true); M.venta.clienteId = id; repreciar("venta"); ir("vender"); },
   cobrarA: id => { cerrarModal(); M.cobro = nuevoCobro(); M.cobro.clienteId = id; ir("cobrar"); },
   nuevoCliente: () => formCliente(null),
   editarCliente: id => formCliente(id),
@@ -1483,7 +1665,7 @@ const A = {
   borrar: (hoja, id) => {
     const nombres = { Ventas: "esta venta", Pagos: "este pago", Compras: "esta compra", Mermas: "esta merma", Gastos: "este gasto" };
     if (!confirm(`¿Eliminar ${nombres[hoja]}? No se puede deshacer.`)) return;
-    borrarItem(hoja, id); toast("Eliminado"); render(true);
+    borrarItem(hoja, id); if (hoja === "Compras" && !$("#modal").hidden) cerrarModal(); toast("Eliminado"); render(true);
   },
   nuevoPedido: cid => formPedido(null, cid || ""),
   editarPedido: id => formPedido(id),
@@ -1494,11 +1676,11 @@ const A = {
   borrarPedido: () => { if (confirm("¿Eliminar este pedido?")) { borrarItem("Pedidos", M.F.id); cerrarModal(); toast("Pedido eliminado"); render(true); } },
   entregar: (id, fecha) => {
     const p = S.pedidos.find(x => x.id === id); if (!p) return;
-    nuevaVenta(); Object.assign(M.venta, { clienteId: p.clienteId, pedidoId: p.id, fecha: fecha || hoy(), lineas: [] });
-    const pr = prodDe(p.producto), n = Math.max(1, Math.round(num(p.cantidad)));
-    if (pr.modo === "jaba") for (let i = 0; i < n; i++) M.venta.lineas.push(nuevaLinea("venta", pr.nombre));
-    else { const l = nuevaLinea("venta", pr.nombre); if (pr.modo === "kilo") l.k = String(p.cantidad); else l.c = String(p.cantidad); M.venta.lineas.push(l); }
-    repreciar("venta"); cerrarModal(); ir("vender");
+    ls.del("huevos_borrador_venta"); nuevaVenta(true);
+    Object.assign(M.venta, { clienteId: p.clienteId, pedidoId: p.id, fecha: fecha || hoy(), lotes: [] });
+    const l = nuevoLote("venta", p.producto), pr = prodDe(p.producto);
+    if (pr.modo === "unidad") l.c = String(p.cantidad); else if (pr.modo === "jaba") l.meta = Math.round(num(p.cantidad));
+    M.venta.lotes.push(l); repreciar("venta"); cerrarModal(); ir("vender");
   },
   volverReparto: () => { cerrarModal(); ir("reparto"); },
   repartoDia: d => { M.repartoFecha = sumarDias(M.repartoFecha, Number(d)); pintar(); },
@@ -1519,7 +1701,12 @@ const A = {
   vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; M.compra = null; ir("inicio"); } }
 };
 
+Object.assign(A, ACC_LOTES);
+
 function alEscribir(path) {
+  const mT = path.match(/^(venta|compra)\.lotes\.(\d+)\.(\w+)$/);
+  if (mT) { if (mT[3] === "nombre") guardarBorrador(mT[1]); else refrescarLote(mT[1], Number(mT[2])); return; }
+  if (/^(venta|compra)\./.test(path)) guardarBorrador(path.split(".")[0]);
   const mL = path.match(/^(venta|compra)\.lineas\.(\d+)\./);
   if (mL) { const ctx = mL[1], i = Number(mL[2]), l = M[ctx].lineas[i], s = $("#" + ctx + "s" + i); if (s && l) s.textContent = money(subLinea(lineaEf(ctx, l))); actualizarTotales(ctx); return; }
   if (path.startsWith("venta.")) { const r = $("#vResumen"); if (r) r.innerHTML = resumenVenta(); }
@@ -1545,6 +1732,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { if (!$("#picker").hidden) cerrarPicker(); else if (!$("#modal").hidden) cerrarModal(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches("[role=button][data-a]")) { e.preventDefault(); e.target.click(); }
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.peso) { e.preventDefault(); const [ctx, i] = e.target.dataset.peso.split("|"); addPeso(ctx, i); return; }
   if (e.key === "Enter" && e.target.dataset && e.target.dataset.enter) {
     e.preventDefault();
     const [ctx, p] = e.target.dataset.enter.split("|"), i = Number(e.target.dataset.m.split(".")[2]);
@@ -1567,6 +1755,7 @@ function mostrarTip(e) {
   tip.style.top = Math.max(40, e.clientY - gb.top) + "px";
 }
 document.addEventListener("pointermove", mostrarTip);
+document.addEventListener("pointerdown", e => { if (e.target.closest && e.target.closest("[data-keep]")) e.preventDefault(); });
 document.addEventListener("pointerdown", mostrarTip);
 
 function toast(t, err) {
@@ -1605,14 +1794,14 @@ function semilla() {
   const kgL = l => l.m === "unidad" ? l.c * kgU(l.p) : l.k;
   const J = (n, u) => Array.from({ length: n }, () => ["Jaba", 0, u]);
   const V = (n, ci, spec, a, met, pid) => {
-    const c = ci === null ? null : cl[ci], ls_ = lin(spec), total = r2(ls_.reduce((s, l) => s + l.s, 0)), kg = r2(ls_.reduce((s, l) => s + kgL(l), 0));
+    const c = ci === null ? null : cl[ci], ls_ = lin(spec).map(l => ({ ...l, lote: "Lote 1" })), total = r2(ls_.reduce((s, l) => s + l.s, 0)), kg = r2(ls_.reduce((s, l) => s + kgL(l), 0));
     ventas.push({ id: "v_demo" + (k++), fecha: d(n), clienteId: c ? c.id : "", cliente: c ? c.nombre : "", resumen: resumenLineas(ls_), piezas: ls_.filter(l => l.m === "jaba").length, kg, total,
       aCuenta: a === "t" ? total : a, metodo: a === 0 ? "" : met, costo: r2(kg * 5.58), pedidoId: pid || "", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T" + String(8 + k % 10).padStart(2, "0") + ":00:00" });
   };
   const P = (n, ci, m, met) => pagos.push({ id: "p_demo" + (k++), fecha: d(n), clienteId: cl[ci].id, cliente: cl[ci].nombre, monto: m, metodo: met, notas: "", creado: d(n) + "T17:00:00" });
   [[22, 30, 5.4], [17, 25, 5.5], [12, 25, 5.55], [7, 25, 5.7], [3, 25, 5.7]].forEach(([n, c, cu]) => {
-    const ls_ = lin(J(c, cu)), kg = r2(ls_.reduce((s, l) => s + l.k, 0));
-    compras.push({ id: "k_demo" + (k++), fecha: d(n), proveedor: "Granja San Pedro", resumen: resumenLineas(ls_), piezas: c, kg, total: r2(ls_.reduce((s, l) => s + l.s, 0)), metodo: n % 2 ? "Transferencia" : "Efectivo", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T06:00:00" });
+    const ls_ = n === 7 ? [...lin(J(20, cu)).map(l => ({ ...l, lote: "Primera" })), ...lin(J(5, r2(cu - 0.4))).map(l => ({ ...l, lote: "Segunda" }))] : lin(J(c, cu)).map(l => ({ ...l, lote: "Lote 1" })), kg = r2(ls_.reduce((s, l) => s + l.k, 0));
+    compras.push({ id: "k_demo" + (k++), fecha: d(n), proveedor: "Granja San Pedro", resumen: resumenLineas(ls_), piezas: ls_.length, kg, total: r2(ls_.reduce((s, l) => s + l.s, 0)), metodo: n % 2 ? "Transferencia" : "Efectivo", detalle: JSON.stringify(ls_), notas: "", creado: d(n) + "T06:00:00" });
   });
   for (let n = 20; n >= 0; n--) {
     const wd = aFecha(d(n)).getDay();
@@ -1638,7 +1827,7 @@ function semilla() {
   ];
   const hoyV = ventas.filter(v => v.fecha === hoy() && v.pedidoId && v.pedidoId !== "pe_demo2");
   return { clientes: cl, ventas: ventas.filter(v => !hoyV.includes(v)), pagos, compras, mermas, gastos, pedidos,
-    config: { negocio: "Venta de Huevos", productos: JSON.stringify(prods), diasAviso: 7, diasAlerta: 15, stockMinKg: 30 } };
+    config: { negocio: "Huevos Ponguito", productos: JSON.stringify(prods), diasAviso: 7, diasAlerta: 15, stockMinKg: 30 } };
 }
 
 /* =================== Inicio =================== */
