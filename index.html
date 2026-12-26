@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F5F7FB">
+<meta name="theme-color" content="#FFFAF5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Huevos Ponguito</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --papel:#F5F7FB; --hoja:#FFFFFF; --cuadricula:#E3E9F4; --margen:#EBA9A4;
-  --tinta:#1D3A8A; --tinta-2:#3456B8; --tinta-clara:#E4EAF8;
-  --texto:#17203A; --suave:#5A6580; --linea:#E2E7F0; --borde:#C9D2E3;
-  --yema:#FFB81C; --yema-osc:#2B1D00; --yema-clara:#FFF2D1;
+  --papel:#FFFAF5; --hoja:#FFFFFF; --cuadricula:#F6E6D8; --margen:#F4A58A;
+  --tinta:#C4470B; --tinta-2:#F06A17; --tinta-clara:#FFEBDD;
+  --texto:#2A1B12; --suave:#7B6556; --linea:#F0E3D8; --borde:#E3CDBD;
+  --yema:#E8600F; --yema-osc:#FFFFFF; --yema-clara:#FFF1E6;
   --rojo:#C2312A; --rojo-claro:#FCEAE8;
   --ambar:#9A5B00; --ambar-claro:#FFF0D6;
   --verde:#1B7A46; --verde-claro:#E2F3E9;
@@ -37,7 +37,7 @@ a{color:inherit}
 .i{flex:none;display:block}
 
 /* ---------- Encabezado ---------- */
-.top{position:sticky;top:0;z-index:10;background:rgba(245,247,251,.94);backdrop-filter:blur(8px);
+.top{position:sticky;top:0;z-index:10;background:rgba(255,250,245,.94);backdrop-filter:blur(8px);
   display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid transparent}
 .top.borde{border-bottom-color:var(--linea)}
 .top h1{flex:1;margin:0;font:700 20px/1.2 var(--disp);color:var(--tinta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,7 +56,8 @@ h2{font:700 19px/1.25 var(--disp);margin:28px 0 10px}
 .bajada{color:var(--suave);margin:0 0 8px}
 
 /* ---------- Saludo y cuaderno ---------- */
-.saludo{margin:8px 0 14px}
+.saludo{margin:8px 0 14px;display:flex;align-items:center;gap:14px}
+.logo-ini{height:92px;width:auto;flex:none}
 .saludo .fecha{margin:0;color:var(--suave);font-size:15px}
 .saludo h2{margin:2px 0 0;font:800 30px/1.1 var(--disp);letter-spacing:-.01em}
 .cuaderno{position:relative;border-radius:22px;border:1px solid var(--linea);padding:18px 18px 16px 46px;overflow:hidden;
@@ -69,7 +70,7 @@ h2{font:700 19px/1.25 var(--disp);margin:28px 0 10px}
 .c-sub{margin:4px 0 14px;color:var(--suave);font-size:15px}
 .edades{display:flex;gap:2px;height:12px;border-radius:4px;overflow:hidden;background:var(--linea)}
 .edades span{display:block;height:100%}
-.e0{background:#8EA4DE}.e1{background:var(--yema)}.e2{background:var(--rojo)}
+.e0{background:#F9C9A3}.e1{background:#F0841F}.e2{background:var(--rojo)}
 .leyenda{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
 .leyenda li{display:flex;align-items:center;gap:8px}
 .leyenda .sw{width:12px;height:12px;border-radius:3px;flex:none}
@@ -93,7 +94,7 @@ h2{font:700 19px/1.25 var(--disp);margin:28px 0 10px}
 .lista{background:var(--hoja);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
 .fila{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--linea);background:none;text-align:left;min-height:64px}
 .fila:last-child{border-bottom:0}
-button.fila:active,.fila.tocable:active{background:#F2F5FB}
+button.fila:active,.fila.tocable:active{background:#FFF4EC}
 .f-main{flex:1;min-width:0;display:flex;flex-direction:column}
 .f-t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .f-t.w{white-space:normal}
@@ -129,7 +130,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--tinta-2)
 .chip{border:1.5px solid var(--borde);background:var(--hoja);border-radius:999px;min-height:46px;padding:0 18px;font-weight:600;font-size:16px}
 .chip.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .chip small{font-weight:400;opacity:.75;margin-left:4px}
-.segm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#E7ECF6;border-radius:14px;padding:4px;gap:4px}
+.segm{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#F5E7DB;border-radius:14px;padding:4px;gap:4px}
 .segm button{border:0;background:none;border-radius:10px;min-height:46px;font-weight:600;font-size:15px;color:var(--suave);padding:0 4px;white-space:nowrap}
 .segm button.on{background:var(--hoja);color:var(--tinta);font-weight:700;box-shadow:0 1px 3px rgba(23,32,58,.12)}
 .stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:6px}
@@ -149,14 +150,14 @@ details.mas-op summary::before{content:"+ "}
 details.mas-op[open] summary::before{content:"− "}
 .resumen{margin-top:20px;background:var(--yema-clara);border-radius:18px;padding:14px 16px}
 .resumen .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.resumen .r.grande{font:800 22px/1.3 var(--disp);border-top:1.5px dashed #E8C57A;margin-top:6px;padding-top:10px}
+.resumen .r.grande{font:800 22px/1.3 var(--disp);border-top:1.5px dashed #F2C3A0;margin-top:6px;padding-top:10px}
 .resumen.verde-bg{background:var(--verde-claro)}
 .resumen.verde-bg .r.grande{border-top-color:#A8D7BB}
 .avisos{margin-top:10px;display:grid;gap:8px}
 .aviso{display:flex;gap:10px;align-items:flex-start;background:var(--ambar-claro);color:#5B3700;border-radius:12px;padding:10px 12px;font-size:15px}
 .aviso.r{background:var(--rojo-claro);color:#7A1B16}
 .aviso.info{background:var(--tinta-clara);color:var(--tinta)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;font-weight:700;font-size:18px;margin-top:20px;text-decoration:none;text-align:center;padding:0 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;font-weight:700;font-size:19px;margin-top:20px;text-decoration:none;text-align:center;padding:0 14px}
 .btn.yema{background:var(--yema);color:var(--yema-osc)}
 .btn.tinta{background:var(--tinta);color:#fff}
 .btn.verde{background:var(--verde);color:#fff}
@@ -205,7 +206,7 @@ input.peso{font-size:22px;font-weight:700}
 .pesos-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;font-weight:700}
 .pesos-cab b{color:var(--tinta);font-variant-numeric:tabular-nums}
 .pesos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:232px;overflow:auto;padding:2px}
-.peso-chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--linea);background:#F2F5FB;border-radius:8px;padding:6px 9px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;color:var(--texto)}
+.peso-chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--linea);background:#FFF4EC;border-radius:8px;padding:6px 9px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;color:var(--texto)}
 .peso-chip small{font-weight:600;font-size:11px;color:var(--suave)}
 .peso-in{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
 .btn-add{display:flex;align-items:center;gap:6px;border:0;border-radius:12px;background:var(--tinta);color:#fff;font-weight:700;padding:0 16px;min-height:52px;font-size:17px}
@@ -250,7 +251,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 .tabla th:first-child,.tabla td:first-child{text-align:left}
 .tabla th{font-weight:700;color:var(--suave);font-size:14px}
 .kpi-neta{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-.kpi-neta .lbl,.kpi-neta .det{color:#C9D5F5}
+.kpi-neta .lbl,.kpi-neta .det{color:#FFDCC6}
 
 /* ---------- Barra inferior ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--hoja);border-top:1px solid var(--linea);
@@ -259,7 +260,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 .tab.on{color:var(--tinta)}
 .tab.on .i{stroke-width:2.4}
 .huevo{width:58px;height:70px;margin-top:-30px;background:var(--yema);color:var(--yema-osc);display:grid;place-items:center;
-  border-radius:50% 50% 50% 50%/58% 58% 42% 42%;border:4px solid var(--papel);box-shadow:0 6px 14px rgba(160,100,0,.28)}
+  border-radius:50% 50% 50% 50%/58% 58% 42% 42%;border:4px solid var(--papel);box-shadow:0 6px 14px rgba(200,80,10,.32)}
 .tab-vender.on{color:var(--texto)}
 
 /* ---------- Hojas modales ---------- */
@@ -324,7 +325,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 
 <div class="login" id="login" hidden>
   <div class="caja">
-    <div id="loginIco" style="color:var(--yema);display:grid;place-items:center"></div>
+    <img src="logo.png" alt="Logo" style="height:150px;width:auto;display:block;margin:0 auto" onerror="this.remove()">
     <h2 style="margin:8px 0 4px">Ingresar</h2>
     <p class="suave" id="loginMsg" style="margin:0 0 14px">Escribe el PIN</p>
     <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN">
@@ -412,7 +413,7 @@ const ICONOS = {
 };
 const ico = (n, s = 22) => `<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONOS[n]}"/></svg>`;
 
-const TINTES = [["#E2E9FA", "#1D3A8A"], ["#FFEFC7", "#6B4700"], ["#DDF1E5", "#165E37"], ["#F9E0DE", "#8C2621"], ["#ECE5F7", "#4A3380"]];
+const TINTES = [["#FFE4D1", "#9A3A06"], ["#FFF1C7", "#6B4700"], ["#DDF1E5", "#165E37"], ["#F9E0DE", "#8C2621"], ["#EFE7E0", "#5A4636"]];
 function avatar(nombre, grande) {
   const n = String(nombre || "?").trim();
   const ini = n.split(/\s+/).filter(w => w.length > 1 || /\w/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
@@ -771,7 +772,7 @@ VISTAS.inicio = () => {
   const saludo = hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
   const seg = (v, cls) => total > 0 && v > 0 ? `<span class="${cls}" style="width:${(v / total * 100).toFixed(2)}%"></span>` : "";
   return `
-  <section class="saludo"><p class="fecha">${cap(fechaLarga(h))}</p><h2>${saludo}</h2></section>
+  <section class="saludo"><img class="logo-ini" src="logo.png" alt="${esc(c.negocio)}" onerror="this.remove()"><div><p class="fecha">${cap(fechaLarga(h))}</p><h2>${saludo}</h2></div></section>
   <section class="cuaderno" aria-label="Cuaderno de fiados">
     <p class="c-tit">Te deben</p>
     <p class="c-monto num">${money(total)}</p>
@@ -1765,7 +1766,6 @@ function toast(t, err) {
 }
 function mostrarLogin(msg) {
   $("#loginMsg").textContent = msg || "Escribe el PIN";
-  $("#loginIco").innerHTML = ico("egg", 48);
   $("#login").hidden = false;
   setTimeout(() => $("#pinInput").focus(), 50);
 }
