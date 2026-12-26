@@ -195,6 +195,18 @@ input.peso{font-size:22px;font-weight:700}
 .opcion.on .radio{border-color:var(--tinta)}
 .opcion.on .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--tinta)}
 
+/* ---------- Barra fija y WhatsApp ---------- */
+.barra-accion{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:12px;align-items:center;background:var(--hoja);border:1px solid var(--linea);border-radius:18px;padding:10px 10px 10px 16px;margin-top:20px;box-shadow:0 8px 24px rgba(120,60,20,.14)}
+.barra-accion .btn{margin:0;flex:1;min-height:52px}
+.ba-txt{display:flex;flex-direction:column;min-width:0}
+.ba-txt small{color:var(--suave);font-size:13px}
+.ba-txt b{font:800 21px/1.15 var(--disp);white-space:nowrap}
+.wa-caja{margin-top:20px;background:#F0FBF4;border:1px solid #BFE8CF;border-radius:16px;padding:12px 14px}
+.wa-caja .lbl{display:flex;gap:8px;align-items:center;color:#0E6B3A}
+.btn-add.btn-wa{background:#25D366;color:#06341B}
+.mas-acc{color:var(--suave);flex:none}
+.sub-lista{padding:8px 14px;font-size:13px;font-weight:700;color:var(--suave);background:#FFF7F0;border-bottom:1px solid var(--linea)}
+
 /* ---------- Lotes ---------- */
 .lotes{display:grid;gap:12px}
 .lote{background:var(--hoja);border:1.5px solid var(--borde);border-radius:18px;padding:12px 14px 14px}
@@ -282,7 +294,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 .exito{text-align:center;padding:10px 0 4px}
 .exito .check{width:68px;height:68px;border-radius:50%;background:var(--verde-claro);color:var(--verde);display:grid;place-items:center;margin:6px auto 10px}
 
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;
+#toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;
   background:var(--texto);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;transition:.2s;pointer-events:none;max-width:90vw;text-align:center;font-weight:600}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.err{background:var(--rojo)}
@@ -292,6 +304,11 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
 .login .caja{width:100%;max-width:340px;text-align:center;background:var(--hoja);border:1px solid var(--linea);border-radius:22px;padding:26px 22px}
 .login input{text-align:center;font-size:30px;letter-spacing:10px}
 
+@media (max-width:899px){
+  body.teclado .tabbar{display:none}
+  body.teclado .barra-accion{position:static;box-shadow:none}
+  body.teclado #toast{bottom:16px}
+}
 @media (min-width:900px){
   .tabbar{top:0;right:auto;width:220px;grid-template-columns:1fr;grid-auto-rows:min-content;align-content:start;gap:4px;padding:84px 12px 12px;border-top:0;border-right:1px solid var(--linea)}
   .tab{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;border-radius:12px;font-size:16px}
@@ -303,6 +320,7 @@ table.tabla{width:100%;border-collapse:collapse;font-size:15px}
   .capa{align-items:center}
   .hoja-m{border-radius:24px;max-height:88vh}
   #toast{bottom:32px}
+  .barra-accion{bottom:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -714,10 +732,11 @@ function filaMov(m, opc = {}) {
   }
   const izq = opc.enCliente ? `<span class="ic-circ" style="${esVenta ? "" : "background:var(--verde-claro);color:var(--verde)"}">${ico(esVenta ? "egg" : "cash", 20)}</span>` : avatar(m.cliente || "Contado");
   const fechaTxt = cap(fechaCorta(m.fecha));
-  return `<div class="fila ${opc.enCliente ? "" : "tocable"}" ${!opc.enCliente && m.clienteId ? `data-a="verCliente" data-b="${esc(m.clienteId)}" role="button" tabindex="0"` : ""}>${izq}
+  const abre = opc.enCliente ? `<button class="fila" data-a="accionesMov" data-b="${esVenta ? "v" : "p"}" data-c="${esc(m.id)}">` : `<div class="fila tocable" ${m.clienteId ? `data-a="verCliente" data-b="${esc(m.clienteId)}" role="button" tabindex="0"` : ""}>`;
+  return `${abre}${izq}
     <span class="f-main"><span class="f-t">${tit}</span><span class="f-s">${fechaTxt}. ${sub}${m.notas ? `. ${esc(m.notas)}` : ""}</span>${opc.saldo !== undefined ? `<span class="f-s">Saldo después: <b class="${opc.saldo > 0.004 ? "rojo" : ""}">${money(opc.saldo)}</b></span>` : ""}</span>
     <span class="f-der"><span class="monto ${cls}">${monto}</span></span>
-    ${opc.borrar ? `<button class="borrar" data-a="borrar" data-b="${esVenta ? "Ventas" : "Pagos"}" data-c="${esc(m.id)}" aria-label="Eliminar">${ico("trash", 20)}</button>` : ""}</div>`;
+    ${opc.enCliente ? `<span class="mas-acc" aria-hidden="true">${ico("chevR", 18)}</span></button>` : "</div>"}`;
 }
 function movimientos(cid) {
   return [...S.ventas.filter(v => cid === undefined || same(v.clienteId, cid)).map(v => ({ ...v, _t: "v" })),
@@ -897,6 +916,7 @@ function refrescarLote(ctx, i, conPesos) {
   if (conPesos) { const p = $("#" + ctx + "P" + i); if (p) p.innerHTML = pesosHTML(ctx, i); const n = $("#" + ctx + "N" + i); if (n) n.textContent = infoLote(ctx, i); }
   const s = $("#" + ctx + "S" + i); if (s) s.innerHTML = subLoteHTML(ctx, i);
   const t = $("#" + ctx + "Total"); if (t) t.textContent = money(totalLotes(ctx));
+  const bar = $("#" + ctx + "Bar"); if (bar) bar.textContent = money(totalLotes(ctx));
   const r = $("#" + ctx + "Res"); if (r) r.innerHTML = textoTotalLotes(ctx);
   if (ctx === "venta") { const v = $("#vResumen"); if (v) v.innerHTML = resumenVenta(); }
   guardarBorrador(ctx);
@@ -920,7 +940,7 @@ function addPeso(ctx, i) {
   if (v <= 0) { toast("Escribe el peso", true); inp.focus(); return; }
   const p = prodDe(l.p);
   if (p.modo === "jaba" && (v > 40 || v < 3) && !confirm(`¿${fnum(v)} kg en una ${p.nombre.toLowerCase()}? Parece un error. ¿Agregarlo igual?`)) { inp.select(); return; }
-  l.pesos.push(v); inp.value = "";
+  l.pesos.push(v); inp.value = ""; vibrar();
   refrescarLote(ctx, i, true);
   const box = $("#" + ctx + "P" + i); if (box) box.scrollTop = box.scrollHeight;
   if (!$("#" + ctx + "L" + i).querySelector("[data-a=borrarUltimo]")) { const acc = $("#" + ctx + "L" + i).querySelector(".l-acc"); if (acc) acc.insertAdjacentHTML("beforeend", `<button class="enlace" data-a="borrarUltimo" data-b="${ctx}" data-c="${i}" data-keep="1">Borrar el último</button>`); }
@@ -1042,7 +1062,7 @@ VISTAS.vender = () => {
     <div class="dos"><div><label class="lbl" for="vFecha">Fecha</label><input id="vFecha" type="date" data-m="venta.fecha" value="${esc(v.fecha)}"></div>
     <div><label class="lbl" for="vNotas">Nota</label><input id="vNotas" data-m="venta.notas" value="${esc(v.notas)}" placeholder="Opcional"></div></div>
   </details>
-  <button class="btn yema" data-a="guardarVenta">${ico("check")}Guardar venta</button>`;
+  <div class="barra-accion"><div class="ba-txt"><small>Total</small><b class="num" id="ventaBar">${money(totalLotes("venta"))}</b></div><button class="btn yema" data-a="guardarVenta">${ico("check")}Guardar venta</button></div>`;
 };
 function guardarVenta() {
   const v = M.venta, err = validarLotes("venta");
@@ -1062,7 +1082,7 @@ function guardarVenta() {
     pedidoId: v.pedidoId || "", detalle: JSON.stringify(lineas), notas: v.notas.trim(), creado: ""
   };
   const jl = v.lotes.find(l => prodDe(l.p).modo === "jaba"); if (jl) ls.set("huevos_por_venta", jl.por);
-  guardarItem("Ventas", item);
+  guardarItem("Ventas", item); vibrar();
   ls.del("huevos_borrador_venta");
   nuevaVenta(true);
   render(true);
@@ -1108,7 +1128,7 @@ VISTAS.cobrar = () => {
     <div class="dos"><div><label class="lbl" for="cFecha">Fecha</label><input id="cFecha" type="date" data-m="cobro.fecha" value="${esc(k.fecha)}"></div>
     <div><label class="lbl" for="cNotas">Nota</label><input id="cNotas" data-m="cobro.notas" value="${esc(k.notas)}" placeholder="Opcional"></div></div>
   </details>
-  <button class="btn verde" data-a="guardarCobro">${ico("check")}Guardar pago</button>`;
+  <div class="barra-accion"><div class="ba-txt"><small>Paga</small><b class="num" id="cobroBar">${money(montoCobro())}</b></div><button class="btn verde" data-a="guardarCobro">${ico("check")}Guardar pago</button></div>`;
 };
 function guardarCobro() {
   const k = M.cobro, c = clientePorId(k.clienteId), monto = montoCobro();
@@ -1117,7 +1137,7 @@ function guardarCobro() {
   const s = deudaDe(c.id).saldo;
   if (monto > s + 0.004 && s > 0.004 && !confirm(`${c.nombre} debe ${money(s)} y está pagando ${money(monto)}. La diferencia queda a su favor. ¿Guardar igual?`)) return;
   const item = { id: uid("p"), fecha: k.fecha || hoy(), clienteId: c.id, cliente: c.nombre, monto, metodo: k.metodo, notas: k.notas.trim(), creado: "" };
-  guardarItem("Pagos", item);
+  guardarItem("Pagos", item); vibrar();
   M.cobro = nuevoCobro();
   render(true);
   abrirModal(() => exito("pago", item));
@@ -1155,19 +1175,80 @@ function textoEstado(c) {
   return `¡Hola, ${c.nombre}! 😊 ¿Cómo estás?\nTe saludamos de ${cfg().negocio}. Te paso el detalle de tu cuenta para que lo tengas a la mano:\n\n${p.length > 12 ? `_(últimas 12 compras pendientes)_\n` : ""}${items}\n\n💰 *Saldo pendiente: ${money(d.saldo)}*\n\nCuando puedas nos avisas. Puedes pagar en efectivo, Yape o Plin.${lineaPagoYape()}\n\n¡Gracias por tu confianza! 🙏${firma()}`;
 }
 function textoSaludo(c) { return `¡Hola, ${c.nombre}! 👋 Te saludamos de ${cfg().negocio} 🥚\n`; }
+/* ---------- WhatsApp siempre disponible ---------- */
+function bloqueWhatsApp(tipo, item) {
+  const c = clientePorId(item.clienteId), texto = tipo === "venta" ? textoVenta(item) : textoPago(item);
+  if (c && c.telefono) return `<a class="btn wa" href="${waLink(c.telefono, texto)}" target="_blank" rel="noopener">${ico("wa")}Enviar por WhatsApp a ${esc(c.nombre)}</a>`;
+  if (c) return `<div class="wa-caja"><label class="lbl" for="telRapido">${ico("wa", 20)} Mándale el detalle por WhatsApp</label>
+      <div class="peso-in"><input id="telRapido" type="tel" inputmode="tel" placeholder="Celular de ${esc(c.nombre)}" autocomplete="off">
+      <button class="btn-add btn-wa" data-a="telYEnviar" data-b="${tipo}" data-c="${esc(item.id)}">Enviar</button></div>
+      <small class="hint">El número se guarda en su ficha para la próxima vez. <a href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Elegir contacto en WhatsApp</a></small></div>`;
+  return `<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">${ico("wa")}Enviar por WhatsApp</a><p class="hint" style="text-align:center">Se abre WhatsApp para que elijas a quién mandarlo</p>`;
+}
 function exito(tipo, item) {
-  const c = clientePorId(item.clienteId), tel = c && c.telefono;
-  const s = c ? deudaDe(c.id).saldo : 0;
+  const c = clientePorId(item.clienteId), s = c ? deudaDe(c.id).saldo : 0;
   const titulo = tipo === "venta" ? "Venta guardada" : "Pago guardado";
-  const det = tipo === "venta" ? `${esc(item.resumen)}, ${money(item.total)}` : `${money(item.monto)} con ${esc(item.metodo)}`;
+  const det = tipo === "venta" ? `${esc(item.resumen)}, ${money(item.total)}` : `${money(item.monto)}${comoPago(item.metodo)}`;
   return `<div class="asa"></div><div class="exito"><div class="check">${ico("check", 34)}</div>
     <h3 style="margin:0;font:800 24px var(--disp)">${titulo}</h3>
     <p style="margin:6px 0 0">${esc(item.cliente || "Venta al contado")}: ${det}</p>
     ${c ? `<p class="${s > 0.004 ? "rojo" : "verde"}" style="margin:4px 0 0;font-weight:700">${s > 0.004 ? `Ahora debe ${money(s)}` : "Queda al día"}</p>` : ""}</div>
-    ${tel ? `<a class="btn wa" href="${waLink(tel, tipo === "venta" ? textoVenta(item) : textoPago(item))}" target="_blank" rel="noopener">${ico("wa")}Enviar constancia por WhatsApp</a>` : c ? `<p class="hint" style="text-align:center">Agrega su teléfono para enviarle constancias por WhatsApp</p>` : ""}
+    ${bloqueWhatsApp(tipo, item)}
     ${item.pedidoId ? `<button class="btn tinta" data-a="volverReparto">${ico("truck")}Volver al reparto</button>` : ""}
-    <div class="btns" style="margin-top:12px"><button class="btn sec" data-a="cerrarModal">${tipo === "venta" ? "Otra venta" : "Otro pago"}</button><button class="btn sec" data-a="irInicio">Ir al inicio</button></div>`;
+    <div class="btns" style="margin-top:12px"><button class="btn sec" data-a="cerrarModal">${tipo === "venta" ? "Otra venta" : "Otro pago"}</button><button class="btn sec" data-a="irInicio">Ir al inicio</button></div>
+    <p style="text-align:center;margin:14px 0 0"><button class="enlace" data-a="corregir" data-b="${tipo === "venta" ? "v" : "p"}" data-c="${esc(item.id)}">${ico("edit", 16)} Me equivoqué, corregir</button></p>`;
 }
+/* ---------- Acciones sobre una venta o pago ya guardado ---------- */
+function docMov(t, id) { return (t === "v" ? S.ventas : S.pagos).find(x => x.id === id); }
+function abrirAcciones(t, id) {
+  const x = docMov(t, id); if (!x) return;
+  const c = clientePorId(x.clienteId), texto = t === "v" ? textoVenta(x) : textoPago(x);
+  const wa = c && c.telefono ? waLink(c.telefono, texto) : `https://wa.me/?text=${encodeURIComponent(texto)}`;
+  $("#picker").hidden = false; document.body.classList.add("sin-scroll");
+  $("#pickerBody").innerHTML = `<div class="asa"></div><div class="m-cab"><h3>${t === "v" ? "Venta" : "Pago"} del ${fechaCorta(x.fecha)}</h3><button class="btn-icono" data-a="cerrarPicker" aria-label="Cerrar">${ico("x")}</button></div>
+    <p class="suave" style="margin:4px 0 12px">${t === "v" ? `${descVenta(x).base}, ${money(x.total)}` : `${money(x.monto)}${comoPago(x.metodo)}`}</p>
+    <div class="lista">
+      <a class="fila" href="${wa}" target="_blank" rel="noopener" style="text-decoration:none"><span class="ic-circ" style="background:#DCF8E7;color:#128C4B">${ico("wa", 20)}</span><span class="f-main"><span class="f-t">Enviar por WhatsApp</span><span class="f-s">${c && c.telefono ? `A ${esc(c.nombre)}` : "Elige el contacto en WhatsApp"}</span></span></a>
+      <button class="fila" data-a="corregir" data-b="${t}" data-c="${esc(id)}"><span class="ic-circ">${ico("edit", 20)}</span><span class="f-main"><span class="f-t">Corregir</span><span class="f-s">Se abre con los datos para que los cambies</span></span></button>
+      <button class="fila" data-a="borrarMov" data-b="${t}" data-c="${esc(id)}"><span class="ic-circ" style="background:var(--rojo-claro);color:var(--rojo)">${ico("trash", 20)}</span><span class="f-main"><span class="f-t rojo">Eliminar</span><span class="f-s">No se puede deshacer</span></span></button>
+    </div>`;
+}
+function lotesDesdeLineas(ls_) {
+  return agrupar(ls_).map(g => { const l0 = g.lines[0];
+    return { nombre: g.nombre && g.nombre !== "Lote 1" ? g.nombre : "", p: l0.p, por: l0.por || "kg", precio: String(l0.u), pesos: l0.m === "unidad" ? [] : g.lines.map(l => num(l.k)), c: l0.m === "unidad" ? String(suma(g.lines, l => l.c)) : "", meta: 0 }; });
+}
+function corregir(t, id) {
+  const x = docMov(t, id); if (!x) return;
+  if (!confirm(`Se va a abrir ${t === "v" ? "esta venta" : "este pago"} para que lo corrijas. Al guardar reemplaza al anterior. ¿Continuar?`)) return;
+  borrarItem(t === "v" ? "Ventas" : "Pagos", id);
+  cerrarPicker(); cerrarModal();
+  if (t === "v") {
+    const t_ = num(x.total), a = num(x.aCuenta);
+    M.venta = { clienteId: x.clienteId || "", lotes: lotesDesdeLineas(lineasDe(x)), modo: a >= t_ - 0.004 ? "todo" : a > 0 ? "parte" : "fiado", aCuenta: a > 0 && a < t_ ? String(a) : "",
+      metodo: x.metodo || "Efectivo", fecha: f10(x.fecha), notas: x.notas || "", pedidoId: x.pedidoId || "" };
+    if (!M.venta.lotes.length) M.venta.lotes.push(nuevoLote("venta"));
+    guardarBorrador("venta"); ir("vender");
+  } else {
+    M.cobro = { clienteId: x.clienteId, modo: "parte", monto: String(x.monto), metodo: x.metodo || "Efectivo", fecha: f10(x.fecha), notas: x.notas || "" };
+    ir("cobrar");
+  }
+  toast("Corrige lo que necesites y vuelve a guardar");
+}
+function vibrar() { try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} }
+const ACC_UX = {
+  telYEnviar: (tipo, id) => {
+    const inp = $("#telRapido"), tel = (inp ? inp.value : "").trim();
+    if (String(tel).replace(/\D/g, "").length < 9) { toast("Escribe el celular completo (9 dígitos)", true); if (inp) inp.focus(); return; }
+    const item = (tipo === "venta" ? S.ventas : S.pagos).find(x => x.id === id); if (!item) return;
+    const c = clientePorId(item.clienteId); if (!c) return;
+    guardarItem("Clientes", { ...c, telefono: tel });
+    window.open(waLink(tel, tipo === "venta" ? textoVenta(item) : textoPago(item)), "_blank");
+    repintarModal();
+  },
+  accionesMov: (t, id) => abrirAcciones(t, id),
+  corregir,
+  borrarMov: (t, id) => { if (!confirm(`¿Eliminar ${t === "v" ? "esta venta" : "este pago"}? No se puede deshacer.`)) return; borrarItem(t === "v" ? "Ventas" : "Pagos", id); cerrarPicker(); toast("Eliminado"); render(true); }
+};
 
 /* ---------- Clientes ---------- */
 VISTAS.clientes = () => `<h1 class="titulo-vista">Clientes</h1>
@@ -1211,7 +1292,7 @@ function vistaCliente(id) {
   ${pk.length ? `<h2>Precios especiales</h2><div class="lista">${pk.map(k => `<div class="fila"><span class="f-main"><span class="f-t">${esc(k)}</span></span><span class="monto">${money(precios[k])}</span></div>`).join("")}</div>` : ""}
   <div class="cab-sec"><h2>Pedidos fijos</h2><button class="enlace" data-a="nuevoPedido" data-b="${esc(id)}">Agregar pedido</button></div>
   <div class="lista">${peds.length ? peds.map(p => `<button class="fila" data-a="editarPedido" data-b="${esc(p.id)}"><span class="ic-circ">${ico("truck", 20)}</span><span class="f-main"><span class="f-t">${fnum(p.cantidad)} ${esc(p.producto)}</span><span class="f-s">${diasTxt(p)}${String(p.activo) === "false" ? ". Pausado" : ""}</span></span>${ico("edit", 20)}</button>`).join("") : `<div class="vacio">Sin pedidos fijos</div>`}</div>
-  <h2>Historial</h2>
+  <div class="cab-sec"><h2>Historial</h2><span class="f-s">Toca una venta para reenviarla o corregirla</span></div>
   <div class="lista">${movs.length ? movs.map(x => filaMov(x.m, { enCliente: true, borrar: true, saldo: x.s })).join("") : `<div class="vacio">Todavía no hay ventas ni pagos</div>`}</div>
   ${c.notas ? `<h2>Notas</h2><p style="margin:0">${esc(c.notas)}</p>` : ""}`;
 }
@@ -1272,10 +1353,12 @@ function pickerLista() {
   const q = M.pickerQ.trim().toLowerCase(), o = M.pickerOpc;
   const l = S.clientes.filter(c => !q || String(c.nombre).toLowerCase().includes(q) || String(c.telefono).includes(q))
     .sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+  const fila = c => { const d = deudaDe(c.id); return `<button class="fila" data-a="pick" data-b="${esc(c.id)}">${avatar(c.nombre)}<span class="f-main"><span class="f-t">${esc(c.nombre)}</span>${edadTxt(d) || `<span class="f-s">${esc(c.telefono || c.direccion || "Al día")}</span>`}</span>${d.saldo > 0.004 ? `<span class="monto rojo">${money(d.saldo)}</span>` : ""}</button>`; };
+  const recientes = !q && S.clientes.length > 6 ? [...new Set([...S.ventas, ...S.pagos].filter(x => x.clienteId).sort((a, b) => String(b.creado).localeCompare(String(a.creado))).map(x => String(x.clienteId)))].map(clientePorId).filter(Boolean).slice(0, 5) : [];
   return (o.nuevo ? `<button class="fila" data-a="pickNuevo"><span class="ic-circ">${ico("plus", 20)}</span><span class="f-main"><span class="f-t" style="color:var(--tinta)">Nuevo cliente${q ? `: ${esc(M.pickerQ.trim())}` : ""}</span></span></button>` : "")
     + (o.contado ? `<button class="fila" data-a="pick" data-b=""><span class="ic-circ">${ico("cash", 20)}</span><span class="f-main"><span class="f-t">Venta al contado</span><span class="f-s">Sin nombre, pagó todo</span></span></button>` : "")
-    + (l.length ? l.map(c => { const d = deudaDe(c.id); return `<button class="fila" data-a="pick" data-b="${esc(c.id)}">${avatar(c.nombre)}<span class="f-main"><span class="f-t">${esc(c.nombre)}</span>${edadTxt(d) || `<span class="f-s">${esc(c.telefono || c.direccion || "Al día")}</span>`}</span>${d.saldo > 0.004 ? `<span class="monto rojo">${money(d.saldo)}</span>` : ""}</button>`; }).join("")
-      : `<div class="vacio">${q ? "Ningún cliente con ese nombre" : "Todavía no tienes clientes"}</div>`);
+    + (recientes.length ? `<div class="sub-lista">Atendidos hace poco</div>${recientes.map(fila).join("")}<div class="sub-lista">Todos</div>` : "")
+    + (l.length ? l.map(fila).join("") : `<div class="vacio">${q ? "Ningún cliente con ese nombre" : "Todavía no tienes clientes"}</div>`);
 }
 function cerrarPicker() { $("#picker").hidden = true; pickerCb = null; if ($("#modal").hidden) document.body.classList.remove("sin-scroll"); }
 
@@ -1391,7 +1474,7 @@ VISTAS.comprar = () => {
   <section class="paso">${tituloPaso(2, "Anota los pesos y el precio")}${editorLotes("compra")}</section>
   <section class="paso">${tituloPaso(3, "¿Con qué pagaste?")}${chipsMetodo("compra")}
     <div class="campo"><label class="lbl" for="kFecha">¿Qué día compraste?</label><input id="kFecha" type="date" data-m="compra.fecha" value="${esc(k.fecha)}"></div></section>
-  <button class="btn tinta" data-a="guardarCompra">${ico("check")}Guardar compra</button>`;
+  <div class="barra-accion"><div class="ba-txt"><small>Total</small><b class="num" id="compraBar">${money(totalLotes("compra"))}</b></div><button class="btn tinta" data-a="guardarCompra">${ico("check")}Guardar compra</button></div>`;
 };
 function guardarCompra() {
   const k = M.compra, err = validarLotes("compra");
@@ -1702,7 +1785,7 @@ const A = {
   vaciarDemo: () => { if (confirm("¿Borrar los datos de ejemplo y empezar de cero en este equipo?")) { S = vacio(); persistir(); M.F = {}; M.venta = null; M.cobro = null; M.compra = null; ir("inicio"); } }
 };
 
-Object.assign(A, ACC_LOTES);
+Object.assign(A, ACC_LOTES, ACC_UX);
 
 function alEscribir(path) {
   const mT = path.match(/^(venta|compra)\.lotes\.(\d+)\.(\w+)$/);
@@ -1711,7 +1794,7 @@ function alEscribir(path) {
   const mL = path.match(/^(venta|compra)\.lineas\.(\d+)\./);
   if (mL) { const ctx = mL[1], i = Number(mL[2]), l = M[ctx].lineas[i], s = $("#" + ctx + "s" + i); if (s && l) s.textContent = money(subLinea(lineaEf(ctx, l))); actualizarTotales(ctx); return; }
   if (path.startsWith("venta.")) { const r = $("#vResumen"); if (r) r.innerHTML = resumenVenta(); }
-  else if (path.startsWith("cobro.")) { const r = $("#cResumen"); if (r) r.innerHTML = resumenCobro(); }
+  else if (path.startsWith("cobro.")) { const r = $("#cResumen"); if (r) r.innerHTML = resumenCobro(); const b = $("#cobroBar"); if (b) b.textContent = money(montoCobro()); }
   else if (path === "pickerQ") $("#pickerLista").innerHTML = pickerLista();
   else if (path === "busqueda") $("#listaClientes").innerHTML = listaClientes();
   else if (path === "cajaContado") $("#cajaDif").innerHTML = difCaja();
@@ -1771,6 +1854,8 @@ function mostrarLogin(msg) {
 }
 $("#pinBtn").onclick = () => { const v = $("#pinInput").value.trim(); if (!v) return; ls.set("huevos_pin", v); intentoPin = true; $("#pinInput").value = ""; cargar(); };
 $("#pinInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#pinBtn").click(); });
+document.addEventListener("focusin", e => { if (e.target.matches && e.target.matches("input:not([type=date]),textarea")) { clearTimeout(window._tq); document.body.classList.add("teclado"); } });
+document.addEventListener("focusout", () => { clearTimeout(window._tq); window._tq = setTimeout(() => { const a = document.activeElement; if (!(a && a.matches && a.matches("input:not([type=date]),textarea"))) document.body.classList.remove("teclado"); }, 150); });
 window.addEventListener("online", () => { enLinea = true; vaciarCola(); });
 window.addEventListener("offline", () => { enLinea = false; pintarSync(); });
 window.addEventListener("scroll", () => $("#top").classList.toggle("borde", window.scrollY > 4), { passive: true });
